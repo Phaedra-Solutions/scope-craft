@@ -321,9 +321,9 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             <Calendar className="w-3.5 h-3.5 text-[#082A1C]" />
             <span>Interactive Delivery Schedule & Phase GANTT</span>
           </div>
-          <h3 className="text-lg font-semibold text-[#082A1C] lb-heading">
-            Engineering Timeline & Module Phase Breakdown
-          </h3>
+          <h2 className="text-lg font-semibold text-[#082A1C] lb-heading">
+            Engineering Timeline &amp; Module Phase Breakdown
+          </h2>
           <p className="text-xs text-[#64707A] max-w-2xl mt-0.5">
             Dynamic Gantt chart modeling parallel sprint velocities, dependencies, and delivery windows for all{' '}
             <strong className="text-[#082A1C] font-semibold">{state.selectedFeatureIds.length} scoped modules</strong> across{' '}

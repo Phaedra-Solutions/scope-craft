@@ -67,6 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="text"
                   value={projectName}
                   onChange={(e) => onChangeProjectName(e.target.value)}
+                  aria-label="Project name"
                   className="font-semibold text-sm text-[#082A1C] bg-transparent hover:bg-[#F4F7F9] focus:bg-[#F4F7F9] px-2 py-0.5 rounded-lg border border-transparent hover:border-[#DDE3E7] focus:border-[#082A1C] transition-all duration-200 focus:outline-none max-w-[220px] sm:max-w-xs truncate placeholder:text-[#64707A]"
                   placeholder="Project Name..."
                   title="Click to rename project"
@@ -107,6 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
               <select
                 value={regionId}
                 onChange={(e) => setRegionId(e.target.value)}
+                aria-label="Select location rate benchmark"
                 className="bg-transparent text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer pr-1"
                 title="Select location rate benchmark"
               >
@@ -127,6 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
                   const found = CURRENCIES.find((c) => c.code === e.target.value);
                   if (found) setCurrency(found);
                 }}
+                aria-label="Select display currency"
                 className="bg-transparent text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer"
                 title="Select display currency"
               >
@@ -165,10 +168,11 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* View Navigation Tabs (Flat Minimalism) */}
         {showStudioTabs && (
-          <div className="flex items-center space-x-4 border-t border-[#DDE3E7] pt-1 -mb-px overflow-x-auto no-scrollbar">
+          <nav aria-label="Studio workspace views" className="flex items-center space-x-4 border-t border-[#DDE3E7] pt-1 -mb-px overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => setViewMode('combined')}
+              aria-current={viewMode === 'combined' ? 'page' : undefined}
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'combined'
                   ? 'border-[#082A1C] text-[#082A1C]'
@@ -182,6 +186,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('parameters')}
+              aria-current={viewMode === 'parameters' ? 'page' : undefined}
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'parameters'
                   ? 'border-[#082A1C] text-[#082A1C]'
@@ -195,6 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('team')}
+              aria-current={viewMode === 'team' ? 'page' : undefined}
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'team'
                   ? 'border-[#082A1C] text-[#082A1C]'
@@ -208,6 +214,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('comparison')}
+              aria-current={viewMode === 'comparison' ? 'page' : undefined}
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'comparison'
                   ? 'border-[#082A1C] text-[#082A1C]'
@@ -217,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({
               <GitCompare className="w-3.5 h-3.5" />
               <span>3. Scenario Comparison</span>
             </button>
-          </div>
+          </nav>
         )}
       </div>
     </header>

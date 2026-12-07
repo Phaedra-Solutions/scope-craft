@@ -177,9 +177,9 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#144731]">
               Next Step · Project Development &amp; Solutions Architect Services
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-[#082A1C] lb-heading">
+            <h2 className="text-base sm:text-lg font-bold text-[#082A1C] lb-heading">
               Book an Appointment to Review Your Scope or Engage a Solutions Architect
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A] leading-relaxed">
               Lock in delivery milestones, discuss full-cycle project development with our engineering leads, or schedule a technical vetting session with a Principal Solutions Architect.
             </p>
@@ -218,10 +218,10 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
       <div className="bg-[#F4F7F9] p-6 rounded-2xl border border-[#DDE3E7] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
+            <h2 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
               <Clock className="w-4 h-4 text-[#082A1C]" />
-              <span>Team Velocity & Delivery Schedule Synchronization</span>
-            </h3>
+              <span>Team Velocity &amp; Delivery Schedule Synchronization</span>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Align your target delivery milestone with your allocated engineering headcount.
             </p>
@@ -322,10 +322,10 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
         {/* Left: Active Scope */}
         <div className="bg-[#F4F7F9] p-6 rounded-2xl border border-[#DDE3E7] space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#DDE3E7]">
-            <h3 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
+            <h2 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
               <Layers className="w-4 h-4 text-[#082A1C]" />
               <span>Active Scope Specifications</span>
-            </h3>
+            </h2>
             <span className="text-xs font-semibold text-[#082A1C] bg-[#CDFF8C] px-2.5 py-0.5 rounded-lg tabular-nums">
               {state.selectedFeatureIds.length} Features
             </span>
@@ -382,10 +382,10 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
         {/* Right: Active Squad */}
         <div className="bg-[#F4F7F9] p-6 rounded-2xl border border-[#DDE3E7] space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#DDE3E7]">
-            <h3 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
+            <h2 className="font-semibold text-[#082A1C] text-sm flex items-center space-x-2 lb-heading">
               <Users className="w-4 h-4 text-[#082A1C]" />
               <span>Active Engineering Squad</span>
-            </h3>
+            </h2>
             <span className="text-xs font-semibold text-[#082A1C] bg-white px-2.5 py-0.5 rounded-lg border border-[#DDE3E7]">
               {region.flag} {region.name}
             </span>

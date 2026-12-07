@@ -130,10 +130,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
         {/* Platforms (Rule 2 Matrix Cards) */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
+            <h2 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
               <Globe className="w-4 h-4 text-[#082A1C]" />
               <span>Target Platforms</span>
-            </h3>
+            </h2>
             <span className="text-xs text-[#64707A]">Multi-platform builds</span>
           </div>
 
@@ -178,10 +178,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
         {/* Complexity Level (Rule 2 Matrix Cards) */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
+            <h2 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
               <Zap className="w-4 h-4 text-[#082A1C]" />
               <span>Project Complexity Tier</span>
-            </h3>
+            </h2>
             <span className="text-xs text-[#64707A]">Architecture scale multiplier</span>
           </div>
 
@@ -238,10 +238,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Design Polish */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
-          <h3 className="font-bold text-[#082A1C] text-sm lb-heading mb-4 flex items-center space-x-2">
+          <h2 className="font-bold text-[#082A1C] text-sm lb-heading mb-4 flex items-center space-x-2">
             <Sparkles className="w-4 h-4 text-[#082A1C]" />
             <span>UI/UX Design Polish Tier</span>
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="UI/UX Design Polish">
             {[
               { id: 'wireframe', title: 'System Layout', overhead: '+8%', desc: 'Clean functional layout, standard UI components' },
@@ -275,10 +275,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
 
         {/* QA & Security Level */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
-          <h3 className="font-bold text-[#082A1C] text-sm lb-heading mb-4 flex items-center space-x-2">
+          <h2 className="font-bold text-[#082A1C] text-sm lb-heading mb-4 flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#082A1C]" />
-            <span>QA & Security Testing Level</span>
-          </h3>
+            <span>QA &amp; Security Testing Level</span>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="QA and Security Level">
             {[
               { id: 'basic', title: 'Manual Testing', overhead: '+8%', desc: 'Manual QA validation & basic smoke tests' },
@@ -315,10 +315,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
       <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="font-bold text-[#082A1C] text-base lb-heading flex items-center space-x-2">
+            <h2 className="font-bold text-[#082A1C] text-base lb-heading flex items-center space-x-2">
               <Layers className="w-5 h-5 text-[#082A1C]" />
               <span>Project Feature Modules</span>
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Select functional components to build your custom software estimate
             </p>
@@ -424,10 +424,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Custom Parameters */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
-          <h3 className="font-bold text-[#082A1C] text-sm lb-heading mb-3 flex items-center space-x-2">
+          <h2 className="font-bold text-[#082A1C] text-sm lb-heading mb-3 flex items-center space-x-2">
             <Plus className="w-4 h-4 text-[#082A1C]" />
-            <span>Custom Scope Parameters & Add-ons</span>
-          </h3>
+            <span>Custom Scope Parameters &amp; Add-ons</span>
+          </h2>
 
           <div className="space-y-2 mb-4">
             {state.customParams.length === 0 ? (
@@ -468,6 +468,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               <select
                 value={newParamType}
                 onChange={(e) => setNewParamType(e.target.value as 'fixed_cost' | 'hours')}
+                aria-label="Custom line item type"
                 className="px-2.5 py-2 text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] focus:outline-none focus:border-[#082A1C]"
               >
                 <option value="fixed_cost">Fixed Cost ({currencySymbol})</option>
@@ -492,10 +493,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
 
         {/* SaaS & Third-Party Infrastructure Estimates */}
         <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
-          <h3 className="font-bold text-[#082A1C] text-sm lb-heading mb-3 flex items-center space-x-2">
+          <h2 className="font-bold text-[#082A1C] text-sm lb-heading mb-3 flex items-center space-x-2">
             <Server className="w-4 h-4 text-[#082A1C]" />
-            <span>Estimated Third-Party SaaS & Infrastructure</span>
-          </h3>
+            <span>Estimated Third-Party SaaS &amp; Infrastructure</span>
+          </h2>
 
           <div className="space-y-2.5">
             {SAAS_ADDONS.map((saas) => {
@@ -542,10 +543,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
       <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
+            <h2 className="font-bold text-[#082A1C] text-sm lb-heading flex items-center space-x-2">
               <ShieldCheck className="w-4 h-4 text-[#082A1C]" />
-              <span>Post-Launch Maintenance & Support SLA</span>
-            </h3>
+              <span>Post-Launch Maintenance &amp; Support SLA</span>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Ongoing bug fixes, security updates, OS compatibility, and server monitoring
             </p>

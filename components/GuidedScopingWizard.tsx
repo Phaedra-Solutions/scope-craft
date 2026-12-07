@@ -410,9 +410,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
           {/* Customer Pain Points Resolved */}
           <div>
             <div className="mb-4">
-              <h3 className="text-base font-bold text-[#082A1C] lb-heading">
+              <h2 className="text-base font-bold text-[#082A1C] lb-heading">
                 Key Challenges ScopeCraft Solves for Your Team
-              </h3>
+              </h2>
               <p className="text-xs text-[#64707A] mt-0.5">
                 Built for founders, product leaders, and procurement teams tired of guesswork and opaque estimates.
               </p>
@@ -451,7 +451,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-[#082A1C]">{item.title}</h4>
+                      <h3 className="text-xs sm:text-sm font-bold text-[#082A1C]">{item.title}</h3>
                       <p className="text-xs text-[#64707A] leading-relaxed mt-1">{item.desc}</p>
                     </div>
                   </div>
@@ -467,9 +467,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 <div className="p-2 rounded-lg bg-[#CDFF8C] text-[#082A1C]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-bold text-[#082A1C]">
+                <h2 className="text-sm font-bold text-[#082A1C]">
                   Optional Upgrade: Vetted Solutions Architect Plan
-                </h3>
+                </h2>
               </div>
               <p className="text-xs text-[#64707A] leading-relaxed">
                 Calculating and exporting your scope is completely free. Need formal technical due diligence for
@@ -485,9 +485,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
                     <Rocket className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-bold text-[#082A1C]">
+                  <h2 className="text-sm font-bold text-[#082A1C]">
                     Ready to Build? ScopeCraft by Phaedra Solutions Can Help
-                  </h3>
+                  </h2>
                 </div>
                 <p className="text-xs text-[#64707A] leading-relaxed">
                   Once your roadmap is locked,{' '}
@@ -542,9 +542,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
           <div className="pt-5 border-t border-[#DDE3E7] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-bold text-[#082A1C] lb-heading">
+                <h2 className="text-base font-bold text-[#082A1C] lb-heading">
                   Choose How You Would Like to Begin
-                </h3>
+                </h2>
                 <p className="text-xs text-[#64707A] mt-0.5">
                   No preset is selected by default—all counters start at zero. Load an industry preset if you like, or move forward with a custom configuration.
                 </p>
@@ -569,9 +569,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       <div className="p-2 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C]">
                         <BookmarkPlus className="w-4 h-4" />
                       </div>
-                      <h4 className="text-sm font-bold text-[#082A1C]">
+                      <h3 className="text-sm font-bold text-[#082A1C]">
                         Option 1: Select an Industry Preset
-                      </h4>
+                      </h3>
                     </div>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-[#DDE3E7] text-[#64707A]">
                       Optional
@@ -622,9 +622,9 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
                         <Sliders className="w-4 h-4" />
                       </div>
-                      <h4 className="text-sm font-bold text-[#082A1C]">
+                      <h3 className="text-sm font-bold text-[#082A1C]">
                         Option 2: Custom Configuration
-                      </h4>
+                      </h3>
                     </div>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
                       Starts at 0

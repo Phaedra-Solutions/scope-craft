@@ -80,9 +80,9 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
       <div className="bg-white rounded-2xl p-6 border border-[#DDE3E7]">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-semibold text-[#082A1C] text-sm lb-heading">
+            <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Cost Allocation by Discipline
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Distribution across development team specializations
             </p>
@@ -152,9 +152,9 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
       <div className="bg-white rounded-2xl p-6 border border-[#DDE3E7]">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-semibold text-[#082A1C] text-sm lb-heading">
+            <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Milestone Payment Schedule
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Project delivery phases and billing milestones
             </p>

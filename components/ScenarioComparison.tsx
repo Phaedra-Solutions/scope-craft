@@ -124,10 +124,10 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
         <div>
-          <h3 className="font-bold text-[#082A1C] text-lg lb-heading flex items-center space-x-2">
+          <h2 className="font-bold text-[#082A1C] text-lg lb-heading flex items-center space-x-2">
             <GitCompare className="w-5 h-5 text-[#082A1C]" />
             <span>Scenario Comparison Matrix</span>
-          </h3>
+          </h2>
           <p className="text-xs text-[#64707A] mt-0.5">
             Compare regional rates, team configurations, and delivery milestones side-by-side
           </p>

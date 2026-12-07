@@ -95,12 +95,12 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
               <Globe2 className="w-4 h-4 text-[#082A1C]" />
               <span>Location Rate Benchmark Index</span>
             </div>
-            <h3 className="text-xl font-bold text-[#082A1C] lb-heading">
+            <h2 className="text-xl font-bold text-[#082A1C] lb-heading">
               {currentRegion.flag} {currentRegion.name}{' '}
               <span className="inline-block ml-1 px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] text-sm font-mono tabular-nums">
                 {Math.round(currentRegion.rateMultiplier * 100)}% Rate Index
               </span>
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A] mt-1">
               {currentRegion.description}. Average Senior Engineer rate:{' '}
               <span className="text-[#082A1C] font-mono font-bold tabular-nums">
@@ -143,10 +143,10 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
       <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="font-bold text-[#082A1C] text-base lb-heading flex items-center space-x-2">
+            <h2 className="font-bold text-[#082A1C] text-base lb-heading flex items-center space-x-2">
               <Users className="w-5 h-5 text-[#082A1C]" />
               <span>Dedicated Development Team Composition</span>
-            </h3>
+            </h2>
             <p className="text-xs text-[#64707A]">
               Configure headcount, experience tiers, and engagement allocation
             </p>
@@ -154,6 +154,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
 
           <div className="flex items-center space-x-2">
             <select
+              aria-label="Add team role"
               onChange={(e) => {
                 if (e.target.value) {
                   handleAddRole(e.target.value);
