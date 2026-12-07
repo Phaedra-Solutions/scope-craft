@@ -7,7 +7,7 @@ export async function sendLeadToGHL(
   estimate: EstimateResult,
   eventType: 'lead_created' | 'scope_updated' = 'lead_created',
   triggerAction?: string
-): Promise<{ success: boolean; forwardedToGHL?: boolean; mockMode?: boolean }> {
+): Promise<{ success: boolean; forwardedToGHL?: boolean }> {
   try {
     const region = REGIONS.find((r) => r.id === projectState.regionId) || REGIONS[0];
 
@@ -54,7 +54,8 @@ export async function sendLeadToGHL(
     const res = await fetch('/api/leads', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'ScopeCraft-Client'
       },
       body: JSON.stringify(payload)
     });
@@ -67,8 +68,7 @@ export async function sendLeadToGHL(
     const data = await res.json();
     return {
       success: true,
-      forwardedToGHL: data.forwardedToGHL,
-      mockMode: data.mockMode
+      forwardedToGHL: Boolean(data.forwardedToGHL)
     };
   } catch (err) {
     console.error('[GHL Client Sync] Failed to send lead to GHL proxy:', err);

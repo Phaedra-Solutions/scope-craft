@@ -538,7 +538,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
             </div>
           </div>
 
-          {/* Step 1: Choose Scoping Path (Industry Preset vs Custom from Zero) */}
+          {/* Step 1: Choose Scoping Path (Industry Preset Recommended vs Optional Custom) */}
           <div className="pt-5 border-t border-[#DDE3E7] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -546,92 +546,35 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   Choose How You Would Like to Begin
                 </h2>
                 <p className="text-xs text-[#64707A] mt-0.5">
-                  No preset is selected by default—all counters start at zero. Load an industry preset if you like, or move forward with a custom configuration.
+                  We recommend selecting an industry preset for instant, benchmarked platforms, modules, and squad sizing—or optionally build a custom configuration from scratch.
                 </p>
               </div>
               <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-[#F4F7F9] text-[#082A1C] border border-[#DDE3E7] self-start sm:self-auto">
-                {activePresetTitle ? `Preset: ${activePresetTitle}` : 'No Preset Selected (0)'}
+                {activePresetTitle ? `Preset: ${activePresetTitle}` : 'Recommended: Select a Preset'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Option A: Select an Industry Preset */}
-              <div
-                className={`p-5 rounded-xl border-2 flex flex-col justify-between space-y-4 transition-all duration-200 ${
-                  activePresetTitle
-                    ? 'bg-white border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                    : 'bg-[#F4F7F9] border-[#DDE3E7]'
-                }`}
-              >
+              {/* Option 1 (Default / Recommended): Select an Industry Preset */}
+              <div className="p-5 rounded-xl border-2 bg-white border-[#082A1C] shadow-md shadow-[#082A1C]/5 flex flex-col justify-between space-y-4 transition-all duration-200">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="inline-flex items-center space-x-2">
-                      <div className="p-2 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C]">
+                      <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
                         <BookmarkPlus className="w-4 h-4" />
                       </div>
                       <h3 className="text-sm font-bold text-[#082A1C]">
                         Option 1: Select an Industry Preset
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-[#DDE3E7] text-[#64707A]">
-                      Optional
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
+                      {activePresetTitle ? 'Active Preset' : 'Recommended'}
                     </span>
                   </div>
                   <p className="text-xs text-[#64707A] leading-relaxed">
                     {activePresetTitle
-                      ? `Currently loaded with "${activePresetTitle}". You can continue with these pre-configured selections or switch templates anytime.`
-                      : 'Want a quick head start? Pick a benchmark template (SaaS, Mobile, AI, FinTech, or E-Commerce) to pre-populate platforms, modules, and roles.'}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {onOpenPresetModal && (
-                    <button
-                      type="button"
-                      onClick={onOpenPresetModal}
-                      className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#082A1C] bg-white hover:bg-[#CDFF8C]/40 border border-[#082A1C]/25 transition-all duration-200 active:scale-[0.98] cursor-pointer"
-                    >
-                      <BookmarkPlus className="w-4 h-4 text-[#082A1C]" />
-                      <span>{activePresetTitle ? 'Change Industry Preset' : 'Select Industry Preset'}</span>
-                    </button>
-                  )}
-                  {activePresetTitle && onClearPreset && (
-                    <button
-                      type="button"
-                      onClick={onClearPreset}
-                      className="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#64707A] hover:text-[#082A1C] bg-white border border-[#DDE3E7] transition-all duration-200 active:scale-[0.98] cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Clear Preset</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Option B: Move Forward with Custom Options */}
-              <div
-                className={`p-5 rounded-xl border-2 flex flex-col justify-between space-y-4 transition-all duration-200 ${
-                  !activePresetTitle
-                    ? 'bg-white border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                    : 'bg-[#F4F7F9] border-[#DDE3E7]'
-                }`}
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center space-x-2">
-                      <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
-                        <Sliders className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-sm font-bold text-[#082A1C]">
-                        Option 2: Custom Configuration
-                      </h3>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
-                      Starts at 0
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#64707A] leading-relaxed">
-                    Move forward from a blank slate and tailor every platform, feature module, cloud add-on, and engineering role to your exact product roadmap.
+                      ? `Loaded with "${activePresetTitle}". Continue to Step 2 to customize any platforms, modules, or team roles, or switch templates anytime.`
+                      : 'Get an instant head start with proven templates (SaaS, Mobile, AI, FinTech, or E-Commerce) that pre-populate platforms, modules, and engineering roles—fully editable next.'}
                   </p>
                 </div>
 
@@ -641,33 +584,82 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       <button
                         type="button"
                         onClick={() => setCurrentStep(2)}
-                        className="inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-bold lb-btn-primary shadow-sm active:scale-[0.98]"
+                        className="inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-bold lb-btn-primary shadow-sm active:scale-[0.98] cursor-pointer"
                       >
                         <span>Continue with Preset (Step 2)</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onClearPreset) onClearPreset();
-                          setCurrentStep(2);
-                        }}
-                        className="inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer"
-                      >
-                        <span>Start Custom Instead</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                      {onOpenPresetModal && (
+                        <button
+                          type="button"
+                          onClick={onOpenPresetModal}
+                          className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white hover:bg-[#F4F7F9] border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                        >
+                          <span>Change Preset</span>
+                        </button>
+                      )}
+                      {onClearPreset && (
+                        <button
+                          type="button"
+                          onClick={onClearPreset}
+                          className="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#64707A] hover:text-[#082A1C] bg-white border border-[#DDE3E7] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Clear</span>
+                        </button>
+                      )}
                     </>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => setCurrentStep(2)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold lb-btn-primary shadow-sm active:scale-[0.98]"
-                    >
-                      <span>Move Forward with Custom Option (Step 2)</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    onOpenPresetModal && (
+                      <button
+                        type="button"
+                        onClick={onOpenPresetModal}
+                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold lb-btn-primary shadow-sm active:scale-[0.98] cursor-pointer"
+                      >
+                        <BookmarkPlus className="w-4 h-4" />
+                        <span>Select Industry Preset</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    )
                   )}
+                </div>
+              </div>
+
+              {/* Option 2 (Optional): Custom Configuration */}
+              <div className="p-5 rounded-xl border-2 bg-[#F4F7F9] border-[#DDE3E7] flex flex-col justify-between space-y-4 transition-all duration-200">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center space-x-2">
+                      <div className="p-2 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C]">
+                        <Sliders className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-sm font-bold text-[#082A1C]">
+                        Option 2: Custom Configuration
+                      </h3>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-[#DDE3E7] text-[#64707A]">
+                      Optional
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#64707A] leading-relaxed">
+                    Prefer to start from a blank slate? Skip presets and manually configure every platform, feature module, cloud add-on, and engineering role from zero.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activePresetTitle && onClearPreset) {
+                        onClearPreset();
+                      }
+                      setCurrentStep(2);
+                    }}
+                    className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white hover:bg-[#CDFF8C]/35 border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>{activePresetTitle ? 'Start Custom Instead (Step 2)' : 'Start Custom Configuration (Step 2)'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
