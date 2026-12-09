@@ -5,7 +5,6 @@ import {
   Sliders,
   Users,
   Layers,
-  GitCompare,
   FileText,
   Globe2,
   Coins,
@@ -16,7 +15,7 @@ import {
 import { CURRENCIES, REGIONS } from '@/lib/estimator-data';
 import { CurrencyConfig, LeadProfile } from '@/types/estimator';
 
-export type ViewMode = 'parameters' | 'team' | 'combined' | 'comparison';
+export type ViewMode = 'parameters' | 'team' | 'combined';
 
 interface HeaderProps {
   viewMode: ViewMode;
@@ -209,20 +208,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Users className="w-3.5 h-3.5" />
               <span>2. Team Squad</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setViewMode('comparison')}
-              aria-current={viewMode === 'comparison' ? 'page' : undefined}
-              className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
-                viewMode === 'comparison'
-                  ? 'border-[#082A1C] text-[#082A1C]'
-                  : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
-              }`}
-            >
-              <GitCompare className="w-3.5 h-3.5" />
-              <span>3. Scenario Comparison</span>
             </button>
           </nav>
         )}

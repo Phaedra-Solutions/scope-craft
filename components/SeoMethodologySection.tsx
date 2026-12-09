@@ -44,7 +44,7 @@ export function SeoMethodologySection() {
             </div>
             <p className="text-xs text-[#64707A] leading-relaxed">
               Compare dedicated engineering squads against USA/Canada (100%), Europe (68%), Middle East (50%),
-              South East Asia (40%), and ScopeCraft Dedicated Squads (30%) across 7 currencies including USD, EUR, GBP, CAD, AUD, AED, and SAR.
+              South East Asia (40%), and ScopeCraft Dedicated Squads (25% — 75% savings) across 7 currencies including USD, EUR, GBP, CAD, AUD, AED, and SAR.
             </p>
           </article>
 

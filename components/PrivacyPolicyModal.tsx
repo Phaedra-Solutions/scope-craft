@@ -95,7 +95,12 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             </p>
             <div className="flex items-center space-x-2 text-xs text-[#082A1C] font-bold pt-1">
               <Mail className="w-4 h-4" />
-              <span>privacy@scopecraft.dev</span>
+              <a
+                href="mailto:hello@phaedrasolutions.com"
+                className="hover:underline underline-offset-4"
+              >
+                hello@phaedrasolutions.com
+              </a>
             </div>
           </section>
 

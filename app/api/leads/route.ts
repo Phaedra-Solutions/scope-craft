@@ -301,7 +301,7 @@ export async function POST(req: NextRequest) {
     const safeComplexity = sanitizeText(scopeSnapshot?.complexity, 40) || 'STANDARD';
     const safeDesignLevel = sanitizeText(scopeSnapshot?.designLevel, 40) || 'Standard UI';
     const safeQaLevel = sanitizeText(scopeSnapshot?.qaLevel, 40) || 'Standard';
-    const safeRegionName = sanitizeText(scopeSnapshot?.regionName, 80) || 'ScopeCraft Squad (default) (30%)';
+    const safeRegionName = sanitizeText(scopeSnapshot?.regionName, 80) || 'ScopeCraft Squad (default) (25%)';
 
     const safePlatforms = Array.isArray(scopeSnapshot?.platforms)
       ? scopeSnapshot.platforms.slice(0, 10).map((p) => sanitizeText(p, 30)).filter(Boolean)

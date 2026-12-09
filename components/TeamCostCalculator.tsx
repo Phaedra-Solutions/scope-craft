@@ -26,7 +26,8 @@ import {
   CheckCircle2,
   Cloud,
   Kanban,
-  Percent
+  Percent,
+  TrendingDown
 } from 'lucide-react';
 
 interface TeamCostCalculatorProps {
@@ -108,6 +109,22 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
               </span>.
             </p>
           </div>
+
+          {state.regionId === 'phaedra' ? (
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#CDFF8C] text-[#082A1C] border border-[#082A1C]/15 text-xs font-bold self-start lg:self-auto flex-shrink-0">
+              <TrendingDown className="w-4 h-4" />
+              <span>Save 75% vs US/Canada Onshore</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onChange({ regionId: 'phaedra' })}
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#ECF5EF] hover:bg-[#CDFF8C] text-[#082A1C] border border-[#082A1C]/20 text-xs font-bold self-start lg:self-auto flex-shrink-0 transition-colors cursor-pointer"
+            >
+              <TrendingDown className="w-4 h-4" />
+              <span>Switch to ScopeCraft (25%) · Save 75%</span>
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

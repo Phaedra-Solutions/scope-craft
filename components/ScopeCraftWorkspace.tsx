@@ -24,10 +24,6 @@ const TeamCostCalculator = dynamic(
   () => import('@/components/TeamCostCalculator').then((m) => m.TeamCostCalculator),
   { ssr: false }
 );
-const ScenarioComparison = dynamic(
-  () => import('@/components/ScenarioComparison').then((m) => m.ScenarioComparison),
-  { ssr: false }
-);
 const PresetSelectorModal = dynamic(
   () => import('@/components/PresetSelectorModal').then((m) => m.PresetSelectorModal),
   { ssr: false }
@@ -374,15 +370,6 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
                       exchangeRate={currency.exchangeRate}
                       onOpenExportModal={() => setIsExportModalOpen(true)}
                       onOpenBookingModal={() => setIsBookingModalOpen(true)}
-                    />
-                  )}
-
-                  {viewMode === 'comparison' && (
-                    <ScenarioComparison
-                      currentState={projectState}
-                      onLoadState={setProjectState}
-                      currencySymbol={currency.symbol}
-                      exchangeRate={currency.exchangeRate}
                     />
                   )}
                 </motion.div>

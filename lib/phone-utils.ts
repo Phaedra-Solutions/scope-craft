@@ -197,3 +197,160 @@ export function validateAndFormatE164(
     errorMessage: null
   };
 }
+
+const VALID_COUNTRY_SET = new Set<string>(getCountries());
+
+const TIMEZONE_TO_COUNTRY: Record<string, CountryCode> = {
+  'America/New_York': 'US',
+  'America/Chicago': 'US',
+  'America/Denver': 'US',
+  'America/Los_Angeles': 'US',
+  'America/Phoenix': 'US',
+  'America/Anchorage': 'US',
+  'Pacific/Honolulu': 'US',
+  'America/Detroit': 'US',
+  'America/Indiana/Indianapolis': 'US',
+  'America/Toronto': 'CA',
+  'America/Vancouver': 'CA',
+  'America/Edmonton': 'CA',
+  'America/Winnipeg': 'CA',
+  'America/Halifax': 'CA',
+  'America/St_Johns': 'CA',
+  'America/Mexico_City': 'MX',
+  'America/Sao_Paulo': 'BR',
+  'America/Argentina/Buenos_Aires': 'AR',
+  'America/Bogota': 'CO',
+  'America/Lima': 'PE',
+  'America/Santiago': 'CL',
+  'Europe/London': 'GB',
+  'Europe/Dublin': 'IE',
+  'Europe/Paris': 'FR',
+  'Europe/Berlin': 'DE',
+  'Europe/Amsterdam': 'NL',
+  'Europe/Brussels': 'BE',
+  'Europe/Zurich': 'CH',
+  'Europe/Vienna': 'AT',
+  'Europe/Madrid': 'ES',
+  'Europe/Rome': 'IT',
+  'Europe/Lisbon': 'PT',
+  'Europe/Stockholm': 'SE',
+  'Europe/Oslo': 'NO',
+  'Europe/Copenhagen': 'DK',
+  'Europe/Helsinki': 'FI',
+  'Europe/Warsaw': 'PL',
+  'Europe/Prague': 'CZ',
+  'Europe/Bucharest': 'RO',
+  'Europe/Athens': 'GR',
+  'Europe/Istanbul': 'TR',
+  'Europe/Kiev': 'UA',
+  'Europe/Kyiv': 'UA',
+  'Asia/Dubai': 'AE',
+  'Asia/Riyadh': 'SA',
+  'Asia/Qatar': 'QA',
+  'Asia/Kuwait': 'KW',
+  'Asia/Bahrain': 'BH',
+  'Asia/Muscat': 'OM',
+  'Asia/Amman': 'JO',
+  'Asia/Beirut': 'LB',
+  'Asia/Jerusalem': 'IL',
+  'Africa/Cairo': 'EG',
+  'Africa/Johannesburg': 'ZA',
+  'Africa/Lagos': 'NG',
+  'Africa/Nairobi': 'KE',
+  'Africa/Casablanca': 'MA',
+  'Asia/Karachi': 'PK',
+  'Asia/Kolkata': 'IN',
+  'Asia/Calcutta': 'IN',
+  'Asia/Dhaka': 'BD',
+  'Asia/Colombo': 'LK',
+  'Asia/Kathmandu': 'NP',
+  'Asia/Singapore': 'SG',
+  'Asia/Kuala_Lumpur': 'MY',
+  'Asia/Jakarta': 'ID',
+  'Asia/Bangkok': 'TH',
+  'Asia/Ho_Chi_Minh': 'VN',
+  'Asia/Saigon': 'VN',
+  'Asia/Manila': 'PH',
+  'Asia/Hong_Kong': 'HK',
+  'Asia/Taipei': 'TW',
+  'Asia/Shanghai': 'CN',
+  'Asia/Tokyo': 'JP',
+  'Asia/Seoul': 'KR',
+  'Australia/Sydney': 'AU',
+  'Australia/Melbourne': 'AU',
+  'Australia/Brisbane': 'AU',
+  'Australia/Perth': 'AU',
+  'Australia/Adelaide': 'AU',
+  'Pacific/Auckland': 'NZ'
+};
+
+function toValidCountryCode(code?: string | null): CountryCode | null {
+  if (!code) return null;
+  const upper = code.trim().toUpperCase();
+  return VALID_COUNTRY_SET.has(upper) ? (upper as CountryCode) : null;
+}
+
+export function detectGeoCountryFromBrowser(): CountryCode | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && TIMEZONE_TO_COUNTRY[tz]) {
+      return TIMEZONE_TO_COUNTRY[tz];
+    }
+  } catch {
+    // ignore Intl timezone errors
+  }
+
+  try {
+    const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
+    for (const locale of locales) {
+      const match = locale?.match(/^[a-z]{2,3}[-_]([A-Za-z]{2})$/);
+      if (match) {
+        const code = toValidCountryCode(match[1]);
+        if (code) return code;
+      }
+    }
+  } catch {
+    // ignore navigator errors
+  }
+
+  return null;
+}
+
+export async function detectUserPhoneCountry(): Promise<CountryCode> {
+  try {
+    const serverRes = await fetch('/api/geo', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(2500)
+    });
+    if (serverRes.ok) {
+      const data = (await serverRes.json()) as { country?: string | null; source?: string };
+      const code = toValidCountryCode(data?.country);
+      if (code && data.source !== 'accept-language') {
+        return code;
+      }
+      if (code && data.source === 'accept-language') {
+        const tzHint = detectGeoCountryFromBrowser();
+        return tzHint || code;
+      }
+    }
+  } catch {
+    // ignore network failure and continue to browser fallbacks
+  }
+
+  try {
+    const clientGeoRes = await fetch('https://get.geojs.io/v1/ip/country.json', {
+      signal: AbortSignal.timeout(2000)
+    });
+    if (clientGeoRes.ok) {
+      const data = (await clientGeoRes.json()) as { country?: string };
+      const code = toValidCountryCode(data?.country);
+      if (code) return code;
+    }
+  } catch {
+    // ignore blocked/offline external geo call
+  }
+
+  return detectGeoCountryFromBrowser() || 'US';
+}

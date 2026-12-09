@@ -38,7 +38,7 @@ export const SEO_FAQ_ITEMS: SeoFaqItem[] = [
   {
     question: 'Which regional engineering rate benchmarks can I compare?',
     answer:
-      'You can benchmark delivery costs across ScopeCraft Dedicated Squads (30% rate index), South East Asia (40%), Middle East (50%), Europe (68%), and USA/Canada (100% onshore baseline), and display estimates in USD, EUR, GBP, CAD, AUD, AED, or SAR.'
+      'You can benchmark delivery costs across ScopeCraft Dedicated Squads (25% rate index — 75% cost savings), South East Asia (40%), Middle East (50%), Europe (68%), and USA/Canada (100% onshore baseline), and display estimates in USD, EUR, GBP, CAD, AUD, AED, or SAR.'
   },
   {
     question: 'Does the Risk Buffer affect effort hours or project cost?',

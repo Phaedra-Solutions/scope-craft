@@ -36,7 +36,7 @@ export function calculateEffectiveMemberRate(
   }
 
   const region = REGIONS.find((r) => r.id === normalizedRegionId) || REGIONS.find((r) => r.id === 'phaedra') || REGIONS[0];
-  const regionMultiplier = region ? region.rateMultiplier : 0.30;
+  const regionMultiplier = region ? region.rateMultiplier : 0.25;
 
   const expConfig = EXPERIENCE_MULTIPLIERS[experienceLevel] || EXPERIENCE_MULTIPLIERS.senior;
 

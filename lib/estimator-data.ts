@@ -24,9 +24,9 @@ export const REGIONS: RegionConfig[] = [
     id: 'phaedra',
     name: 'ScopeCraft Squad (default)',
     flag: '⚡',
-    rateMultiplier: 0.30,
-    avgSeniorRate: 33,
-    description: 'ScopeCraft dedicated agile engineering teams & high-velocity delivery (30% benchmark)'
+    rateMultiplier: 0.25,
+    avgSeniorRate: 28,
+    description: 'ScopeCraft dedicated agile engineering teams & high-velocity delivery (25% benchmark — 75% cost savings)'
   },
   {
     id: 'us_canada',

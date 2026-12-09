@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ProjectState, EstimateResult } from '@/types/estimator';
 import { REGIONS } from '@/lib/estimator-data';
+import { calculateEstimate } from '@/lib/estimator-engine';
 import {
   FileText,
   Clock,
@@ -12,6 +13,7 @@ import {
   Lock,
   BookmarkPlus,
   TrendingUp,
+  TrendingDown,
   ShieldCheck,
   CalendarCheck,
   ArrowRight
@@ -44,6 +46,22 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
   const convertedSaasMonthly = Math.round(estimate.monthlySaaSCost * exchangeRate);
   const totalHeadcount = state.team.reduce((acc, m) => acc + m.count, 0);
   const region = REGIONS.find((r) => r.id === state.regionId) || REGIONS[0];
+
+  const { savingsVsUs, savingsPctVsUs } = useMemo(() => {
+    const usGrand =
+      state.regionId === 'us_canada'
+        ? estimate.grandTotalCost
+        : calculateEstimate({ ...state, regionId: 'us_canada' }).grandTotalCost;
+    const scGrand =
+      state.regionId === 'phaedra'
+        ? estimate.grandTotalCost
+        : calculateEstimate({ ...state, regionId: 'phaedra' }).grandTotalCost;
+    const usConv = Math.round(usGrand * exchangeRate);
+    const scConv = Math.round(scGrand * exchangeRate);
+    const diff = Math.max(0, usConv - scConv);
+    const pct = usConv > 0 ? Math.round((diff / usConv) * 100) : 75;
+    return { savingsVsUs: diff, savingsPctVsUs: pct };
+  }, [state, estimate.grandTotalCost, exchangeRate]);
 
   return (
     <aside className="hidden lg:flex lg:flex-col w-80 xl:w-96 flex-shrink-0 sticky top-0 h-screen bg-[#082A1C] text-white border-l border-[#16422F] overflow-y-auto no-scrollbar">
@@ -86,6 +104,18 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                 <div className="text-[11px] text-[#94A3B8] tabular-nums">
                   Range: {currencySymbol}{Math.round(convertedGrandTotal * 0.92).toLocaleString()} – {currencySymbol}{Math.round(convertedGrandTotal * 1.12).toLocaleString()}
                 </div>
+                <div className="pt-1.5 flex items-center space-x-1.5 text-[11px] font-semibold text-[#CDFF8C]">
+                  <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
+                  {state.regionId === 'phaedra' ? (
+                    <span className="tabular-nums">
+                      Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%) vs US/Canada
+                    </span>
+                  ) : (
+                    <span className="tabular-nums text-[#E2E8F0]">
+                      ScopeCraft Squad (25%) saves {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%)
+                    </span>
+                  )}
+                </div>
               </>
             ) : (
               <>
@@ -94,7 +124,15 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                   <span>{currencySymbol} ••,•••</span>
                 </div>
                 <div className="text-[11px] text-[#94A3B8]">
-                  Submit Step 5 lead form to unlock exact cost & SOW
+                  Submit Step 5 lead form to unlock exact cost &amp; SOW
+                </div>
+                <div className="pt-1 flex items-center space-x-1.5 text-[11px] font-semibold text-[#CDFF8C]">
+                  <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>
+                    {state.regionId === 'phaedra'
+                      ? 'ScopeCraft Squad: 75% savings vs US/Canada'
+                      : 'ScopeCraft Squad (25%) saves 75% vs US/CA'}
+                  </span>
                 </div>
               </>
             )}

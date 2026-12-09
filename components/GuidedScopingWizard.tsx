@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ProjectState,
@@ -16,7 +16,11 @@ import { sendLeadToGHL } from '@/lib/ghl-sync';
 import { CountryCode } from 'libphonenumber-js/max';
 import { PrivacyPolicyModal } from '@/components/PrivacyPolicyModal';
 import { PhoneInputField } from '@/components/PhoneInputField';
-import { validateAndFormatE164 } from '@/lib/phone-utils';
+import {
+  validateAndFormatE164,
+  detectGeoCountryFromBrowser,
+  detectUserPhoneCountry
+} from '@/lib/phone-utils';
 import { smoothScrollToTop } from '@/lib/scroll-utils';
 import {
   Sparkles,
@@ -121,6 +125,30 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
   });
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const hasManualPhoneCountryRef = useRef(false);
+
+  // Auto-select visitor's phone country flag from geolocation on mount
+  useEffect(() => {
+    let cancelled = false;
+    const immediateGeo = detectGeoCountryFromBrowser();
+    if (!hasManualPhoneCountryRef.current && immediateGeo && immediateGeo !== 'US') {
+      setLeadForm((prev) =>
+        hasManualPhoneCountryRef.current ? prev : { ...prev, phoneCountry: immediateGeo }
+      );
+    }
+
+    detectUserPhoneCountry().then((detectedCountry) => {
+      if (!cancelled && !hasManualPhoneCountryRef.current) {
+        setLeadForm((prev) =>
+          hasManualPhoneCountryRef.current ? prev : { ...prev, phoneCountry: detectedCountry }
+        );
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Helper to update wizard project state
   const updateState = (updates: Partial<ProjectState>) => {
@@ -1084,7 +1112,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 </h3>
               </div>
               <div className="text-xs font-bold px-3 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] border border-[#082A1C]/15 self-start sm:self-auto">
-                Dedicated Offshore Benchmark: ~70% Cost Advantage
+                Dedicated Offshore Benchmark: ~75% Cost Advantage
               </div>
             </div>
 
@@ -1133,7 +1161,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                           <p className={`text-xs leading-relaxed ${isSelected ? 'text-[#94A3B8]' : 'text-[#4B5862]'}`}>
                             Senior dedicated agile engineering squads delivering Tier-1 velocity at just{' '}
                             <strong className={isSelected ? 'text-white' : 'text-[#082A1C]'}>
-                              30% of onshore agency rates
+                              25% of onshore agency rates
                             </strong>
                             .
                           </p>
@@ -1430,6 +1458,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   required
                   country={leadForm.phoneCountry}
                   onCountryChange={(nextCountry) => {
+                    hasManualPhoneCountryRef.current = true;
                     setLeadForm((prev) => {
                       const updated = { ...prev, phoneCountry: nextCountry };
                       if (formErrors.phone && prev.phone.trim()) {

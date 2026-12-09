@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ProjectState, EstimateResult } from '@/types/estimator';
 import { CostCharts } from './CostCharts';
 import { GanttTimelineBreakdown } from './GanttTimelineBreakdown';
+import { ScenarioComparison } from './ScenarioComparison';
 import { FEATURE_CATALOG, TEAM_ROLES, REGIONS } from '@/lib/estimator-data';
 import { calculateEstimate, generateRecommendedTeam } from '@/lib/estimator-engine';
 import {
@@ -19,7 +20,8 @@ import {
   Sparkles,
   ArrowRight,
   CalendarCheck,
-  Check
+  Check,
+  TrendingDown
 } from 'lucide-react';
 
 interface CombinedStudioProps {
@@ -56,6 +58,28 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
   const convertedGrandTotal = Math.round(estimate.grandTotalCost * exchangeRate);
   const convertedMonthlyBurn = Math.round(estimate.teamMonthlyBurnRate * exchangeRate);
   const region = REGIONS.find((r) => r.id === state.regionId) || REGIONS[0];
+
+  const { convertedUsTotal, convertedScopeCraftTotal, savingsVsUs, savingsPctVsUs } = useMemo(() => {
+    const usGrand =
+      state.regionId === 'us_canada'
+        ? estimate.grandTotalCost
+        : calculateEstimate({ ...state, regionId: 'us_canada' }).grandTotalCost;
+    const scGrand =
+      state.regionId === 'phaedra'
+        ? estimate.grandTotalCost
+        : calculateEstimate({ ...state, regionId: 'phaedra' }).grandTotalCost;
+
+    const usConv = Math.round(usGrand * exchangeRate);
+    const scConv = Math.round(scGrand * exchangeRate);
+    const diff = Math.max(0, usConv - scConv);
+    const pct = usConv > 0 ? Math.round((diff / usConv) * 100) : 75;
+    return {
+      convertedUsTotal: usConv,
+      convertedScopeCraftTotal: scConv,
+      savingsVsUs: diff,
+      savingsPctVsUs: pct
+    };
+  }, [state, estimate.grandTotalCost, exchangeRate]);
 
   const handleAutoSyncTeam = () => {
     const prevCount = state.team.reduce((acc, m) => acc + m.count, 0);
@@ -118,6 +142,42 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
               <strong className="text-white">{state.profitMarginPercent}% agency margin</strong>, and{' '}
               <strong className="text-white">{state.maintenancePeriod.replace('_', ' ')}</strong> post-launch SLA.
             </p>
+
+            {/* ScopeCraft Squad Cost-Savings Highlight */}
+            {state.regionId === 'phaedra' ? (
+              <div className="mt-4 inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0F3827] border border-[#CDFF8C]/35 text-xs">
+                <TrendingDown className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+                <span className="font-semibold text-white">
+                  ScopeCraft Squad (25% Index):{' '}
+                  <strong className="text-[#CDFF8C] tabular-nums">
+                    Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%)
+                  </strong>{' '}
+                  <span className="text-[#94A3B8]">
+                    vs. {currencySymbol}{convertedUsTotal.toLocaleString()} US/Canada onshore
+                  </span>
+                </span>
+              </div>
+            ) : (
+              <div className="mt-4 inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0F3827] border border-[#1E4F3A] text-xs">
+                <TrendingDown className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+                <span className="text-[#E2E8F0]">
+                  ScopeCraft Squad (25% Index):{' '}
+                  <strong className="text-[#CDFF8C] tabular-nums">
+                    {currencySymbol}{convertedScopeCraftTotal.toLocaleString()}
+                  </strong>{' '}
+                  <span className="text-[#94A3B8]">
+                    (Save {currencySymbol}{savingsVsUs.toLocaleString()} / {savingsPctVsUs}% vs USA)
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onChange({ regionId: 'phaedra' })}
+                  className="px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] font-bold text-[11px] hover:bg-[#bfff6e] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Switch to ScopeCraft (25%)
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Quick Metrics Strip */}
@@ -164,6 +224,14 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           </div>
         </div>
       </div>
+
+      {/* 2. Regional & Scenario Comparison (USA, Middle East, ScopeCraft) */}
+      <ScenarioComparison
+        currentState={state}
+        onLoadState={(nextState) => onChange(nextState)}
+        currencySymbol={currencySymbol}
+        exchangeRate={exchangeRate}
+      />
 
       {/* Next Step: Prominent Animated Booking Consultation CTA */}
       <motion.div
