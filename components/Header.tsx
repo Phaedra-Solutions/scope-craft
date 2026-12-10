@@ -61,18 +61,18 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center space-x-2">
                 <span className="font-semibold text-[#082A1C] text-sm lb-heading whitespace-nowrap">ScopeCraft</span>
-                <span className="text-[#94A3B8]">/</span>
+                <span className="text-[#4B5862]">/</span>
                 <input
                   type="text"
                   value={projectName}
                   onChange={(e) => onChangeProjectName(e.target.value)}
                   aria-label="Project name"
-                  className="font-semibold text-sm text-[#082A1C] bg-transparent hover:bg-[#F4F7F9] focus:bg-[#F4F7F9] px-2 py-0.5 rounded-lg border border-transparent hover:border-[#DDE3E7] focus:border-[#082A1C] transition-all duration-200 focus:outline-none max-w-[220px] sm:max-w-xs truncate placeholder:text-[#64707A]"
+                  className="font-semibold text-base sm:text-sm text-[#082A1C] bg-transparent hover:bg-[#F4F7F9] focus:bg-[#F4F7F9] px-2 py-0.5 rounded-lg border border-transparent hover:border-[#DDE3E7] focus:border-[#082A1C] transition-all duration-200 focus:outline-none max-w-[220px] sm:max-w-xs truncate placeholder:text-[#5F6C76]"
                   placeholder="Project Name..."
                   title="Click to rename project"
                 />
               </div>
-              <p className="text-xs text-[#64707A]">
+              <p className="text-xs text-[#4B5862]">
                 Precision Software Scoping & Architecture Studio
               </p>
             </div>
@@ -103,12 +103,12 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Location Benchmark Dropdown */}
             <div className="flex items-center space-x-2 bg-[#F4F7F9] border border-[#DDE3E7] hover:border-[#082A1C]/40 rounded-xl px-3 py-2 transition-colors">
-              <Globe2 className="w-3.5 h-3.5 text-[#64707A] flex-shrink-0" />
+              <Globe2 className="w-3.5 h-3.5 text-[#4B5862] flex-shrink-0" />
               <select
                 value={regionId}
                 onChange={(e) => setRegionId(e.target.value)}
                 aria-label="Select location rate benchmark"
-                className="bg-transparent text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent text-base sm:text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer pr-1"
                 title="Select location rate benchmark"
               >
                 {REGIONS.map((r) => (
@@ -121,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Currency Selector */}
             <div className="flex items-center space-x-2 bg-[#F4F7F9] border border-[#DDE3E7] hover:border-[#082A1C]/40 rounded-xl px-3 py-2 transition-colors">
-              <Coins className="w-3.5 h-3.5 text-[#64707A] flex-shrink-0" />
+              <Coins className="w-3.5 h-3.5 text-[#4B5862] flex-shrink-0" />
               <select
                 value={currency.code}
                 onChange={(e) => {
@@ -129,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
                   if (found) setCurrency(found);
                 }}
                 aria-label="Select display currency"
-                className="bg-transparent text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer"
+                className="bg-transparent text-base sm:text-xs font-semibold text-[#082A1C] focus:outline-none cursor-pointer"
                 title="Select display currency"
               >
                 {CURRENCIES.map((c) => (
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onReset}
               title="Reset & Start Fresh (Clear all saved data)"
               aria-label="Reset & Start Fresh"
-              className="p-2 text-[#64707A] hover:text-[#082A1C] bg-[#F4F7F9] hover:bg-[#DDE3E7]/50 border border-[#DDE3E7] hover:border-[#082A1C]/40 rounded-xl transition-all duration-200 active:scale-[0.98]"
+              className="p-2 text-[#4B5862] hover:text-[#082A1C] bg-[#F4F7F9] hover:bg-[#DDE3E7]/50 border border-[#DDE3E7] hover:border-[#082A1C]/40 rounded-xl transition-all duration-200 active:scale-[0.98]"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'combined'
                   ? 'border-[#082A1C] text-[#082A1C]'
-                  : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                  : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'parameters'
                   ? 'border-[#082A1C] text-[#082A1C]'
-                  : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                  : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
               }`}
             >
               <Sliders className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                 viewMode === 'team'
                   ? 'border-[#082A1C] text-[#082A1C]'
-                  : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                  : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />

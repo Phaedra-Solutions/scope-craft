@@ -76,7 +76,7 @@ const PHASE_THEMES: Record<number, { bar: string; light: string; text: string; b
   5: {
     bar: 'bg-[#64707A]',
     light: 'bg-[#64707A]/10',
-    text: 'text-[#64707A]',
+    text: 'text-[#4B5862]',
     border: 'border-[#64707A]/20',
     hover: 'hover:bg-[#525D66]'
   }
@@ -317,14 +317,14 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
       {/* 1. Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#DDE3E7]">
         <div>
-          <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#64707A] mb-1.5">
+          <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#4B5862] mb-1.5">
             <Calendar className="w-3.5 h-3.5 text-[#082A1C]" />
             <span>Interactive Delivery Schedule & Phase GANTT</span>
           </div>
           <h2 className="text-lg font-semibold text-[#082A1C] lb-heading">
             Engineering Timeline &amp; Module Phase Breakdown
           </h2>
-          <p className="text-xs text-[#64707A] max-w-2xl mt-0.5">
+          <p className="text-sm text-[#4B5862] max-w-2xl mt-1 leading-relaxed">
             Dynamic Gantt chart modeling parallel sprint velocities, dependencies, and delivery windows for all{' '}
             <strong className="text-[#082A1C] font-semibold">{state.selectedFeatureIds.length} scoped modules</strong> across{' '}
             <strong className="text-[#082A1C] font-semibold tabular-nums">{totalWeeks} weeks</strong>.
@@ -339,7 +339,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               viewMode === 'phases'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             Phased Timeline
@@ -350,7 +350,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               viewMode === 'modules'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             Module Sprints ({scheduledModules.length})
@@ -361,7 +361,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               viewMode === 'critical_path'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             Critical Path
@@ -372,45 +372,45 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
       {/* 2. Timeline Summary Metrics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F4F7F9] p-4 rounded-xl border border-[#DDE3E7]">
         <div>
-          <div className="text-[11px] font-medium text-[#64707A]">Total Delivery Span</div>
+          <div className="text-xs font-medium text-[#4B5862]">Total Delivery Span</div>
           <div className="text-sm font-semibold text-[#082A1C] flex items-center space-x-1.5 mt-0.5 tabular-nums">
             <Clock className="w-4 h-4 text-[#082A1C]" />
             <span>{totalWeeks} Calendar Weeks</span>
           </div>
-          <div className="text-[10px] text-[#64707A] mt-0.5 tabular-nums">
+          <div className="text-xs text-[#4B5862] mt-0.5 tabular-nums">
             ~{estimate.estimatedTimelineMonths} Months ({Math.ceil(totalWeeks / 2)} Sprints)
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-medium text-[#64707A]">Engineering Capacity</div>
+          <div className="text-xs font-medium text-[#4B5862]">Engineering Capacity</div>
           <div className="text-sm font-semibold text-[#082A1C] flex items-center space-x-1.5 mt-0.5 tabular-nums">
             <Users className="w-4 h-4 text-[#082A1C]" />
             <span>{state.team.reduce((sum, m) => sum + m.count, 0)} Active Roles</span>
           </div>
-          <div className="text-[10px] text-[#082A1C] font-semibold mt-0.5 tabular-nums">
+          <div className="text-xs text-[#082A1C] font-semibold mt-0.5 tabular-nums">
             {estimate.teamTotalMonthlyCapacityHours} hrs/mo sprint velocity
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-medium text-[#64707A]">Scheduled Scope</div>
+          <div className="text-xs font-medium text-[#4B5862]">Scheduled Scope</div>
           <div className="text-sm font-semibold text-[#082A1C] flex items-center space-x-1.5 mt-0.5 tabular-nums">
             <Zap className="w-4 h-4 text-[#082A1C]" />
             <span>{scheduledModules.length} Technical Modules</span>
           </div>
-          <div className="text-[10px] text-[#082A1C] font-semibold mt-0.5 tabular-nums">
+          <div className="text-xs text-[#082A1C] font-semibold mt-0.5 tabular-nums">
             {estimate.totalHours} total engineering hours
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-medium text-[#64707A]">Schedule Target Status</div>
+          <div className="text-xs font-medium text-[#4B5862]">Schedule Target Status</div>
           <div className="text-sm font-semibold text-[#082A1C] flex items-center space-x-1.5 mt-0.5">
             <CheckCircle2 className="w-4 h-4 text-[#082A1C]" />
             <span className="capitalize">{estimate.velocityStatus}</span>
           </div>
-          <div className="text-[10px] text-[#64707A] mt-0.5 tabular-nums">
+          <div className="text-xs text-[#4B5862] mt-0.5 tabular-nums">
             Target: {state.targetTimelineWeeks}w vs Projected: {estimate.estimatedTimelineWeeks}w
           </div>
         </div>
@@ -425,7 +425,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
               <Flag className="w-3.5 h-3.5 text-[#082A1C]" />
               <span>Key Delivery Milestones & Quality Gates</span>
             </span>
-            <span className="text-[11px] font-medium text-[#64707A]">
+            <span className="text-xs font-medium text-[#4B5862]">
               5 Primary Releases
             </span>
           </div>
@@ -434,16 +434,16 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             {milestones.map((m, idx) => (
               <div
                 key={idx}
-                className="bg-white p-2.5 rounded-lg border border-[#DDE3E7] text-[11px]"
+                className="bg-white p-2.5 rounded-lg border border-[#DDE3E7] text-xs"
               >
-                <div className="flex items-center justify-between text-[#64707A] mb-1">
+                <div className="flex items-center justify-between text-[#4B5862] mb-1">
                   <span className="font-semibold text-[#082A1C] tabular-nums">Week {m.week}</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-semibold tabular-nums">
+                  <span className="text-xs px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-semibold tabular-nums">
                     M{idx + 1}
                   </span>
                 </div>
                 <div className="font-semibold text-[#082A1C] leading-snug line-clamp-1">{m.title}</div>
-                <div className="text-[10px] text-[#64707A] line-clamp-1 mt-0.5">{m.description}</div>
+                <div className="text-xs text-[#4B5862] line-clamp-1 mt-0.5">{m.description}</div>
               </div>
             ))}
           </div>
@@ -456,13 +456,13 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             <div className="grid grid-cols-12 bg-[#F4F7F9] border-b border-[#DDE3E7] text-[#082A1C] text-xs font-semibold divide-x divide-[#DDE3E7]">
               <div className="col-span-4 p-3 flex items-center justify-between">
                 <span>Phase & Module Specification</span>
-                <span className="text-[11px] font-medium text-[#64707A]">Duration</span>
+                <span className="text-xs font-medium text-[#4B5862]">Duration</span>
               </div>
               <div className="col-span-8 p-3 flex items-center justify-between relative">
-                <span className="text-[#082A1C] font-semibold text-[11px]">
+                <span className="text-[#082A1C] font-semibold text-xs">
                   Sprint Timeline (Weeks 1 to {totalWeeks})
                 </span>
-                <div className="flex items-center space-x-2 text-[10px] text-[#64707A] font-medium">
+                <div className="flex items-center space-x-2 text-xs text-[#4B5862] font-medium">
                   <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#CDFF8C] border border-[#082A1C]/30"></span>
                   <span>Milestone / Sprint</span>
                 </div>
@@ -470,7 +470,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             </div>
 
             {/* Week Columns Bar Indicator */}
-            <div className="grid grid-cols-12 bg-[#F4F7F9]/60 border-b border-[#DDE3E7] text-[10px] font-semibold text-[#64707A] divide-x divide-[#DDE3E7]">
+            <div className="grid grid-cols-12 bg-[#F4F7F9]/60 border-b border-[#DDE3E7] text-xs font-semibold text-[#4B5862] divide-x divide-[#DDE3E7]">
               <div className="col-span-4 px-3 py-1.5 flex items-center justify-between">
                 <span>Workstream Item</span>
                 <span>Effort (Hrs)</span>
@@ -506,7 +506,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                             onClick={() => togglePhaseExpand(phase.id)}
                             className="flex items-center space-x-2 text-left w-full group transition-all duration-200 active:scale-[0.98]"
                           >
-                            <span className="p-0.5 rounded text-[#64707A] group-hover:text-[#082A1C] transition-all duration-200">
+                            <span className="p-0.5 rounded text-[#4B5862] group-hover:text-[#082A1C] transition-all duration-200">
                               {isExpanded ? (
                                 <ChevronDown className="w-3.5 h-3.5" />
                               ) : (
@@ -517,7 +517,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                               <div className="font-semibold text-xs text-[#082A1C] transition-all duration-200 flex items-center space-x-1.5">
                                 <span>{phase.name}</span>
                               </div>
-                              <div className="text-[10px] text-[#64707A] line-clamp-1">
+                              <div className="text-xs text-[#4B5862] line-clamp-1">
                                 {phase.description}
                               </div>
                             </div>
@@ -537,7 +537,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                               left: `${phaseStartPct}%`,
                               width: `${phaseWidthPct}%`
                             }}
-                            className={`relative h-6 rounded-lg ${phase.color.bar} text-white shadow-sm flex items-center justify-between px-2.5 text-[10px] font-semibold z-10 transition-all duration-200 hover:brightness-110 tabular-nums`}
+                            className={`relative h-6 rounded-lg ${phase.color.bar} text-white shadow-sm flex items-center justify-between px-2.5 text-xs font-semibold z-10 transition-all duration-200 hover:brightness-110 tabular-nums`}
                           >
                             <span className="truncate">W{phase.startWeek} – W{phase.endWeek}</span>
                             <span className="text-[#CDFF8C] ml-1">{phase.percentage}%</span>
@@ -575,11 +575,11 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                                     <div className="font-semibold text-xs text-[#082A1C] truncate">
                                       {item.feature.name}
                                     </div>
-                                    <div className="text-[10px] text-[#64707A] capitalize">
+                                    <div className="text-xs text-[#4B5862] capitalize">
                                       {item.feature.category.replace('_', ' ')} · {item.roles[0]}
                                     </div>
                                   </div>
-                                  <span className="text-[11px] font-semibold text-[#082A1C] bg-white px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 ml-2 tabular-nums">
+                                  <span className="text-xs font-semibold text-[#082A1C] bg-white px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 ml-2 tabular-nums">
                                     {item.adjustedHours}h
                                   </span>
                                 </div>
@@ -596,14 +596,14 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                                       left: `${modStartPct}%`,
                                       width: `${modWidthPct}%`
                                     }}
-                                    className={`relative h-5 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-[10px] font-semibold z-10 transition-all duration-200 tabular-nums ${
+                                    className={`relative h-5 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 transition-all duration-200 tabular-nums ${
                                       isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
                                     }`}
                                   >
-                                    <span className="truncate text-[9px]">
+                                    <span className="truncate text-xs">
                                       W{item.startWeek}–W{item.endWeek}
                                     </span>
-                                    <span className="text-[9px] text-[#CDFF8C] hidden sm:inline">
+                                    <span className="text-xs text-[#CDFF8C] hidden sm:inline">
                                       {item.durationWeeks}w
                                     </span>
                                   </div>
@@ -649,11 +649,11 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                           <div className="font-semibold text-xs text-[#082A1C] truncate">
                             {item.feature.name}
                           </div>
-                          <div className="text-[10px] text-[#64707A] capitalize">
+                          <div className="text-xs text-[#4B5862] capitalize">
                             {item.phaseName} · {item.roles[0]}
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#082A1C] bg-[#F4F7F9] px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 ml-2 tabular-nums">
+                        <span className="text-xs font-semibold text-[#082A1C] bg-[#F4F7F9] px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 ml-2 tabular-nums">
                           {item.adjustedHours}h
                         </span>
                       </div>
@@ -670,12 +670,12 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                             left: `${modStartPct}%`,
                             width: `${modWidthPct}%`
                           }}
-                          className={`relative h-6 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-[10px] font-semibold z-10 transition-all duration-200 tabular-nums ${
+                          className={`relative h-6 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 transition-all duration-200 tabular-nums ${
                             isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
                           }`}
                         >
                           <span className="truncate">W{item.startWeek} – W{item.endWeek}</span>
-                          <span className="text-[10px] text-[#CDFF8C] hidden sm:inline">
+                          <span className="text-xs text-[#CDFF8C] hidden sm:inline">
                             {item.durationWeeks} Weeks
                           </span>
                         </div>
@@ -718,11 +718,11 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                             <div className="font-semibold text-xs text-[#082A1C] truncate">
                               {item.feature.name}
                             </div>
-                            <div className="text-[10px] text-[#64707A]">
+                            <div className="text-xs text-[#4B5862]">
                               {item.phaseName}
                             </div>
                           </div>
-                          <span className="text-[10px] font-semibold text-[#082A1C] bg-[#CDFF8C] px-2 py-0.5 rounded">
+                          <span className="text-xs font-semibold text-[#082A1C] bg-[#CDFF8C] px-2 py-0.5 rounded">
                             Critical
                           </span>
                         </div>
@@ -739,7 +739,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                               left: `${modStartPct}%`,
                               width: `${modWidthPct}%`
                             }}
-                            className="relative h-6 rounded-md bg-[#082A1C] text-white shadow-sm flex items-center justify-between px-2 text-[10px] font-semibold z-10 tabular-nums"
+                            className="relative h-6 rounded-md bg-[#082A1C] text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 tabular-nums"
                           >
                             <span className="truncate">W{item.startWeek} – W{item.endWeek}</span>
                             <span className="text-[#CDFF8C]">{item.durationWeeks}w</span>
@@ -759,20 +759,20 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
         <div className="p-5 bg-[#082A1C] text-white border border-[#1A4733] rounded-xl space-y-3 transition-all duration-200">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold text-white flex items-center flex-wrap gap-2">
+              <div className="text-xs sm:text-sm font-semibold text-white flex items-center flex-wrap gap-2">
                 <span>{selectedModule.feature.name}</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C] font-semibold">
+                <span className="text-xs px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C] font-semibold">
                   {selectedModule.phaseName}
                 </span>
               </div>
-              <p className="text-[11px] text-[#94A3B8] mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1 max-w-2xl leading-relaxed">
                 {selectedModule.feature.description}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setSelectedModuleId(null)}
-              className="text-xs text-[#94A3B8] hover:text-white font-semibold px-2.5 py-1 rounded-lg bg-[#0F3827] border border-[#1E4F3A] transition-all duration-200 active:scale-[0.98]"
+              className="text-xs text-[#CBD5E1] hover:text-white font-semibold px-2.5 py-1 rounded-lg bg-[#0F3827] border border-[#1E4F3A] transition-all duration-200 active:scale-[0.98]"
             >
               Close
             </button>
@@ -780,32 +780,32 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2 border-t border-[#1A4733]">
             <div>
-              <span className="text-[#94A3B8] text-[10px] uppercase font-semibold">Active Window</span>
+              <span className="text-[#CBD5E1] text-xs uppercase font-semibold">Active Window</span>
               <div className="font-semibold text-white tabular-nums">
                 Week {selectedModule.startWeek} → Week {selectedModule.endWeek}
               </div>
             </div>
             <div>
-              <span className="text-[#94A3B8] text-[10px] uppercase font-semibold">Effort & Duration</span>
+              <span className="text-[#CBD5E1] text-xs uppercase font-semibold">Effort & Duration</span>
               <div className="font-semibold text-[#CDFF8C] tabular-nums">
                 {selectedModule.adjustedHours} hrs (~{selectedModule.durationWeeks} weeks)
               </div>
             </div>
             <div>
-              <span className="text-[#94A3B8] text-[10px] uppercase font-semibold">Assigned Roles</span>
+              <span className="text-[#CBD5E1] text-xs uppercase font-semibold">Assigned Roles</span>
               <div className="font-semibold text-white truncate">
                 {selectedModule.roles.join(', ')}
               </div>
             </div>
             <div>
-              <span className="text-[#94A3B8] text-[10px] uppercase font-semibold">Estimated Allocation</span>
+              <span className="text-[#CBD5E1] text-xs uppercase font-semibold">Estimated Allocation</span>
               <div className="font-semibold text-[#CDFF8C] tabular-nums">
                 {currencySymbol}{selectedModule.estimatedCost.toLocaleString()}
               </div>
             </div>
           </div>
 
-          <div className="text-[11px] text-white/90 bg-[#0F3827] p-2.5 rounded-lg border border-[#1E4F3A] flex items-center space-x-2">
+          <div className="text-xs text-white/90 bg-[#0F3827] p-2.5 rounded-lg border border-[#1E4F3A] flex items-center space-x-2">
             <CheckCircle2 className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
             <span>
               <strong className="text-white">Milestone Deliverable:</strong> {selectedModule.deliverable}
@@ -815,11 +815,11 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
       )}
 
       {/* 5. Phase Legend Strip */}
-      <div className="flex items-center justify-between text-xs text-[#64707A] pt-3 border-t border-[#DDE3E7] flex-wrap gap-3">
+      <div className="flex items-center justify-between text-xs text-[#4B5862] pt-3 border-t border-[#DDE3E7] flex-wrap gap-3">
         <div className="flex items-center space-x-4 flex-wrap gap-y-2">
-          <span className="text-[#082A1C] font-semibold text-[11px]">Phase Streams:</span>
+          <span className="text-[#082A1C] font-semibold text-xs">Phase Streams:</span>
           {highLevelPhases.map((p) => (
-            <div key={p.id} className="flex items-center space-x-1.5 text-[11px]">
+            <div key={p.id} className="flex items-center space-x-1.5 text-xs">
               <span className={`w-3 h-3 rounded-sm ${p.color.bar}`}></span>
               <span className="font-medium text-[#082A1C]">
                 P{p.id}: {p.name.split(':')[1]?.trim() || p.name}
@@ -828,7 +828,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
           ))}
         </div>
 
-        <div className="text-[11px] text-[#64707A] italic">
+        <div className="text-xs text-[#4B5862] italic">
           * Timeline dynamically recalibrates when squad headcount or modules change.
         </div>
       </div>

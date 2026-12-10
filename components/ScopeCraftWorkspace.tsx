@@ -180,7 +180,7 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
         popup: 'lb-swal-popup',
         icon: '!border-amber-200 !bg-amber-50/80',
         title: '!font-sans !text-xl !font-bold !text-[#082A1C] lb-heading !pt-1',
-        htmlContainer: '!font-sans !text-xs sm:!text-sm !text-[#64707A] !leading-relaxed',
+        htmlContainer: '!font-sans !text-sm !text-[#4B5862] !leading-relaxed',
         actions: '!w-full !flex !items-center !justify-center !gap-3 !pt-5 !mt-5 !border-t !border-[#DDE3E7]',
         confirmButton: 'px-5 py-2.5 rounded-xl font-bold text-xs lb-btn-primary shadow-sm active:scale-[0.98] cursor-pointer',
         cancelButton: 'px-5 py-2.5 rounded-xl font-semibold text-xs text-[#082A1C] bg-[#F4F7F9] hover:bg-[#DDE3E7]/70 border border-[#DDE3E7] transition-all duration-200 active:scale-[0.98] cursor-pointer'
@@ -330,7 +330,7 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
                     ? `${projectState.projectName} – Cost & Team Studio`
                     : 'Software Cost & Team Estimator Studio'}
                 </h1>
-                <p className="text-xs text-[#64707A] mt-0.5">
+                <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
                   Configure technical scope parameters, squad composition, regional rates, and delivery scenarios.
                 </p>
               </div>
@@ -400,7 +400,7 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center space-x-4">
             <div>
-              <span className="text-[10px] uppercase font-semibold text-[#94A3B8] block">
+              <span className="text-xs uppercase font-semibold text-[#CBD5E1] block">
                 {effectiveUnlocked ? 'Total Est. Cost' : 'Investment'}
               </span>
               <span className="text-lg sm:text-xl font-bold text-[#CDFF8C] tracking-tight tabular-nums">
@@ -411,7 +411,7 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
             </div>
 
             <div className="hidden sm:block border-l border-[#1A4332] pl-3">
-              <span className="text-[10px] uppercase font-semibold text-[#94A3B8] block">Timeline</span>
+              <span className="text-xs uppercase font-semibold text-[#CBD5E1] block">Timeline</span>
               <span className="text-xs font-semibold text-white flex items-center space-x-1 tabular-nums">
                 <Clock className="w-3.5 h-3.5 text-[#CDFF8C]" />
                 <span>{estimate.estimatedTimelineWeeks}w ({estimate.totalHours}h)</span>
@@ -420,7 +420,7 @@ export const ScopeCraftWorkspace: React.FC<ScopeCraftWorkspaceProps> = ({ seoCon
 
             {effectiveUnlocked && (
               <div className="hidden md:block border-l border-[#1A4332] pl-3">
-                <span className="text-[10px] uppercase font-semibold text-[#94A3B8] block">Monthly Burn</span>
+                <span className="text-xs uppercase font-semibold text-[#CBD5E1] block">Monthly Burn</span>
                 <span className="text-xs font-semibold text-[#CDFF8C] tabular-nums">
                   {currency.symbol}{convertedMonthlyBurn.toLocaleString()}/mo
                 </span>

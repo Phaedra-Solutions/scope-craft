@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-[#DDE3E7] bg-white mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-[#64707A] text-center sm:text-left">
+        <p className="text-xs sm:text-sm text-[#4B5862] text-center sm:text-left">
           &copy; {new Date().getFullYear()} Powered by{' '}
           <a
             href="https://www.phaedrasolutions.com"
@@ -58,7 +58,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 aria-label={item.name}
                 title={item.name}
-                className="w-9 h-9 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] text-[#64707A] hover:text-[#082A1C] hover:border-[#082A1C] hover:bg-[#CDFF8C]/35 flex items-center justify-center transition-all duration-200 active:scale-[0.98]"
+                className="w-9 h-9 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] text-[#4B5862] hover:text-[#082A1C] hover:border-[#082A1C] hover:bg-[#CDFF8C]/35 flex items-center justify-center transition-all duration-200 active:scale-[0.98]"
               >
                 <Icon className="w-4 h-4" />
               </a>

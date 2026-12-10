@@ -130,12 +130,12 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
               <span className="text-4xl sm:text-5xl font-semibold text-[#CDFF8C] tracking-tight tabular-nums lb-heading">
                 {currencySymbol}{convertedGrandTotal.toLocaleString()}
               </span>
-              <span className="text-xs font-medium text-[#94A3B8] tabular-nums">
+              <span className="text-xs sm:text-sm font-medium text-[#CBD5E1] tabular-nums">
                 (Est. Range: {currencySymbol}{Math.round(convertedGrandTotal * 0.92).toLocaleString()} – {currencySymbol}{Math.round(convertedGrandTotal * 1.12).toLocaleString()})
               </span>
             </div>
 
-            <p className="text-xs text-[#94A3B8] mt-2.5 max-w-xl leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] mt-2.5 max-w-xl leading-relaxed">
               Calculated for <strong className="text-white">{state.selectedFeatureIds.length} technical modules</strong> on{' '}
               <strong className="text-white">{state.platforms.length > 0 ? state.platforms.join(', ').toUpperCase() : 'CUSTOM ARCHITECTURE'}</strong> with a{' '}
               <strong className="text-white">{state.contingencyBufferPercent}% risk buffer</strong>,{' '}
@@ -152,7 +152,7 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
                   <strong className="text-[#CDFF8C] tabular-nums">
                     Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%)
                   </strong>{' '}
-                  <span className="text-[#94A3B8]">
+                  <span className="text-[#CBD5E1]">
                     vs. {currencySymbol}{convertedUsTotal.toLocaleString()} US/Canada onshore
                   </span>
                 </span>
@@ -165,14 +165,14 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
                   <strong className="text-[#CDFF8C] tabular-nums">
                     {currencySymbol}{convertedScopeCraftTotal.toLocaleString()}
                   </strong>{' '}
-                  <span className="text-[#94A3B8]">
+                  <span className="text-[#CBD5E1]">
                     (Save {currencySymbol}{savingsVsUs.toLocaleString()} / {savingsPctVsUs}% vs USA)
                   </span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onChange({ regionId: 'phaedra' })}
-                  className="px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] font-bold text-[11px] hover:bg-[#bfff6e] transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] font-bold text-xs hover:bg-[#bfff6e] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Switch to ScopeCraft (25%)
                 </button>
@@ -183,41 +183,41 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           {/* Quick Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t lg:border-t-0 lg:border-l border-[#1A4733] pt-4 lg:pt-0 lg:pl-6">
             <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-[11px] font-medium text-[#94A3B8]">Timeline</div>
+              <div className="text-xs font-medium text-[#CBD5E1]">Timeline</div>
               <div className="text-base font-semibold text-white flex items-center space-x-1 mt-0.5 tabular-nums">
                 <Clock className="w-4 h-4 text-[#CDFF8C]" />
                 <span>{estimate.estimatedTimelineWeeks} Weeks</span>
               </div>
-              <div className="text-[10px] text-[#94A3B8] tabular-nums">~{estimate.estimatedTimelineMonths} Months</div>
+              <div className="text-xs text-[#CBD5E1] tabular-nums">~{estimate.estimatedTimelineMonths} Months</div>
             </div>
 
             <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-[11px] font-medium text-[#94A3B8]">Dev Effort</div>
+              <div className="text-xs font-medium text-[#CBD5E1]">Dev Effort</div>
               <div className="text-base font-semibold text-[#CDFF8C] flex items-center space-x-1 mt-0.5 tabular-nums">
                 <Zap className="w-4 h-4 text-[#CDFF8C]" />
                 <span>{estimate.totalHours} hrs</span>
               </div>
-              <div className="text-[10px] text-[#94A3B8] tabular-nums">{state.selectedFeatureIds.length} Modules</div>
+              <div className="text-xs text-[#CBD5E1] tabular-nums">{state.selectedFeatureIds.length} Modules</div>
             </div>
 
             <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-[11px] font-medium text-[#94A3B8]">Monthly Burn</div>
+              <div className="text-xs font-medium text-[#CBD5E1]">Monthly Burn</div>
               <div className="text-base font-semibold text-[#CDFF8C] flex items-center space-x-1 mt-0.5 tabular-nums">
                 <DollarSign className="w-4 h-4 text-[#CDFF8C]" />
                 <span>{currencySymbol}{convertedMonthlyBurn.toLocaleString()}</span>
               </div>
-              <div className="text-[10px] text-[#94A3B8] font-medium truncate">
+              <div className="text-xs text-[#CBD5E1] font-medium truncate">
                 {region.flag} {region.name}
               </div>
             </div>
 
             <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-[11px] font-medium text-[#94A3B8]">Engineering Squad</div>
+              <div className="text-xs font-medium text-[#CBD5E1]">Engineering Squad</div>
               <div className="text-base font-semibold text-white flex items-center space-x-1 mt-0.5 tabular-nums">
                 <Users className="w-4 h-4 text-[#CDFF8C]" />
                 <span>{estimate.recommendedTeam.reduce((acc, m) => acc + m.count, 0)} Roles</span>
               </div>
-              <div className="text-[10px] text-[#CDFF8C] font-semibold tabular-nums">
+              <div className="text-xs text-[#CDFF8C] font-semibold tabular-nums">
                 @{currencySymbol}{Math.round(estimate.effectiveHourlyRate * exchangeRate)}/hr avg
               </div>
             </div>
@@ -242,13 +242,13 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#144731]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#144731]">
               Next Step · Project Development &amp; Solutions Architect Services
             </div>
             <h2 className="text-base sm:text-lg font-bold text-[#082A1C] lb-heading">
               Book an Appointment to Review Your Scope or Engage a Solutions Architect
             </h2>
-            <p className="text-xs text-[#64707A] leading-relaxed">
+            <p className="text-sm text-[#4B5862] leading-relaxed">
               Lock in delivery milestones, discuss full-cycle project development with our engineering leads, or schedule a technical vetting session with a Principal Solutions Architect.
             </p>
           </div>
@@ -290,7 +290,7 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
               <Clock className="w-4 h-4 text-[#082A1C]" />
               <span>Team Velocity &amp; Delivery Schedule Synchronization</span>
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-sm text-[#4B5862] leading-relaxed">
               Align your target delivery milestone with your allocated engineering headcount.
             </p>
           </div>
@@ -359,7 +359,7 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
                 {estimate.velocityStatus === 'accelerated' && 'Fast-Track Accelerated Sprint Team'}
                 {estimate.velocityStatus === 'balanced' && 'Optimal Team Velocity Synchronization'}
               </span>
-              <p className="text-[11px] text-[#64707A] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5 leading-relaxed">
                 Current team throughput delivers project in <strong className="font-semibold text-[#082A1C]">{estimate.estimatedTimelineWeeks} weeks</strong>.
                 {estimate.velocityStatus === 'understaffed' && ' Consider adding 1-2 engineers or extending target timeline.'}
               </p>
@@ -400,26 +400,26 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">Platforms:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">Platforms:</span>
               <span className="font-semibold text-[#082A1C]">
                 {state.platforms.length > 0 ? state.platforms.join(', ').toUpperCase() : 'None selected'}
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">Complexity Tier:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">Complexity Tier:</span>
               <span className="font-semibold text-[#082A1C] capitalize">
                 {state.complexity}
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">UI/UX Polish:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">UI/UX Polish:</span>
               <span className="font-semibold text-[#082A1C] capitalize">
                 {state.designLevel.replace('_', ' ')}
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">QA & Security:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">QA & Security:</span>
               <span className="font-semibold text-[#082A1C] capitalize">
                 {state.qaLevel.replace('_', ' ')}
               </span>
@@ -427,7 +427,7 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           </div>
 
           <div className="pt-3 border-t border-[#DDE3E7]">
-            <span className="text-[11px] font-semibold text-[#64707A] uppercase tracking-wider block mb-2">
+            <span className="text-xs font-semibold text-[#4B5862] uppercase tracking-wider block mb-2">
               Included Feature Modules:
             </span>
             <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1">
@@ -436,10 +436,10 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
                 return (
                   <span
                     key={fId}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#082A1C] border border-[#DDE3E7]"
+                    className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-[#082A1C] border border-[#DDE3E7]"
                   >
                     {feat ? feat.name : fId}{' '}
-                    <span className="text-[#64707A] tabular-nums">({feat?.baseHours}h)</span>
+                    <span className="text-[#4B5862] tabular-nums">({feat?.baseHours}h)</span>
                   </span>
                 );
               })}
@@ -460,20 +460,20 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">Squad Size:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">Squad Size:</span>
               <span className="font-semibold text-[#082A1C] tabular-nums">
                 {state.team.reduce((sum, m) => sum + m.count, 0)} Total Members
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">Monthly Capacity:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">Monthly Capacity:</span>
               <span className="font-semibold text-[#082A1C] tabular-nums">
                 {estimate.teamTotalMonthlyCapacityHours} Hours / mo
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#64707A]">Monthly Labor Burn:</span>
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <span className="text-[#4B5862]">Monthly Labor Burn:</span>
               <span className="font-bold text-[#082A1C] tabular-nums">
                 {currencySymbol}{convertedMonthlyBurn.toLocaleString()}/mo
               </span>
@@ -481,7 +481,7 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
           </div>
 
           <div className="pt-3 border-t border-[#DDE3E7]">
-            <span className="text-[11px] font-semibold text-[#64707A] uppercase tracking-wider block mb-2">
+            <span className="text-xs font-semibold text-[#4B5862] uppercase tracking-wider block mb-2">
               Assigned Team Roles:
             </span>
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs">
@@ -490,12 +490,12 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
                 return (
                   <div
                     key={m.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#DDE3E7] text-[11px]"
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#DDE3E7] text-xs"
                   >
                     <span className="font-semibold text-[#082A1C]">
                       {m.count}x {role?.title || m.roleId}
                     </span>
-                    <span className="text-[10px] text-[#64707A] capitalize">
+                    <span className="text-xs text-[#4B5862] capitalize">
                       {m.experienceLevel} · {m.engagement.replace('_', ' ')}
                     </span>
                   </div>

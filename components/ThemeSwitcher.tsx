@@ -59,7 +59,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
       {/* Dropdown Menu */}
       {isOpen && (
         <div className="absolute right-0 mt-2 w-72 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl z-50 p-2 space-y-1">
-          <div className="px-2.5 py-1.5 border-b border-zinc-100 dark:border-zinc-800 text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+          <div className="px-2.5 py-1.5 border-b border-zinc-100 dark:border-zinc-800 text-xs font-semibold text-zinc-600 dark:text-zinc-300 uppercase tracking-wider">
             Select Visual Theme
           </div>
           {APP_THEMES.map((theme) => {
@@ -99,7 +99,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                       <Check className="w-3.5 h-3.5 text-emerald-500" />
                     )}
                   </div>
-                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2 mt-0.5">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-snug line-clamp-2 mt-0.5">
                     {theme.description}
                   </p>
                 </div>

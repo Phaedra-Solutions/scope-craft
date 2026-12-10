@@ -83,7 +83,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
             <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Cost Allocation by Discipline
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-xs sm:text-sm text-[#4B5862]">
               Distribution across development team specializations
             </p>
           </div>
@@ -125,7 +125,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-full flex items-center justify-center text-xs text-[#64707A]">
+            <div className="h-full flex items-center justify-center text-xs text-[#4B5862]">
               No active team roles assigned
             </div>
           )}
@@ -139,7 +139,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
                 className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                 style={{ backgroundColor: CATEGORY_COLORS[item.category] }}
               />
-              <span className="text-[#64707A] truncate">{item.name}:</span>
+              <span className="text-[#4B5862] truncate">{item.name}:</span>
               <span className="font-semibold text-[#082A1C] ml-auto tabular-nums">
                 {formatMoney(item.value)}
               </span>
@@ -155,7 +155,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
             <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Milestone Payment Schedule
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-xs sm:text-sm text-[#4B5862]">
               Project delivery phases and billing milestones
             </p>
           </div>
@@ -170,14 +170,14 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DDE3E7" />
               <XAxis
                 dataKey="name"
-                tick={{ fontSize: 11, fill: '#64707A' }}
+                tick={{ fontSize: 12, fill: '#4B5862' }}
                 interval={0}
                 angle={-15}
                 textAnchor="end"
                 stroke="#DDE3E7"
               />
               <YAxis
-                tick={{ fontSize: 11, fill: '#64707A' }}
+                tick={{ fontSize: 12, fill: '#4B5862' }}
                 tickFormatter={(val) => `${currencySymbol}${(val / 1000).toFixed(0)}k`}
                 stroke="#DDE3E7"
               />
@@ -200,10 +200,10 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
         </div>
 
         {/* Phase Summary Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-3 border-t border-[#DDE3E7] text-[11px] text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-3 border-t border-[#DDE3E7] text-xs text-center">
           {barData.map((phase) => (
             <div key={phase.name} className="p-2 rounded-lg bg-[#F4F7F9] border border-[#DDE3E7]">
-              <span className="text-[#64707A] block truncate">{phase.name}</span>
+              <span className="text-[#4B5862] block truncate">{phase.name}</span>
               <span className="font-semibold text-[#082A1C] tabular-nums">{formatMoney(phase.cost)}</span>
             </div>
           ))}

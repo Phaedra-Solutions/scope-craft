@@ -30,7 +30,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#64707A] hover:text-[#082A1C] hover:bg-[#DDE3E7]/60 transition-all duration-200 active:scale-[0.98]"
+            className="p-1.5 rounded-lg text-[#4B5862] hover:text-[#082A1C] hover:bg-[#DDE3E7]/60 transition-all duration-200 active:scale-[0.98]"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -38,8 +38,8 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-5 text-sm text-[#64707A] leading-relaxed">
-          <div className="p-4 rounded-xl bg-[#082A1C] text-white text-xs space-y-1.5">
+        <div className="p-6 overflow-y-auto space-y-5 text-sm text-[#4B5862] leading-relaxed">
+          <div className="p-4 rounded-xl bg-[#082A1C] text-white text-xs sm:text-sm leading-relaxed space-y-1.5">
             <div className="font-bold flex items-center space-x-1.5 text-[#CDFF8C]">
               <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#CDFF8C]" />
               <span>Complimentary Estimation Platform Guarantee</span>
@@ -56,7 +56,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <p>
               When you use ScopeCraft, we collect information submitted voluntarily through our lead capture and scoping forms:
             </p>
-            <ul className="list-disc pl-5 space-y-1 text-xs text-[#64707A]">
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4B5862] leading-relaxed">
               <li><strong className="text-[#082A1C]">Contact Information:</strong> Full name, corporate email address, and phone number.</li>
               <li><strong className="text-[#082A1C]">Company Details:</strong> Company/organization name, professional role, and planned investment budget range.</li>
               <li><strong className="text-[#082A1C]">Project Architecture Specifications:</strong> Selected platforms, architecture complexity tiers, selected functional modules, team squad configuration, and target delivery timelines.</li>
@@ -70,7 +70,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <p>
               Your contact details and technical project selections are transmitted to our customer relationship platform (GoHighLevel) and stored in our database for:
             </p>
-            <ul className="list-disc pl-5 space-y-1 text-xs text-[#64707A]">
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4B5862] leading-relaxed">
               <li>Generating your interactive cost calculations and downloadable Statement of Work (SOW) documents.</li>
               <li>Allowing our engineering and solution consulting teams to provide direct follow-up, answer technical architectural questions, and discuss project feasibility.</li>
               <li>Providing access to our optional Senior Solutions Architect vetting services should you request formal technical auditing.</li>
@@ -81,7 +81,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <h3 className="font-bold text-[#082A1C] text-sm">
               3. Data Protection & Security
             </h3>
-            <p className="text-[#64707A]">
+            <p className="text-[#4B5862]">
               We take the security of your proprietary specifications seriously. All communications between your browser and our servers use industry-standard SSL/TLS encryption. We do not sell, rent, or trade your contact information to third-party advertisers or external marketing brokers.
             </p>
           </section>
@@ -90,7 +90,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <h3 className="font-bold text-[#082A1C] text-sm">
               4. Contact & Opt-Out
             </h3>
-            <p className="text-[#64707A]">
+            <p className="text-[#4B5862]">
               You may request deletion or modification of your lead records, or unsubscribe from consultative communications at any time by contacting us:
             </p>
             <div className="flex items-center space-x-2 text-xs text-[#082A1C] font-bold pt-1">
@@ -108,7 +108,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <h3 className="font-bold text-[#082A1C] text-sm">
               5. Open Source Software License & Copyright
             </h3>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-sm text-[#4B5862] leading-relaxed">
               ScopeCraft is open-source software licensed under the <strong className="text-[#082A1C]">GNU General Public License v3.0 (GPLv3)</strong>. Copyright &copy; {new Date().getFullYear()} Phaedra Solutions. All rights reserved. You are free to inspect, run, modify, and redistribute the application under the terms of the GNU GPLv3.
             </p>
           </section>
@@ -116,7 +116,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[#DDE3E7] bg-[#F4F7F9] flex items-center justify-between">
-          <span className="text-xs text-[#64707A]">
+          <span className="text-xs text-[#4B5862]">
             Last updated: November 2026
           </span>
           <button

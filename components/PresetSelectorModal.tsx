@@ -43,7 +43,7 @@ export const PresetSelectorModal: React.FC<PresetSelectorModalProps> = ({
             <h3 className="font-bold text-base text-[#082A1C] lb-heading">
               Select Industry Scope Preset
             </h3>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-xs sm:text-sm text-[#4B5862]">
               Load benchmark feature matrix and team setups for popular software archetypes
             </p>
           </div>
@@ -51,7 +51,7 @@ export const PresetSelectorModal: React.FC<PresetSelectorModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#64707A] hover:text-[#082A1C] hover:bg-[#DDE3E7]/60 rounded-lg transition-all duration-200 active:scale-[0.98]"
+            className="p-1.5 text-[#4B5862] hover:text-[#082A1C] hover:bg-[#DDE3E7]/60 rounded-lg transition-all duration-200 active:scale-[0.98]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -78,17 +78,17 @@ export const PresetSelectorModal: React.FC<PresetSelectorModalProps> = ({
                   <div>
                     <div className="flex items-center space-x-2">
                       <h4 className="font-bold text-sm text-[#082A1C]">{tmpl.title}</h4>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
                         {tmpl.badge}
                       </span>
                     </div>
-                    <p className="text-xs text-[#64707A] mt-1 leading-relaxed">
+                    <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
                       {tmpl.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-2 rounded-xl bg-white border border-[#DDE3E7] text-[#64707A] group-hover:bg-[#082A1C] group-hover:text-[#CDFF8C] group-hover:border-[#082A1C] transition-all duration-200 flex-shrink-0 ml-3">
+                <div className="p-2 rounded-xl bg-white border border-[#DDE3E7] text-[#4B5862] group-hover:bg-[#082A1C] group-hover:text-[#CDFF8C] group-hover:border-[#082A1C] transition-all duration-200 flex-shrink-0 ml-3">
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </button>

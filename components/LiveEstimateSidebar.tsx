@@ -70,7 +70,7 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
           {/* Sidebar Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[#1A4733]">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#CDFF8C] block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#CDFF8C] block">
                 Live Telemetry
               </span>
               <h2 className="text-base font-semibold text-white lb-heading">
@@ -85,11 +85,11 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
           {/* Primary Cost Readout */}
           <div className="p-5 rounded-2xl bg-[#0F3827] border border-[#1E4F3A] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#94A3B8]">
+              <span className="text-xs font-medium text-[#CBD5E1]">
                 Total Est. Investment
               </span>
               {!isUnlocked && (
-                <span className="inline-flex items-center space-x-1 text-[10px] font-semibold text-[#CDFF8C]">
+                <span className="inline-flex items-center space-x-1 text-xs font-semibold text-[#CDFF8C]">
                   <Lock className="w-3 h-3" />
                   <span>Step 5 Unlocks SOW</span>
                 </span>
@@ -101,10 +101,10 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                 <div className="text-3xl xl:text-4xl font-semibold text-[#CDFF8C] tracking-tight tabular-nums">
                   {currencySymbol}{convertedGrandTotal.toLocaleString()}
                 </div>
-                <div className="text-[11px] text-[#94A3B8] tabular-nums">
+                <div className="text-xs text-[#CBD5E1] tabular-nums">
                   Range: {currencySymbol}{Math.round(convertedGrandTotal * 0.92).toLocaleString()} – {currencySymbol}{Math.round(convertedGrandTotal * 1.12).toLocaleString()}
                 </div>
-                <div className="pt-1.5 flex items-center space-x-1.5 text-[11px] font-semibold text-[#CDFF8C]">
+                <div className="pt-1.5 flex items-center space-x-1.5 text-xs font-semibold text-[#CDFF8C]">
                   <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
                   {state.regionId === 'phaedra' ? (
                     <span className="tabular-nums">
@@ -119,14 +119,14 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
               </>
             ) : (
               <>
-                <div className="flex items-center space-x-2 text-2xl font-semibold text-[#94A3B8] tracking-tight select-none tabular-nums">
+                <div className="flex items-center space-x-2 text-2xl font-semibold text-[#CBD5E1] tracking-tight select-none tabular-nums">
                   <Lock className="w-5 h-5 text-[#CDFF8C] flex-shrink-0" />
                   <span>{currencySymbol} ••,•••</span>
                 </div>
-                <div className="text-[11px] text-[#94A3B8]">
+                <div className="text-xs text-[#CBD5E1]">
                   Submit Step 5 lead form to unlock exact cost &amp; SOW
                 </div>
-                <div className="pt-1 flex items-center space-x-1.5 text-[11px] font-semibold text-[#CDFF8C]">
+                <div className="pt-1 flex items-center space-x-1.5 text-xs font-semibold text-[#CDFF8C]">
                   <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
                   <span>
                     {state.regionId === 'phaedra'
@@ -141,33 +141,33 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
           {/* Core Numerical Metrics */}
           <div className="grid grid-cols-2 gap-3">
             <div className="p-3.5 rounded-xl bg-[#0F3827] border border-[#1E4F3A]">
-              <div className="flex items-center space-x-1.5 text-[11px] font-medium text-[#94A3B8]">
+              <div className="flex items-center space-x-1.5 text-xs font-medium text-[#CBD5E1]">
                 <TrendingUp className="w-3.5 h-3.5 text-[#CDFF8C]" />
                 <span>Total Effort</span>
               </div>
               <div className="text-lg font-semibold text-white mt-1 tabular-nums">
                 {estimate.totalHours.toLocaleString()} hrs
               </div>
-              <div className="text-[10px] text-[#94A3B8] mt-0.5 tabular-nums">
+              <div className="text-xs text-[#CBD5E1] mt-0.5 tabular-nums">
                 {state.selectedFeatureIds.length} active modules
               </div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0F3827] border border-[#1E4F3A]">
-              <div className="flex items-center space-x-1.5 text-[11px] font-medium text-[#94A3B8]">
+              <div className="flex items-center space-x-1.5 text-xs font-medium text-[#CBD5E1]">
                 <Clock className="w-3.5 h-3.5 text-[#CDFF8C]" />
                 <span>Timeline</span>
               </div>
               <div className="text-lg font-semibold text-white mt-1 tabular-nums">
                 {estimate.estimatedTimelineWeeks} Weeks
               </div>
-              <div className="text-[10px] text-[#94A3B8] mt-0.5 tabular-nums">
+              <div className="text-xs text-[#CBD5E1] mt-0.5 tabular-nums">
                 ~{estimate.estimatedTimelineMonths} calendar mos
               </div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0F3827] border border-[#1E4F3A]">
-              <div className="flex items-center space-x-1.5 text-[11px] font-medium text-[#94A3B8]">
+              <div className="flex items-center space-x-1.5 text-xs font-medium text-[#CBD5E1]">
                 <Users className="w-3.5 h-3.5 text-[#CDFF8C]" />
                 <span>Monthly Burn</span>
               </div>
@@ -176,18 +176,18 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                   {currencySymbol}{convertedMonthlyBurn.toLocaleString()}
                 </div>
               ) : (
-                <div className="text-base font-semibold text-[#94A3B8] mt-1 flex items-center space-x-1.5 select-none">
+                <div className="text-base font-semibold text-[#CBD5E1] mt-1 flex items-center space-x-1.5 select-none">
                   <Lock className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
                   <span>Locked</span>
                 </div>
               )}
-              <div className="text-[10px] text-[#94A3B8] mt-0.5 tabular-nums">
+              <div className="text-xs text-[#CBD5E1] mt-0.5 tabular-nums">
                 {totalHeadcount} squad specialists
               </div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0F3827] border border-[#1E4F3A]">
-              <div className="flex items-center space-x-1.5 text-[11px] font-medium text-[#94A3B8]">
+              <div className="flex items-center space-x-1.5 text-xs font-medium text-[#CBD5E1]">
                 <Layers className="w-3.5 h-3.5 text-[#CDFF8C]" />
                 <span>Cloud Infra</span>
               </div>
@@ -196,12 +196,12 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                   {currencySymbol}{convertedSaasMonthly.toLocaleString()}/mo
                 </div>
               ) : (
-                <div className="text-base font-semibold text-[#94A3B8] mt-1 flex items-center space-x-1.5 select-none">
+                <div className="text-base font-semibold text-[#CBD5E1] mt-1 flex items-center space-x-1.5 select-none">
                   <Lock className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
                   <span>Locked</span>
                 </div>
               )}
-              <div className="text-[10px] text-[#94A3B8] mt-0.5 tabular-nums">
+              <div className="text-xs text-[#CBD5E1] mt-0.5 tabular-nums">
                 {state.selectedSaaSAddons.length} SaaS services
               </div>
             </div>
@@ -209,29 +209,29 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
 
           {/* Architecture Summary */}
           <div className="p-4 rounded-xl bg-[#062015] border border-[#1A4733] space-y-2.5 text-xs">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               Active Architecture Spec
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#94A3B8]">Platforms</span>
+              <span className="text-[#CBD5E1]">Platforms</span>
               <span className="font-semibold text-white">
                 {state.platforms.length > 0 ? state.platforms.join(', ').toUpperCase() : 'None selected'}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#94A3B8]">Complexity</span>
+              <span className="text-[#CBD5E1]">Complexity</span>
               <span className="font-semibold text-white capitalize">
                 {state.complexity}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#94A3B8]">UI/UX Fidelity</span>
+              <span className="text-[#CBD5E1]">UI/UX Fidelity</span>
               <span className="font-semibold text-white capitalize">
                 {state.designLevel.replace('_', ' ')}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#94A3B8]">Risk Buffer</span>
+              <span className="text-[#CBD5E1]">Risk Buffer</span>
               <span className="font-semibold text-[#CDFF8C] tabular-nums">
                 +{state.contingencyBufferPercent}%
               </span>
@@ -240,14 +240,14 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
 
           {/* Phase Cost Preview */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               <span>Phase Distribution</span>
               <span className="text-[#CDFF8C] tabular-nums">{estimate.totalHours}h</span>
             </div>
             <div className="space-y-2">
               {estimate.phaseBreakdown.map((phase) => (
                 <div key={phase.phase} className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-white/90 truncate pr-2">
                       {phase.phase.replace(/^\d+\.\s*/, '')}
                     </span>
@@ -256,7 +256,7 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                         {currencySymbol}{Math.round(phase.cost * exchangeRate).toLocaleString()}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center space-x-1 font-medium text-[#94A3B8] flex-shrink-0 select-none">
+                      <span className="inline-flex items-center space-x-1 font-medium text-[#CBD5E1] flex-shrink-0 select-none">
                         <Lock className="w-3 h-3 text-[#CDFF8C]" />
                         <span>Locked</span>
                       </span>
@@ -279,10 +279,10 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
           {/* Prominent Animated Next Step Booking CTA */}
           <div className="p-3.5 rounded-xl bg-[#0F3827] border border-[#CDFF8C]/35 space-y-2.5">
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#CDFF8C] block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#CDFF8C] block">
                 Next Step · Consultation
               </span>
-              <p className="text-xs font-semibold text-white mt-0.5 leading-snug">
+              <p className="text-xs sm:text-sm font-semibold text-white mt-0.5 leading-snug">
                 Discuss Project Build or Book a Solutions Architect
               </p>
             </div>
@@ -334,7 +334,7 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
               </button>
             </div>
           ) : (
-            <div className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-xl bg-[#062015] border border-[#1A4733] text-[11px] text-[#94A3B8]">
+            <div className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-xl bg-[#062015] border border-[#1A4733] text-xs text-[#CBD5E1]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
               <span>Complete Step 5 to Export SOW</span>
             </div>

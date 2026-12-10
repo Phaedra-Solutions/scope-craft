@@ -160,7 +160,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
             +{selectedOption?.dialCode}
           </span>
           <ChevronDown
-            className={`w-3.5 h-3.5 text-[#64707A] transition-transform duration-150 ${
+            className={`w-3.5 h-3.5 text-[#4B5862] transition-transform duration-150 ${
               isOpen ? 'rotate-180' : ''
             }`}
           />
@@ -179,7 +179,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
           onBlur={onBlur}
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
-          className="w-full min-w-0 px-3 py-2.5 bg-transparent text-sm text-[#082A1C] placeholder:text-[#64707A]/60 focus:outline-none rounded-r-xl"
+          className="w-full min-w-0 px-3 py-2.5 bg-transparent text-base sm:text-sm text-[#082A1C] placeholder:text-[#5F6C76] focus:outline-none rounded-r-xl"
         />
 
         {liveValidation?.isValid && !error && (
@@ -194,7 +194,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
 
       {/* E.164 Live Confirmation Helper */}
       {!error && liveValidation?.isValid && liveValidation.e164 && (
-        <p className="text-[11px] text-[#144731] font-mono mt-1 tabular-nums">
+        <p className="text-xs text-[#144731] font-mono mt-1 tabular-nums">
           Valid E.164: {liveValidation.e164}
         </p>
       )}
@@ -209,14 +209,14 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
           {/* Search Bar */}
           <div className="p-2 border-b border-[#DDE3E7] bg-[#F4F7F9]">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#64707A] absolute left-2.5 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-[#4B5862] absolute left-2.5 top-2.5" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search country or code (+971, UAE, US)..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#DDE3E7] bg-white text-xs text-[#082A1C] placeholder:text-[#64707A]/70 focus:outline-none focus:border-[#082A1C]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#DDE3E7] bg-white text-base sm:text-xs text-[#082A1C] placeholder:text-[#5F6C76] focus:outline-none focus:border-[#082A1C]"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
           <div className="max-h-60 overflow-y-auto divide-y divide-[#DDE3E7]/50">
             {showPopularSection && (
               <div>
-                <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64707A] bg-[#F4F7F9]/70">
+                <div className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#4B5862] bg-[#F4F7F9]/70">
                   Popular Countries
                 </div>
                 {popularCountries.map((option) => {
@@ -247,7 +247,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
                           {option.flag}
                         </span>
                         <span className="truncate">{option.name}</span>
-                        <span className="text-[10px] font-mono text-[#64707A] flex-shrink-0">
+                        <span className="text-xs font-mono text-[#4B5862] flex-shrink-0">
                           {option.iso}
                         </span>
                       </span>
@@ -260,14 +260,14 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
                     </button>
                   );
                 })}
-                <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64707A] bg-[#F4F7F9]/70 border-t border-[#DDE3E7]">
+                <div className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#4B5862] bg-[#F4F7F9]/70 border-t border-[#DDE3E7]">
                   All Countries
                 </div>
               </div>
             )}
 
             {filteredCountries.length === 0 ? (
-              <div className="px-4 py-6 text-center text-xs text-[#64707A]">
+              <div className="px-4 py-6 text-center text-xs sm:text-sm text-[#4B5862]">
                 No countries matching &ldquo;{searchQuery}&rdquo;
               </div>
             ) : (
@@ -291,7 +291,7 @@ export const PhoneInputField: React.FC<PhoneInputFieldProps> = ({
                         {option.flag}
                       </span>
                       <span className="truncate">{option.name}</span>
-                      <span className="text-[10px] font-mono text-[#64707A] flex-shrink-0">
+                      <span className="text-xs font-mono text-[#4B5862] flex-shrink-0">
                         {option.iso}
                       </span>
                     </span>

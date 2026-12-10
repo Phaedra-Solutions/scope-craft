@@ -92,7 +92,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
       <div className="bg-white border border-[#DDE3E7] rounded-2xl p-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
           <div>
-            <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-[#64707A] mb-1">
+            <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-[#4B5862] mb-1">
               <Globe2 className="w-4 h-4 text-[#082A1C]" />
               <span>Location Rate Benchmark Index</span>
             </div>
@@ -102,7 +102,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                 {Math.round(currentRegion.rateMultiplier * 100)}% Rate Index
               </span>
             </h2>
-            <p className="text-xs text-[#64707A] mt-1">
+            <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
               {currentRegion.description}. Average Senior Engineer rate:{' '}
               <span className="text-[#082A1C] font-mono font-bold tabular-nums">
                 {currencySymbol}{Math.round(currentRegion.avgSeniorRate * exchangeRate).toLocaleString()}/hr
@@ -140,7 +140,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                 className={`p-3.5 rounded-xl text-xs font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-center justify-between ${
                   active
                     ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5 text-[#082A1C]'
-                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60 text-[#082A1C]'
+                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60 text-[#082A1C]'
                 }`}
               >
                 <div className="flex items-center space-x-2">
@@ -164,7 +164,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
               <Users className="w-5 h-5 text-[#082A1C]" />
               <span>Dedicated Development Team Composition</span>
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-sm text-[#4B5862] mt-0.5 leading-relaxed">
               Configure headcount, experience tiers, and engagement allocation
             </p>
           </div>
@@ -179,9 +179,9 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                 }
               }}
               defaultValue=""
-              className="px-3.5 py-2 text-xs bg-[#082A1C] hover:bg-[#144731] text-white rounded-xl font-bold cursor-pointer focus:outline-none shadow-sm transition-all duration-200 active:scale-[0.98]"
+              className="px-3.5 py-2 text-base sm:text-xs bg-[#082A1C] hover:bg-[#144731] text-white rounded-xl font-bold cursor-pointer focus:outline-none shadow-sm transition-all duration-200 active:scale-[0.98]"
             >
-              <option value="" disabled className="bg-white text-[#64707A]">
+              <option value="" disabled className="bg-white text-[#4B5862]">
                 + Add Team Role...
               </option>
               {TEAM_ROLES.map((r) => (
@@ -197,11 +197,11 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
         <div className="space-y-3">
           {state.team.length === 0 ? (
             <div className="text-center py-8 border-2 border-dashed border-[#DDE3E7] rounded-xl bg-[#F4F7F9]">
-              <Users className="w-8 h-8 text-[#64707A] mx-auto mb-2" />
-              <p className="text-xs font-semibold text-[#082A1C]">
+              <Users className="w-8 h-8 text-[#4B5862] mx-auto mb-2" />
+              <p className="text-sm font-semibold text-[#082A1C]">
                 No roles currently assigned.
               </p>
-              <p className="text-[11px] text-[#64707A] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
                 Click &quot;+ Add Team Role&quot; or switch to Project Scope to generate an optimized squad.
               </p>
             </div>
@@ -240,8 +240,8 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                       <IconComp className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-[#082A1C]">{roleTitle}</div>
-                      <div className="text-[11px] text-[#64707A] truncate max-w-[180px]">
+                      <div className="font-bold text-sm text-[#082A1C]">{roleTitle}</div>
+                      <div className="text-xs text-[#4B5862] truncate max-w-[180px]">
                         {role?.description}
                       </div>
                     </div>
@@ -249,12 +249,12 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
 
                   {/* Headcount */}
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] text-[#64707A] font-semibold uppercase">Headcount:</span>
+                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Headcount:</span>
                     <div className="flex items-center border border-[#DDE3E7] rounded-lg bg-white">
                       <button
                         type="button"
                         onClick={() => handleUpdateMember(m.id, { count: Math.max(1, m.count - 1) })}
-                        className="px-2.5 py-1 text-xs font-bold text-[#64707A] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
+                        className="px-2.5 py-1 text-xs font-bold text-[#4B5862] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
                         title="Decrease"
                       >
                         -
@@ -263,7 +263,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUpdateMember(m.id, { count: m.count + 1 })}
-                        className="px-2.5 py-1 text-xs font-bold text-[#64707A] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
+                        className="px-2.5 py-1 text-xs font-bold text-[#4B5862] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
                         title="Increase"
                       >
                         +
@@ -273,13 +273,13 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
 
                   {/* Seniority Tier */}
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] text-[#64707A] font-semibold uppercase">Tier:</span>
+                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Tier:</span>
                     <select
                       value={m.experienceLevel}
                       onChange={(e) =>
                         handleUpdateMember(m.id, { experienceLevel: e.target.value as ExperienceLevel })
                       }
-                      className="px-2.5 py-1.5 text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
+                      className="px-2.5 py-1.5 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
                     >
                       <option value="junior">Junior (0.75x)</option>
                       <option value="mid">Mid-Level (1.0x)</option>
@@ -290,13 +290,13 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
 
                   {/* Engagement */}
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] text-[#64707A] font-semibold uppercase">Allocation:</span>
+                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Allocation:</span>
                     <select
                       value={m.engagement}
                       onChange={(e) =>
                         handleUpdateMember(m.id, { engagement: e.target.value as EngagementType })
                       }
-                      className="px-2.5 py-1.5 text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
+                      className="px-2.5 py-1.5 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
                     >
                       <option value="fulltime">Full-Time (160h/mo)</option>
                       <option value="parttime_50">Part-Time (80h/mo)</option>
@@ -310,14 +310,14 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                       <div className="text-xs font-mono font-bold text-[#082A1C] tabular-nums">
                         {currencySymbol}{memberMonthlyTotal.toLocaleString()}/mo
                       </div>
-                      <div className="text-[10px] font-mono text-[#64707A] tabular-nums">
+                      <div className="text-xs font-mono text-[#4B5862] tabular-nums">
                         ~{currencySymbol}{Math.round(effectiveRate * exchangeRate)}/hr
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveMember(m.id)}
-                      className="p-1.5 text-[#64707A] hover:text-red-600 transition-all duration-200 active:scale-[0.98]"
+                      className="p-1.5 text-[#4B5862] hover:text-red-600 transition-all duration-200 active:scale-[0.98]"
                       title="Remove role"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -352,7 +352,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
             onChange={(e) => onChange({ contingencyBufferPercent: Number(e.target.value) })}
             className="w-full accent-[#082A1C] cursor-pointer"
           />
-          <p className="text-[11px] text-[#64707A] leading-normal">
+          <p className="text-xs sm:text-sm text-[#4B5862] leading-relaxed">
             Safeguards against scope expansion, unexpected technical debt, third-party API deprecations, and integration bottlenecks.
           </p>
         </div>
@@ -377,7 +377,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
             onChange={(e) => onChange({ profitMarginPercent: Number(e.target.value) })}
             className="w-full accent-[#082A1C] cursor-pointer"
           />
-          <p className="text-[11px] text-[#64707A] leading-normal">
+          <p className="text-xs sm:text-sm text-[#4B5862] leading-relaxed">
             Covers dedicated project management overhead, automated CI/CD tooling, architecture governance, and SLA maintenance reserves.
           </p>
         </div>

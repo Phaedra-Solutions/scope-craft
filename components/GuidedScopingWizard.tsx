@@ -346,7 +346,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
             <h1 className="text-2xl sm:text-3xl font-bold text-[#082A1C] lb-heading">
               Software Cost & Team Estimator
             </h1>
-            <p className="text-sm text-[#64707A] mt-1">
+            <p className="text-sm sm:text-base text-[#4B5862] mt-1 leading-relaxed">
               Configure your architecture, modules, and engineering squad to compute transparent project costs.
             </p>
           </div>
@@ -384,13 +384,13 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     ? 'border-[#082A1C] text-[#082A1C]'
                     : isPassed
                     ? 'border-[#144731] text-[#082A1C] hover:text-[#144731] cursor-pointer active:scale-[0.98]'
-                    : 'border-[#DDE3E7] text-[#64707A] cursor-not-allowed opacity-70'
+                    : 'border-[#DDE3E7] text-[#4B5862] cursor-not-allowed opacity-70'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span
                     className={`text-xs font-bold tracking-tight ${
-                      isCurrent || isPassed ? 'text-[#082A1C]' : 'text-[#64707A]'
+                      isCurrent || isPassed ? 'text-[#082A1C]' : 'text-[#4B5862]'
                     }`}
                   >
                     {item.label}
@@ -401,7 +401,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     </span>
                   )}
                 </div>
-                <p className={`text-[11px] leading-tight ${isCurrent ? 'text-[#082A1C]/80' : 'text-[#64707A]'}`}>
+                <p className={`text-xs leading-snug ${isCurrent ? 'text-[#082A1C]/85' : 'text-[#4B5862]'}`}>
                   {item.desc}
                 </p>
               </button>
@@ -410,218 +410,144 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
         </div>
       </div>
 
-      {/* STEP 1: Overview & Value Proposition */}
+      {/* STEP 1: Primary Focal Action Section + Overview & Value Proposition */}
       {currentStep === 1 && (
-        <motion.div
-          key="wizard-step-1"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="bg-white border border-[#DDE3E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-8"
-        >
-          {/* Encouraging Hero Card */}
-          <div className="p-6 sm:p-7 rounded-xl bg-[#082A1C] text-white space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-lg text-xs font-bold text-[#082A1C] bg-[#CDFF8C]">
-              <Compass className="w-3.5 h-3.5 text-[#082A1C]" />
-              <span>Welcome to ScopeCraft · 3-Minute Interactive Scoping</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white lb-heading">
-              Scope Smarter, Budget with Confidence, and Launch Faster
-            </h2>
-            <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed max-w-3xl">
-              Turn your software idea into an actionable engineering blueprint before writing a single line of code.
-              Walk through four quick configuration steps to benchmark effort hours, align your ideal team structure,
-              compare global rate options, and unlock a complete Statement of Work (SOW)—100% complimentary.
-            </p>
-          </div>
+        <>
+          {/* Standalone First-Attention Section: Start Crafting Your Scope Here */}
+          <motion.section
+            key="wizard-step-1-start-scoping"
+            aria-labelledby="start-scoping-heading"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="relative overflow-hidden rounded-2xl bg-[#082A1C] text-white border border-[#1E4F3A] p-6 sm:p-8 shadow-lg mb-6 space-y-6"
+          >
+            {/* Animated Electric-Lime Top Accent Strip */}
+            {!shouldReduceMotion && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute top-0 left-0 right-0 h-1 origin-left bg-gradient-to-r from-[#CDFF8C] via-[#A3E635] to-[#1E4F3A]"
+              />
+            )}
 
-          {/* Customer Pain Points Resolved */}
-          <div>
-            <div className="mb-4">
-              <h2 className="text-base font-bold text-[#082A1C] lb-heading">
-                Key Challenges ScopeCraft Solves for Your Team
-              </h2>
-              <p className="text-xs text-[#64707A] mt-0.5">
-                Built for founders, product leaders, and procurement teams tired of guesswork and opaque estimates.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                {
-                  icon: DollarSign,
-                  title: 'Eliminate Unpredictable Vendor Quotes',
-                  desc: 'Stop navigating vague agency proposals. Benchmark transparent dev hours, contingency buffers, and regional pricing before signing contracts.'
-                },
-                {
-                  icon: Users,
-                  title: 'Right-Size Squads & Launch Timelines',
-                  desc: 'Prevent understaffing bottlenecks or inflated retainers by aligning specialist headcount and sprint velocity with your target delivery window.'
-                },
-                {
-                  icon: Layers,
-                  title: 'Surface Hidden Technical & Cloud Scope',
-                  desc: 'Account upfront for auth, billing, AI workflows, QA rigor, maintenance retainers, and recurring cloud SaaS infrastructure.'
-                },
-                {
-                  icon: FileText,
-                  title: 'Accelerate Executive & Stakeholder Sign-Off',
-                  desc: 'Skip weeks of manual spreadsheets. Unlock monthly burn schedules, Gantt phase breakdowns, and boardroom-ready PDF/HTML SOW exports.'
-                }
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="p-4 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] flex items-start space-x-3.5"
-                  >
-                    <div className="p-2.5 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C] flex-shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-xs sm:text-sm font-bold text-[#082A1C]">{item.title}</h3>
-                      <p className="text-xs text-[#64707A] leading-relaxed mt-1">{item.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Optional Architect Upgrade + Phaedra Solutions Build Support */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="p-5 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] space-y-2.5">
-              <div className="flex items-center space-x-2">
-                <div className="p-2 rounded-lg bg-[#CDFF8C] text-[#082A1C]">
-                  <ShieldCheck className="w-4 h-4" />
+            {/* Header Row */}
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pt-0.5">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#CDFF8C] mb-1.5">
+                  <Compass className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
+                  <span>Start Crafting Your Scope Here</span>
                 </div>
-                <h2 className="text-sm font-bold text-[#082A1C]">
-                  Optional Upgrade: Vetted Solutions Architect Plan
-                </h2>
-              </div>
-              <p className="text-xs text-[#64707A] leading-relaxed">
-                Calculating and exporting your scope is completely free. Need formal technical due diligence for
-                investors or enterprise stakeholders? You can optionally request a paid review from a{' '}
-                <strong className="text-[#082A1C]">Principal Solutions Architect</strong> to audit your technical
-                stack, refine risk buffers, and deliver a comprehensive milestone-by-milestone project plan.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] space-y-2.5 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <div className="flex items-center space-x-2">
-                  <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
-                    <Rocket className="w-4 h-4" />
-                  </div>
-                  <h2 className="text-sm font-bold text-[#082A1C]">
-                    Ready to Build? ScopeCraft by Phaedra Solutions Can Help
-                  </h2>
-                </div>
-                <p className="text-xs text-[#64707A] leading-relaxed">
-                  Once your roadmap is locked,{' '}
-                  <strong className="text-[#082A1C]">ScopeCraft by Phaedra Solutions</strong> can assemble a dedicated
-                  senior engineering squad matched to your exact estimate—taking your product seamlessly from technical
-                  scoping to full-scale development and launch.
-                </p>
-              </div>
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                {onOpenBookingModal && (
-                  <motion.button
-                    type="button"
-                    onClick={onOpenBookingModal}
-                    whileHover={shouldReduceMotion ? undefined : { y: -1.5, scale: 1.015 }}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative overflow-hidden inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#082A1C] text-[#CDFF8C] hover:bg-[#0F3827] shadow-sm cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    {!shouldReduceMotion && (
-                      <motion.span
-                        aria-hidden="true"
-                        initial={{ x: '-120%' }}
-                        animate={{ x: '220%' }}
-                        transition={{
-                          repeat: Infinity,
-                          repeatDelay: 3.5,
-                          duration: 1.15,
-                          ease: 'easeInOut'
-                        }}
-                        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#CDFF8C]/25 to-transparent"
-                      />
-                    )}
-                    <CalendarCheck className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
-                    <span>Book Consultation</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#CDFF8C] transition-transform duration-200 group-hover:translate-x-0.5 flex-shrink-0" />
-                  </motion.button>
-                )}
-                <a
-                  href="https://www.phaedrasolutions.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#082A1C] hover:underline underline-offset-4"
+                <h2
+                  id="start-scoping-heading"
+                  className="text-xl sm:text-2xl font-bold text-white lb-heading text-balance"
                 >
-                  <span>Explore delivery services</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Step 1: Choose Scoping Path (Industry Preset Recommended vs Optional Custom) */}
-          <div className="pt-5 border-t border-[#DDE3E7] space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base font-bold text-[#082A1C] lb-heading">
                   Choose How You Would Like to Begin
                 </h2>
-                <p className="text-xs text-[#64707A] mt-0.5">
-                  We recommend selecting an industry preset for instant, benchmarked platforms, modules, and squad sizing—or optionally build a custom configuration from scratch.
+                <p className="text-sm sm:text-base text-[#CBD5E1] mt-1.5 leading-relaxed">
+                  Begin building your custom software blueprint right here—pick an industry preset for instant, benchmarked platforms, modules, and squad sizing, or configure from scratch.
                 </p>
               </div>
-              <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-[#F4F7F9] text-[#082A1C] border border-[#DDE3E7] self-start sm:self-auto">
-                {activePresetTitle ? `Preset: ${activePresetTitle}` : 'Recommended: Select a Preset'}
-              </span>
+
+              <motion.span
+                animate={
+                  shouldReduceMotion || activePresetTitle
+                    ? undefined
+                    : { boxShadow: ['0 0 0 0 rgba(205,255,140,0.08)', '0 0 0 6px rgba(205,255,140,0.22)', '0 0 0 0 rgba(205,255,140,0.08)'] }
+                }
+                transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
+                className={`inline-flex items-center space-x-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border whitespace-nowrap shrink-0 self-start max-w-full ${
+                  activePresetTitle
+                    ? 'bg-[#CDFF8C] text-[#082A1C] border-[#CDFF8C]'
+                    : 'bg-[#0F3827] text-[#CDFF8C] border-[#1E4F3A]'
+                }`}
+              >
+                {activePresetTitle ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#082A1C] flex-shrink-0" />
+                    <span className="truncate max-w-[220px] sm:max-w-[260px]">
+                      Selected: {activePresetTitle} · Next: Step 2
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Zap className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
+                    <span>Fastest Start · Pre-fills Scope &amp; Squad</span>
+                  </>
+                )}
+              </motion.span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Asymmetric Choice Grid: Option 1 Focal White Card + Option 2 Subdued Dark Card */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
               {/* Option 1 (Default / Recommended): Select an Industry Preset */}
-              <div className="p-5 rounded-xl border-2 bg-white border-[#082A1C] shadow-md shadow-[#082A1C]/5 flex flex-col justify-between space-y-4 transition-all duration-200">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center space-x-2">
-                      <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.36, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -3, boxShadow: '0 18px 34px -12px rgba(0, 0, 0, 0.45)' }
+                }
+                className="md:col-span-7 p-5 sm:p-6 rounded-xl border-2 border-[#CDFF8C] bg-white text-[#082A1C] shadow-md flex flex-col justify-between space-y-5 transition-colors duration-200"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center space-x-2.5">
+                      <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C] flex-shrink-0">
                         <BookmarkPlus className="w-4 h-4" />
                       </div>
-                      <h3 className="text-sm font-bold text-[#082A1C]">
+                      <h3 className="text-base font-bold text-[#082A1C]">
                         Option 1: Select an Industry Preset
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
-                      {activePresetTitle ? 'Active Preset' : 'Recommended'}
+                    <span className="inline-flex items-center space-x-1 text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C] whitespace-nowrap shrink-0">
+                      <Sparkles className="w-3 h-3" />
+                      <span>{activePresetTitle ? 'Active Preset' : 'Recommended'}</span>
                     </span>
                   </div>
-                  <p className="text-xs text-[#64707A] leading-relaxed">
+                  <p className="text-sm text-[#4B5862] leading-relaxed">
                     {activePresetTitle
                       ? `Loaded with "${activePresetTitle}". Continue to Step 2 to customize any platforms, modules, or team roles, or switch templates anytime.`
                       : 'Get an instant head start with proven templates (SaaS, Mobile, AI, FinTech, or E-Commerce) that pre-populate platforms, modules, and engineering roles—fully editable next.'}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {activePresetTitle ? (
                     <>
-                      <button
+                      <motion.button
                         type="button"
                         onClick={() => setCurrentStep(2)}
-                        className="inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-bold lb-btn-primary shadow-sm active:scale-[0.98] cursor-pointer"
+                        whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                        className="group relative overflow-hidden inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold lb-btn-primary shadow-sm cursor-pointer whitespace-nowrap shrink-0"
                       >
+                        {!shouldReduceMotion && (
+                          <motion.span
+                            aria-hidden="true"
+                            initial={{ x: '-120%' }}
+                            animate={{ x: '220%' }}
+                            transition={{
+                              repeat: Infinity,
+                              repeatDelay: 3.2,
+                              duration: 1.1,
+                              ease: 'easeInOut'
+                            }}
+                            className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#CDFF8C]/25 to-transparent"
+                          />
+                        )}
                         <span>Continue with Preset (Step 2)</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 flex-shrink-0" />
+                      </motion.button>
                       {onOpenPresetModal && (
                         <button
                           type="button"
                           onClick={onOpenPresetModal}
-                          className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white hover:bg-[#F4F7F9] border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                          className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white hover:bg-[#F4F7F9] border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
                         >
                           <span>Change Preset</span>
                         </button>
@@ -630,7 +556,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         <button
                           type="button"
                           onClick={onClearPreset}
-                          className="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#64707A] hover:text-[#082A1C] bg-white border border-[#DDE3E7] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                          className="inline-flex items-center space-x-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#4B5862] hover:text-[#082A1C] bg-white border border-[#DDE3E7] transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Clear</span>
@@ -639,43 +565,65 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     </>
                   ) : (
                     onOpenPresetModal && (
-                      <button
+                      <motion.button
                         type="button"
                         onClick={onOpenPresetModal}
-                        className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold lb-btn-primary shadow-sm active:scale-[0.98] cursor-pointer"
+                        whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                        className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold lb-btn-primary shadow-sm cursor-pointer whitespace-nowrap shrink-0"
                       >
-                        <BookmarkPlus className="w-4 h-4" />
+                        {!shouldReduceMotion && (
+                          <motion.span
+                            aria-hidden="true"
+                            initial={{ x: '-120%' }}
+                            animate={{ x: '220%' }}
+                            transition={{
+                              repeat: Infinity,
+                              repeatDelay: 3.2,
+                              duration: 1.1,
+                              ease: 'easeInOut'
+                            }}
+                            className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#CDFF8C]/25 to-transparent"
+                          />
+                        )}
+                        <BookmarkPlus className="w-4 h-4 flex-shrink-0" />
                         <span>Select Industry Preset</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 flex-shrink-0" />
+                      </motion.button>
                     )
                   )}
                 </div>
-              </div>
+              </motion.div>
 
               {/* Option 2 (Optional): Custom Configuration */}
-              <div className="p-5 rounded-xl border-2 bg-[#F4F7F9] border-[#DDE3E7] flex flex-col justify-between space-y-4 transition-all duration-200">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.36, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                className="md:col-span-5 p-5 sm:p-6 rounded-xl border border-[#1E4F3A] bg-[#0F3827] hover:border-[#CDFF8C]/50 text-white flex flex-col justify-between space-y-5 transition-colors duration-200"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="inline-flex items-center space-x-2">
-                      <div className="p-2 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C]">
+                      <div className="p-2 rounded-lg bg-[#082A1C] border border-[#1E4F3A] text-[#CDFF8C] flex-shrink-0">
                         <Sliders className="w-4 h-4" />
                       </div>
-                      <h3 className="text-sm font-bold text-[#082A1C]">
+                      <h3 className="text-base font-bold text-white">
                         Option 2: Custom Configuration
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-[#DDE3E7] text-[#64707A]">
+                    <span className="text-xs font-mono font-semibold text-[#CBD5E1] whitespace-nowrap shrink-0">
                       Optional
                     </span>
                   </div>
-                  <p className="text-xs text-[#64707A] leading-relaxed">
-                    Prefer to start from a blank slate? Skip presets and manually configure every platform, feature module, cloud add-on, and engineering role from zero.
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                    Prefer to start from a blank slate? Skip presets and manually configure every platform, module, cloud add-on, and role from zero.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
+                  <motion.button
                     type="button"
                     onClick={() => {
                       if (activePresetTitle && onClearPreset) {
@@ -683,16 +631,174 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       }
                       setCurrentStep(2);
                     }}
-                    className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#082A1C] bg-white hover:bg-[#CDFF8C]/35 border border-[#DDE3E7] hover:border-[#082A1C] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.015 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                    className="group w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white hover:text-[#082A1C] bg-[#082A1C] hover:bg-[#CDFF8C] border border-[#2C6149] hover:border-[#CDFF8C] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <span>{activePresetTitle ? 'Start Custom Instead (Step 2)' : 'Start Custom Configuration (Step 2)'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <span>{activePresetTitle ? 'Start Custom Instead (Step 2)' : 'Start Custom (Step 2)'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 flex-shrink-0" />
+                  </motion.button>
+                </div>
+              </motion.div>
+            </div>
+          </motion.section>
+
+          {/* Supporting Overview & Value Proposition Section */}
+          <motion.section
+            key="wizard-step-1-overview"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="bg-white border border-[#DDE3E7] rounded-2xl p-6 sm:p-8 shadow-sm space-y-8"
+          >
+            {/* Supporting Value Proposition Card */}
+            <div className="p-6 sm:p-7 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] text-[#082A1C] space-y-3">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-lg text-xs font-bold text-[#082A1C] bg-[#CDFF8C]">
+                <Compass className="w-3.5 h-3.5 text-[#082A1C]" />
+                <span>Welcome to ScopeCraft · 3-Minute Interactive Scoping</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#082A1C] lb-heading">
+                Scope Smarter, Budget with Confidence, and Launch Faster
+              </h2>
+              <p className="text-sm sm:text-base text-[#4B5862] leading-relaxed max-w-3xl">
+                Turn your software idea into an actionable engineering blueprint before writing a single line of code.
+                Walk through four quick configuration steps to benchmark effort hours, align your ideal team structure,
+                compare global rate options, and unlock a complete Statement of Work (SOW)—100% complimentary.
+              </p>
+            </div>
+
+            {/* Customer Pain Points Resolved */}
+            <div>
+              <div className="mb-4">
+                <h2 className="text-base font-bold text-[#082A1C] lb-heading">
+                  Key Challenges ScopeCraft Solves for Your Team
+                </h2>
+                <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
+                  Built for founders, product leaders, and procurement teams tired of guesswork and opaque estimates.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    icon: DollarSign,
+                    title: 'Eliminate Unpredictable Vendor Quotes',
+                    desc: 'Stop navigating vague agency proposals. Benchmark transparent dev hours, contingency buffers, and regional pricing before signing contracts.'
+                  },
+                  {
+                    icon: Users,
+                    title: 'Right-Size Squads & Launch Timelines',
+                    desc: 'Prevent understaffing bottlenecks or inflated retainers by aligning specialist headcount and sprint velocity with your target delivery window.'
+                  },
+                  {
+                    icon: Layers,
+                    title: 'Surface Hidden Technical & Cloud Scope',
+                    desc: 'Account upfront for auth, billing, AI workflows, QA rigor, maintenance retainers, and recurring cloud SaaS infrastructure.'
+                  },
+                  {
+                    icon: FileText,
+                    title: 'Accelerate Executive & Stakeholder Sign-Off',
+                    desc: 'Skip weeks of manual spreadsheets. Unlock monthly burn schedules, Gantt phase breakdowns, and boardroom-ready PDF/HTML SOW exports.'
+                  }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="p-4 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] flex items-start space-x-3.5"
+                    >
+                      <div className="p-2.5 rounded-lg bg-white border border-[#DDE3E7] text-[#082A1C] flex-shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-[#082A1C]">{item.title}</h3>
+                        <p className="text-sm text-[#4B5862] leading-relaxed mt-1">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Optional Architect Upgrade + Phaedra Solutions Build Support */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="p-5 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] space-y-2.5">
+                <div className="flex items-center space-x-2">
+                  <div className="p-2 rounded-lg bg-[#CDFF8C] text-[#082A1C]">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <h2 className="text-sm font-bold text-[#082A1C]">
+                    Optional Upgrade: Vetted Solutions Architect Plan
+                  </h2>
+                </div>
+                <p className="text-sm text-[#4B5862] leading-relaxed">
+                  Calculating and exporting your scope is completely free. Need formal technical due diligence for
+                  investors or enterprise stakeholders? You can optionally request a paid review from a{' '}
+                  <strong className="text-[#082A1C]">Principal Solutions Architect</strong> to audit your technical
+                  stack, refine risk buffers, and deliver a comprehensive milestone-by-milestone project plan.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] space-y-2.5 flex flex-col justify-between">
+                <div className="space-y-2.5">
+                  <div className="flex items-center space-x-2">
+                    <div className="p-2 rounded-lg bg-[#082A1C] text-[#CDFF8C]">
+                      <Rocket className="w-4 h-4" />
+                    </div>
+                    <h2 className="text-sm font-bold text-[#082A1C]">
+                      Ready to Build? ScopeCraft by Phaedra Solutions Can Help
+                    </h2>
+                  </div>
+                  <p className="text-sm text-[#4B5862] leading-relaxed">
+                    Once your roadmap is locked,{' '}
+                    <strong className="text-[#082A1C]">ScopeCraft by Phaedra Solutions</strong> can assemble a dedicated
+                    senior engineering squad matched to your exact estimate—taking your product seamlessly from technical
+                    scoping to full-scale development and launch.
+                  </p>
+                </div>
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  {onOpenBookingModal && (
+                    <motion.button
+                      type="button"
+                      onClick={onOpenBookingModal}
+                      whileHover={shouldReduceMotion ? undefined : { y: -1.5, scale: 1.015 }}
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="group relative overflow-hidden inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#082A1C] text-[#CDFF8C] hover:bg-[#0F3827] shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      {!shouldReduceMotion && (
+                        <motion.span
+                          aria-hidden="true"
+                          initial={{ x: '-120%' }}
+                          animate={{ x: '220%' }}
+                          transition={{
+                            repeat: Infinity,
+                            repeatDelay: 3.5,
+                            duration: 1.15,
+                            ease: 'easeInOut'
+                          }}
+                          className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#CDFF8C]/25 to-transparent"
+                        />
+                      )}
+                      <CalendarCheck className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
+                      <span>Book Consultation</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#CDFF8C] transition-transform duration-200 group-hover:translate-x-0.5 flex-shrink-0" />
+                    </motion.button>
+                  )}
+                  <a
+                    href="https://www.phaedrasolutions.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#082A1C] hover:underline underline-offset-4"
+                  >
+                    <span>Explore delivery services</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.section>
+        </>
       )}
 
       {/* STEP 2: Foundations & Platforms */}
@@ -709,7 +815,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
               <Layers className="w-5 h-5 text-[#082A1C]" />
               <span>Project Foundations & Deployment Platforms</span>
             </h2>
-            <p className="text-xs text-[#64707A] mt-1">
+            <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
               Specify your project identification, target platforms, architecture scale, and design fidelity.
             </p>
           </div>
@@ -717,7 +823,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
           {/* Project Title & Quick Presets */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#082A1C] mb-1.5">
+              <label className="block text-xs sm:text-sm font-semibold text-[#082A1C] mb-1.5">
                 Project Title
               </label>
               <input
@@ -725,19 +831,19 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 value={state.projectName}
                 onChange={(e) => updateState({ projectName: e.target.value })}
                 placeholder="e.g. Enterprise SaaS Platform"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] focus:bg-white text-[#082A1C] placeholder:text-[#64707A]/60 text-sm focus:outline-none focus:border-[#082A1C] transition-all duration-200"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] focus:bg-white text-[#082A1C] placeholder:text-[#5F6C76] text-base sm:text-sm focus:outline-none focus:border-[#082A1C] transition-all duration-200"
               />
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold text-[#082A1C]">
+                <label className="block text-xs sm:text-sm font-semibold text-[#082A1C]">
                   Industry Scope Presets (Optional)
                 </label>
                 {activePresetTitle && onClearPreset && (
                   <button
                     type="button"
                     onClick={onClearPreset}
-                    className="text-[11px] font-semibold text-[#64707A] hover:text-[#082A1C] underline underline-offset-2 cursor-pointer"
+                    className="text-xs font-semibold text-[#4B5862] hover:text-[#082A1C] underline underline-offset-2 cursor-pointer"
                   >
                     Clear to Custom (0)
                   </button>
@@ -755,7 +861,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     {activePresetTitle ? activePresetTitle : 'No Preset (Custom Scope)'}
                   </span>
                 </span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C] flex-shrink-0">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C] flex-shrink-0">
                   {activePresetTitle ? 'Switch' : 'Presets'}
                 </span>
               </button>
@@ -764,7 +870,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
 
           {/* Target Platforms Matrix Cards */}
           <div>
-            <label className="block text-xs font-semibold text-[#082A1C] mb-3">
+            <label className="block text-xs sm:text-sm font-semibold text-[#082A1C] mb-3">
               Select Target Platforms (Multi-Select)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -786,7 +892,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     className={`p-4 rounded-xl text-left flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       active
                         ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                        : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                        : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                     }`}
                   >
                     <div className="flex items-center space-x-3.5">
@@ -794,14 +900,14 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         className={`p-2.5 rounded-lg border ${
                           active
                             ? 'bg-[#082A1C] border-[#082A1C] text-[#CDFF8C]'
-                            : 'bg-white border-[#DDE3E7] text-[#64707A]'
+                            : 'bg-white border-[#DDE3E7] text-[#4B5862]'
                         }`}
                       >
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="font-semibold text-sm text-[#082A1C]">{p.name}</div>
-                        <div className="text-xs text-[#64707A] mt-0.5 leading-tight">{p.desc}</div>
+                        <div className="text-xs sm:text-sm text-[#4B5862] mt-0.5 leading-snug">{p.desc}</div>
                       </div>
                     </div>
                     <div
@@ -820,7 +926,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
           {/* Architecture Complexity Matrix Cards */}
           <div className="space-y-6">
             <div>
-              <label className="block text-xs font-semibold text-[#082A1C] mb-3">
+              <label className="block text-xs sm:text-sm font-semibold text-[#082A1C] mb-3">
                 Architecture Complexity
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Architecture Complexity">
@@ -840,17 +946,17 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       className={`p-4 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-start justify-between gap-3 ${
                         active
                           ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                          : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                          : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                       }`}
                     >
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="text-sm font-bold text-[#082A1C]">{tier.title}</span>
-                          <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+                          <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
                             {tier.mult}
                           </span>
                         </div>
-                        <div className="text-xs text-[#64707A] leading-relaxed mt-1">{tier.desc}</div>
+                        <div className="text-xs sm:text-sm text-[#4B5862] leading-relaxed mt-1">{tier.desc}</div>
                       </div>
                       <div
                         className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 ${
@@ -867,7 +973,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
 
             {/* Design & UI/UX Fidelity Matrix Cards */}
             <div>
-              <label className="block text-xs font-semibold text-[#082A1C] mb-3">
+              <label className="block text-xs sm:text-sm font-semibold text-[#082A1C] mb-3">
                 Design & UI/UX Fidelity
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Design and UI/UX Fidelity">
@@ -887,17 +993,17 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       className={`p-4 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-start justify-between gap-3 ${
                         active
                           ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                          : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                          : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                       }`}
                     >
                       <div>
                         <div className="flex items-center space-x-2">
                           <span className="text-sm font-bold text-[#082A1C]">{tier.title}</span>
-                          <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+                          <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
                             {tier.mult}
                           </span>
                         </div>
-                        <div className="text-xs text-[#64707A] leading-relaxed mt-1">{tier.desc}</div>
+                        <div className="text-xs sm:text-sm text-[#4B5862] leading-relaxed mt-1">{tier.desc}</div>
                       </div>
                       <div
                         className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 ${
@@ -950,7 +1056,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 <Code2 className="w-5 h-5 text-[#082A1C]" />
                 <span>Select Feature Modules & Add-ons</span>
               </h2>
-              <p className="text-xs text-[#64707A] mt-1">
+              <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
                 Choose the technical features required for your platform.
               </p>
             </div>
@@ -969,7 +1075,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 className={`pb-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-all duration-200 active:scale-[0.98] ${
                   activeCategory === cat.id
                     ? 'border-[#082A1C] text-[#082A1C]'
-                    : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                    : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
                 }`}
               >
                 {cat.name}
@@ -990,22 +1096,22 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   className={`p-4 rounded-xl text-left flex flex-col justify-between space-y-2.5 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2 w-full">
-                    <span className="font-bold text-xs text-[#082A1C] leading-snug">
+                    <span className="font-bold text-sm text-[#082A1C] leading-snug">
                       {feat.name}
                     </span>
-                    <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] whitespace-nowrap tabular-nums">
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] whitespace-nowrap tabular-nums">
                       +{feat.baseHours} hrs
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#64707A] leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-[#4B5862] leading-relaxed line-clamp-2">
                     {feat.description}
                   </p>
-                  <div className="flex items-center justify-between w-full pt-2 border-t border-[#DDE3E7] text-[11px]">
-                    <span className="capitalize text-[#64707A]">{feat.category.replace('_', ' ')}</span>
+                  <div className="flex items-center justify-between w-full pt-2 border-t border-[#DDE3E7] text-xs">
+                    <span className="capitalize text-[#4B5862]">{feat.category.replace('_', ' ')}</span>
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-all duration-200 ${
                         active ? 'bg-[#082A1C] border-[#082A1C] text-[#CDFF8C]' : 'border-[#DDE3E7] bg-white'
@@ -1037,12 +1143,12 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     className={`p-3.5 rounded-xl text-left flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       active
                         ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                        : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                        : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                     }`}
                   >
                     <div>
-                      <div className="text-xs font-bold text-[#082A1C]">{addon.name}</div>
-                      <div className="text-[11px] font-mono font-semibold text-[#144731] mt-0.5 tabular-nums">
+                      <div className="text-sm font-bold text-[#082A1C]">{addon.name}</div>
+                      <div className="text-xs font-mono font-semibold text-[#144731] mt-0.5 tabular-nums">
                         {currencySymbol}{estMonthly}/mo est.
                       </div>
                     </div>
@@ -1095,7 +1201,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
               <Globe2 className="w-5 h-5 text-[#082A1C]" />
               <span>Dedicated Engineering Squad & Regional Rate Benchmarks</span>
             </h2>
-            <p className="text-xs text-[#64707A] mt-1">
+            <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
               ScopeCraft models senior dedicated technical squads across global rate benchmarks.
             </p>
           </div>
@@ -1104,7 +1210,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
           <div className="p-5 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span className="text-xs font-mono font-bold text-[#64707A] uppercase tracking-wider block">
+                <span className="text-xs font-mono font-bold text-[#4B5862] uppercase tracking-wider block">
                   Regional Rate Comparison
                 </span>
                 <h3 className="text-base font-bold text-[#082A1C] lb-heading">
@@ -1153,12 +1259,12 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                             <span className={`font-bold text-sm sm:text-base lb-heading ${isSelected ? 'text-white' : 'text-[#082A1C]'}`}>
                               {r.name}
                             </span>
-                            <span className="inline-flex items-center space-x-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C]">
+                            <span className="inline-flex items-center space-x-1 text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#CDFF8C] text-[#082A1C]">
                               <TrendingDown className="w-3 h-3" />
                               <span>Save {savingsPercent}% vs US/Canada</span>
                             </span>
                           </div>
-                          <p className={`text-xs leading-relaxed ${isSelected ? 'text-[#94A3B8]' : 'text-[#4B5862]'}`}>
+                          <p className={`text-xs sm:text-sm leading-relaxed ${isSelected ? 'text-[#CBD5E1]' : 'text-[#4B5862]'}`}>
                             Senior dedicated agile engineering squads delivering Tier-1 velocity at just{' '}
                             <strong className={isSelected ? 'text-white' : 'text-[#082A1C]'}>
                               25% of onshore agency rates
@@ -1173,7 +1279,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                           <div className={`text-xs font-mono font-bold tabular-nums ${isSelected ? 'text-[#CDFF8C]' : 'text-[#082A1C]'}`}>
                             ~{currencySymbol}{convertedSeniorRate.toLocaleString()}/hr avg
                           </div>
-                          <div className={`text-[11px] font-mono line-through tabular-nums ${isSelected ? 'text-[#94A3B8]' : 'text-[#64707A]'}`}>
+                          <div className={`text-xs font-mono line-through tabular-nums ${isSelected ? 'text-[#CBD5E1]' : 'text-[#4B5862]'}`}>
                             {currencySymbol}{usBaselineRate.toLocaleString()}/hr US/CA
                           </div>
                         </div>
@@ -1207,7 +1313,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       isSelected
                         ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                        : 'bg-white/60 border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                        : 'bg-white/60 border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -1216,8 +1322,8 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         {(r.rateMultiplier * 100).toFixed(0)}% Index
                       </span>
                     </div>
-                    <div className="font-bold text-xs text-[#082A1C] mt-1.5">{r.name}</div>
-                    <div className="text-[11px] text-[#64707A] mt-0.5 line-clamp-1">{r.description}</div>
+                    <div className="font-bold text-sm text-[#082A1C] mt-1.5">{r.name}</div>
+                    <div className="text-xs text-[#4B5862] mt-0.5 line-clamp-1">{r.description}</div>
                   </button>
                 );
               })}
@@ -1264,8 +1370,8 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 return (
                   <div key={role.id} className="p-3.5 flex items-center justify-between hover:bg-white transition-all duration-200">
                     <div className="pr-4">
-                      <div className="text-xs font-bold text-[#082A1C]">{role.title}</div>
-                      <div className="text-[11px] text-[#64707A]">{role.description}</div>
+                      <div className="text-sm font-bold text-[#082A1C]">{role.title}</div>
+                      <div className="text-xs sm:text-sm text-[#4B5862] mt-0.5 leading-snug">{role.description}</div>
                     </div>
                     <div className="flex items-center space-x-3 flex-shrink-0">
                       <span className="text-xs font-mono font-bold text-[#082A1C] tabular-nums">
@@ -1342,16 +1448,16 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
               Your Customized Project Estimate is Ready
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
               Submitting your details unlocks the interactive estimation suite, including full dev hour itemizations, monthly team burn schedules, Gantt phase planning, and PDF statement of work export.
             </p>
 
-            <div className="p-4 rounded-xl bg-[#0F3827] border border-[#1E4F3A] text-xs text-white/90 space-y-1">
+            <div className="p-4 rounded-xl bg-[#0F3827] border border-[#1E4F3A] text-xs sm:text-sm text-white/90 space-y-1.5">
               <div className="font-bold text-white flex items-center space-x-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#CDFF8C]" />
                 <span>ScopeCraft Consultative Transparency:</span>
               </div>
-              <p className="text-[#94A3B8]">
+              <p className="text-[#CBD5E1] leading-relaxed">
                 We capture your business details to save your scoping records and connect you with our solutions engineering team. If you would like your technical specifications formally vetted by a Principal Solutions Architect with a comprehensive delivery roadmap, that paid advisory service is available—completely optional.
               </p>
             </div>
@@ -1396,11 +1502,11 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Full Name *
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#64707A] absolute left-3.5 top-3" />
+                  <User className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     type="text"
                     required
@@ -1413,21 +1519,21 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       }
                     }}
                     placeholder="e.g. Jordan Lee"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#64707A]/60 focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#5F6C76] focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
                       formErrors.fullName ? 'border-red-600' : 'border-[#DDE3E7]'
                     }`}
                   />
                 </div>
-                {formErrors.fullName && <p className="text-[11px] text-red-600 mt-1">{formErrors.fullName}</p>}
+                {formErrors.fullName && <p className="text-xs text-red-600 mt-1">{formErrors.fullName}</p>}
               </div>
 
               {/* Work Email */}
               <div>
-                <label className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Business Work Email *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#64707A] absolute left-3.5 top-3" />
+                  <Mail className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     type="email"
                     required
@@ -1440,17 +1546,17 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       }
                     }}
                     placeholder="e.g. jordan@company.com"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#64707A]/60 focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#5F6C76] focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
                       formErrors.email ? 'border-red-600' : 'border-[#DDE3E7]'
                     }`}
                   />
                 </div>
-                {formErrors.email && <p className="text-[11px] text-red-600 mt-1">{formErrors.email}</p>}
+                {formErrors.email && <p className="text-xs text-red-600 mt-1">{formErrors.email}</p>}
               </div>
 
               {/* Phone */}
               <div>
-                <label htmlFor="wizard-lead-phone" className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label htmlFor="wizard-lead-phone" className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Phone Number (International E.164) *
                 </label>
                 <PhoneInputField
@@ -1493,16 +1599,16 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   }}
                   error={formErrors.phone}
                 />
-                {formErrors.phone && <p className="text-[11px] text-red-600 mt-1">{formErrors.phone}</p>}
+                {formErrors.phone && <p className="text-xs text-red-600 mt-1">{formErrors.phone}</p>}
               </div>
 
               {/* Company Name */}
               <div>
-                <label className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Company / Organization *
                 </label>
                 <div className="relative">
-                  <Building2 className="w-4 h-4 text-[#64707A] absolute left-3.5 top-3" />
+                  <Building2 className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
                   <input
                     type="text"
                     required
@@ -1515,21 +1621,21 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       }
                     }}
                     placeholder="e.g. Acme Innovations Corp"
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#64707A]/60 focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm text-[#082A1C] bg-[#F4F7F9] focus:bg-white placeholder:text-[#5F6C76] focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
                       formErrors.company ? 'border-red-600' : 'border-[#DDE3E7]'
                     }`}
                   />
                 </div>
-                {formErrors.company && <p className="text-[11px] text-red-600 mt-1">{formErrors.company}</p>}
+                {formErrors.company && <p className="text-xs text-red-600 mt-1">{formErrors.company}</p>}
               </div>
 
               {/* Role / Job Title */}
               <div>
-                <label className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Your Primary Role *
                 </label>
                 <div className="relative">
-                  <Briefcase className="w-4 h-4 text-[#64707A] absolute left-3.5 top-3" />
+                  <Briefcase className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
                   <select
                     required
                     value={leadForm.role}
@@ -1540,8 +1646,8 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         setFormErrors((errs) => ({ ...errs, role: val ? '' : 'Please select your primary role' }));
                       }
                     }}
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
-                      leadForm.role === '' ? 'text-[#64707A]/70' : 'text-[#082A1C]'
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                      leadForm.role === '' ? 'text-[#5F6C76]' : 'text-[#082A1C]'
                     } ${formErrors.role ? 'border-red-600' : 'border-[#DDE3E7]'}`}
                   >
                     <option value="" disabled>
@@ -1555,16 +1661,16 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     <option value="Other Stakeholder">Other Stakeholder</option>
                   </select>
                 </div>
-                {formErrors.role && <p className="text-[11px] text-red-600 mt-1">{formErrors.role}</p>}
+                {formErrors.role && <p className="text-xs text-red-600 mt-1">{formErrors.role}</p>}
               </div>
 
               {/* Planned Budget Range */}
               <div>
-                <label className="block text-xs font-bold text-[#082A1C] mb-1.5">
+                <label className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Planned Budget Range *
                 </label>
                 <div className="relative">
-                  <DollarSign className="w-4 h-4 text-[#64707A] absolute left-3.5 top-3" />
+                  <DollarSign className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
                   <select
                     required
                     value={leadForm.budgetRange}
@@ -1575,8 +1681,8 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         setFormErrors((errs) => ({ ...errs, budgetRange: val ? '' : 'Please select your planned budget range' }));
                       }
                     }}
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
-                      leadForm.budgetRange === '' ? 'text-[#64707A]/70' : 'text-[#082A1C]'
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                      leadForm.budgetRange === '' ? 'text-[#5F6C76]' : 'text-[#082A1C]'
                     } ${formErrors.budgetRange ? 'border-red-600' : 'border-[#DDE3E7]'}`}
                   >
                     <option value="" disabled>
@@ -1599,7 +1705,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     </option>
                   </select>
                 </div>
-                {formErrors.budgetRange && <p className="text-[11px] text-red-600 mt-1">{formErrors.budgetRange}</p>}
+                {formErrors.budgetRange && <p className="text-xs text-red-600 mt-1">{formErrors.budgetRange}</p>}
               </div>
             </div>
 
@@ -1611,7 +1717,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
               className={`w-full p-4 rounded-xl text-left flex items-start space-x-3 transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                 leadForm.wantsOptionalPaidReview
                   ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                  : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                  : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
               }`}
             >
               <div
@@ -1622,10 +1728,10 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 {leadForm.wantsOptionalPaidReview && <Check className="w-3 h-3 stroke-[3]" />}
               </div>
               <div>
-                <div className="text-xs font-bold text-[#082A1C]">
+                <div className="text-sm font-bold text-[#082A1C]">
                   Request Senior Solutions Architect Review (Optional)
                 </div>
-                <p className="text-[11px] text-[#64707A] leading-normal mt-0.5">
+                <p className="text-xs sm:text-sm text-[#4B5862] leading-relaxed mt-0.5">
                   Have an experienced Principal Architect independently vet your technical stack, architecture diagrams, and milestones.
                 </p>
               </div>
@@ -1652,7 +1758,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 >
                   {leadForm.consentGiven && <Check className="w-3 h-3 stroke-[3]" />}
                 </button>
-                <div className="text-xs text-[#64707A] leading-normal">
+                <div className="text-xs sm:text-sm text-[#4B5862] leading-relaxed">
                   <span>I agree to the </span>
                   <button
                     type="button"
@@ -1664,7 +1770,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   <span> and understand that using this estimation suite is 100% complimentary. I consent to receiving consultative communications regarding this project estimate.</span>
                 </div>
               </div>
-              {formErrors.consent && <p className="text-[11px] text-red-600 mt-1.5 pl-7">{formErrors.consent}</p>}
+              {formErrors.consent && <p className="text-xs text-red-600 mt-1.5 pl-7">{formErrors.consent}</p>}
             </div>
 
             {formErrors.scope && !isScopeReady && (

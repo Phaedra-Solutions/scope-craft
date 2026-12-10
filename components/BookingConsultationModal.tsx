@@ -102,7 +102,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
               <CalendarCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDFF8C]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#CDFF8C]">
                 Next Step · Discovery &amp; Architecture Consultation
               </div>
               <h2
@@ -111,7 +111,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
               >
                 Book an Appointment With Our Engineering Team
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1 leading-relaxed">
                 Schedule a session to discuss building your project or engage our Principal Solutions Architect services.
               </p>
             </div>
@@ -121,7 +121,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="p-2 text-[#94A3B8] hover:text-white hover:bg-[#0F3827] rounded-xl transition-all duration-200 active:scale-[0.98] flex-shrink-0 cursor-pointer"
+            className="p-2 text-[#CBD5E1] hover:text-white hover:bg-[#0F3827] rounded-xl transition-all duration-200 active:scale-[0.98] flex-shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,7 +131,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
         <div className="px-5 sm:px-6 py-4 bg-[#F4F7F9] border-b border-[#DDE3E7] space-y-3">
           {hasScope && (
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDE3E7] text-xs">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#64707A]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#4B5862]">
                 <span className="font-semibold text-[#082A1C]">
                   {state.projectName || 'Custom Scope Session'}
                 </span>
@@ -160,7 +160,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
               <Code2 className="w-4 h-4 text-[#082A1C] flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold text-[#082A1C]">Project Development Discussion</div>
-                <p className="text-[11px] text-[#64707A] mt-0.5 leading-snug">
+                <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5 leading-relaxed">
                   Review scope milestones, dedicated squad allocation, and launch timelines.
                 </p>
               </div>
@@ -170,7 +170,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#082A1C] flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold text-[#082A1C]">Solutions Architect Services</div>
-                <p className="text-[11px] text-[#64707A] mt-0.5 leading-snug">
+                <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5 leading-relaxed">
                   Audit your technical architecture, cloud infrastructure, security, and risk buffers.
                 </p>
               </div>
@@ -188,7 +188,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
                   <p className="text-sm font-semibold text-[#082A1C]">
                     Loading Appointment Calendar...
                   </p>
-                  <p className="text-xs text-[#64707A] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
                     Connecting securely to our scheduling portal.
                   </p>
                 </div>
@@ -213,7 +213,7 @@ const BookingModalBody: React.FC<BookingModalBodyProps> = ({
             href={BOOKING_IFRAME_SRC}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-1.5 text-[#64707A] hover:text-[#082A1C] font-medium transition-colors"
+            className="inline-flex items-center space-x-1.5 text-[#4B5862] hover:text-[#082A1C] font-medium transition-colors"
           >
             <span>Open booking form in a separate tab</span>
             <ExternalLink className="w-3.5 h-3.5" />

@@ -148,7 +148,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
               <span className="font-bold text-sm text-[#082A1C] block lb-heading">
                 Export & Share Cost Proposal
               </span>
-              <p className="text-[11px] text-[#64707A]">
+              <p className="text-xs sm:text-sm text-[#4B5862]">
                 Generate formal Statement of Work (SOW), CSV spreadsheets, or Markdown docs
               </p>
             </div>
@@ -158,7 +158,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-[#64707A] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98] rounded-lg hover:bg-[#DDE3E7]/60"
+              className="p-1.5 text-[#4B5862] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98] rounded-lg hover:bg-[#DDE3E7]/60"
             >
               <X className="w-5 h-5" />
             </button>
@@ -173,7 +173,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
             className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               activeTab === 'sow'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -186,7 +186,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
             className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               activeTab === 'csv'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             <Table className="w-4 h-4" />
@@ -199,7 +199,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
             className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               activeTab === 'markdown'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             <FileCode className="w-4 h-4" />
@@ -212,7 +212,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
             className={`flex items-center space-x-2 px-2 py-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               activeTab === 'json'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             <FileJson className="w-4 h-4" />
@@ -225,7 +225,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
           <div className="flex-1 overflow-y-auto">
             {/* Action Bar */}
             <div className="p-4 bg-white border-b border-[#DDE3E7] flex flex-wrap items-center justify-between gap-2 print:hidden">
-              <span className="text-xs text-[#64707A] font-medium">
+              <span className="text-xs text-[#4B5862] font-medium">
                 Ready for client signoff & PDF presentation
               </span>
 
@@ -299,7 +299,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                     <h1 className="text-2xl sm:text-3xl font-black text-[#082A1C] lb-heading">
                       {state.projectName || 'Software Development Project'}
                     </h1>
-                    <div className="text-xs text-[#64707A] mt-1 flex flex-wrap items-center gap-2">
+                    <div className="text-xs text-[#4B5862] mt-1 flex flex-wrap items-center gap-2">
                       <span>Date: {currentDate}</span>
                       <span>•</span>
                       <span>Client: {state.clientName || 'N/A'}</span>
@@ -309,11 +309,11 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-[10px] uppercase font-bold text-[#64707A] block">Total Investment Quote</span>
+                    <span className="text-xs uppercase font-bold text-[#4B5862] block">Total Investment Quote</span>
                     <span className="text-3xl font-black text-[#082A1C] tabular-nums">
                       {currencySymbol}{convertedGrandTotal.toLocaleString()}
                     </span>
-                    <span className="text-[11px] font-mono text-[#64707A] block tabular-nums">
+                    <span className="text-xs font-mono text-[#4B5862] block tabular-nums">
                       {estimate.estimatedTimelineWeeks} Weeks (~{estimate.totalHours} hrs)
                     </span>
                   </div>
@@ -322,25 +322,25 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                 {/* Executive Summary Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#F4F7F9] border border-[#DDE3E7] text-xs">
                   <div>
-                    <span className="text-[#64707A] block text-[10px] uppercase font-semibold">Development Labor</span>
+                    <span className="text-[#4B5862] block text-xs uppercase font-semibold">Development Labor</span>
                     <span className="font-mono font-bold text-sm text-[#082A1C] tabular-nums">
                       {currencySymbol}{convertedBaseLabor.toLocaleString()}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#64707A] block text-[10px] uppercase font-semibold">Contingency Buffer ({state.contingencyBufferPercent}%)</span>
+                    <span className="text-[#4B5862] block text-xs uppercase font-semibold">Contingency Buffer ({state.contingencyBufferPercent}%)</span>
                     <span className="font-mono font-bold text-sm text-[#B45309] tabular-nums">
                       {currencySymbol}{convertedContingency.toLocaleString()}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#64707A] block text-[10px] uppercase font-semibold">Maintenance Retainer</span>
+                    <span className="text-[#4B5862] block text-xs uppercase font-semibold">Maintenance Retainer</span>
                     <span className="font-mono font-bold text-sm text-[#082A1C] tabular-nums">
                       {currencySymbol}{convertedMaintenance.toLocaleString()}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#64707A] block text-[10px] uppercase font-semibold">Monthly SaaS Infra</span>
+                    <span className="text-[#4B5862] block text-xs uppercase font-semibold">Monthly SaaS Infra</span>
                     <span className="font-mono font-bold text-sm text-[#144731] tabular-nums">
                       {currencySymbol}{convertedSaaSMonthly.toLocaleString()}/mo
                     </span>
@@ -349,7 +349,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
 
                 {/* Itemized Scope Modules Table */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#64707A] mb-3 flex items-center space-x-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#4B5862] mb-3 flex items-center space-x-2">
                     <Layers className="w-4 h-4 text-[#082A1C]" />
                     <span>Itemized Technical Scope Modules ({state.selectedFeatureIds.length})</span>
                   </h3>
@@ -370,9 +370,9 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                             <tr key={id}>
                               <td className="p-3 font-semibold text-[#082A1C]">
                                 {f?.name || id}
-                                <p className="text-[10px] text-[#64707A] font-normal">{f?.description}</p>
+                                <p className="text-xs text-[#4B5862] font-normal mt-0.5">{f?.description}</p>
                               </td>
-                              <td className="p-3 text-[#64707A] capitalize">{f?.category.replace('_', ' ')}</td>
+                              <td className="p-3 text-[#4B5862] capitalize">{f?.category.replace('_', ' ')}</td>
                               <td className="p-3 text-right font-mono font-bold text-[#082A1C] tabular-nums">
                                 {f?.baseHours || 0} hrs
                               </td>
@@ -386,7 +386,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
 
                 {/* Assigned Team Squad */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#64707A] mb-3 flex items-center space-x-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#4B5862] mb-3 flex items-center space-x-2">
                     <Users className="w-4 h-4 text-[#082A1C]" />
                     <span>Dedicated Engineering Squad</span>
                   </h3>
@@ -403,11 +403,11 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                             <div className="font-bold text-[#082A1C]">
                               {m.count}x {r?.title || m.roleId}
                             </div>
-                            <div className="text-[10px] text-[#64707A]">
+                            <div className="text-xs text-[#4B5862]">
                               {m.experienceLevel.toUpperCase()} • {m.engagement.replace('_', ' ')}
                             </div>
                           </div>
-                          <span className="text-[10px] font-semibold px-2 py-1 rounded bg-white border border-[#DDE3E7] text-[#082A1C]">
+                          <span className="text-xs font-semibold px-2 py-1 rounded bg-white border border-[#DDE3E7] text-[#082A1C]">
                             {region.flag} {region.name}
                           </span>
                         </div>
@@ -418,7 +418,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
 
                 {/* Milestone Payment Roadmap */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#64707A] mb-3">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#4B5862] mb-3">
                     Milestone Payment Schedule
                   </h3>
 
@@ -430,13 +430,13 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                       >
                         <div>
                           <div className="font-bold text-[#082A1C]">{phase.phase}</div>
-                          <div className="text-[10px] text-[#64707A]">{phase.description}</div>
+                          <div className="text-xs text-[#4B5862]">{phase.description}</div>
                         </div>
                         <div className="text-right">
                           <div className="font-mono font-bold text-[#082A1C] tabular-nums">
                             {currencySymbol}{Math.round(phase.cost * exchangeRate).toLocaleString()}
                           </div>
-                          <div className="text-[10px] text-[#64707A] tabular-nums">{phase.percentage}% of Base Labor</div>
+                          <div className="text-xs text-[#4B5862] tabular-nums">{phase.percentage}% of Base Labor</div>
                         </div>
                       </div>
                     ))}
@@ -444,14 +444,14 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                 </div>
 
                 {/* Terms & Signoff Footer */}
-                <div className="pt-6 border-t border-[#DDE3E7] text-[11px] text-[#64707A] space-y-2">
+                <div className="pt-6 border-t border-[#DDE3E7] text-xs sm:text-sm text-[#4B5862] space-y-2 leading-relaxed">
                   <p className="font-semibold text-[#082A1C]">
                     Terms & Acceptance Conditions:
                   </p>
                   <p>
                     This estimate is valid for 30 days. Final contract statement of work will include detailed sprint deliverables, code repository transfer rights, and SLA bug-fix commitments.
                   </p>
-                  <p className="text-[10px] text-[#64707A] pt-1 text-center">
+                  <p className="text-xs text-[#4B5862] pt-1 text-center">
                     &copy; {new Date().getFullYear()} Phaedra Solutions. All rights reserved. Generated with ScopeCraft.
                   </p>
                 </div>
@@ -469,7 +469,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                   <Table className="w-4 h-4 text-[#082A1C]" />
                   <span>CSV Spreadsheet Export</span>
                 </h4>
-                <p className="text-xs text-[#64707A] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
                   Compatible with Microsoft Excel, Google Sheets, and CRM tools.
                 </p>
               </div>
@@ -521,7 +521,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                   <FileCode className="w-4 h-4 text-[#082A1C]" />
                   <span>Markdown Proposal Document</span>
                 </h4>
-                <p className="text-xs text-[#64707A] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
                   Formatted for Notion, GitHub, Slack, and developer documentation.
                 </p>
               </div>
@@ -574,7 +574,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                     <FileJson className="w-4 h-4 text-[#082A1C]" />
                     <span>Raw JSON State Backup</span>
                   </h4>
-                  <p className="text-xs text-[#64707A] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
                     Backup full project state parameters for future reload or developer API usage.
                   </p>
                 </div>

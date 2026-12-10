@@ -134,7 +134,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               <Globe className="w-4 h-4 text-[#082A1C]" />
               <span>Target Platforms</span>
             </h2>
-            <span className="text-xs text-[#64707A]">Multi-platform builds</span>
+            <span className="text-xs text-[#4B5862]">Multi-platform builds</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -156,19 +156,19 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <IconComp className={`w-4 h-4 ${active ? 'text-[#082A1C]' : 'text-[#64707A]'}`} />
+                    <IconComp className={`w-4 h-4 ${active ? 'text-[#082A1C]' : 'text-[#4B5862]'}`} />
                     {active && (
                       <span className="w-4 h-4 rounded bg-[#CDFF8C] text-[#082A1C] flex items-center justify-center">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     )}
                   </div>
-                  <div className="font-bold text-xs text-[#082A1C]">{item.label}</div>
-                  <div className="text-[11px] text-[#64707A]">{item.sub}</div>
+                  <div className="font-bold text-sm text-[#082A1C]">{item.label}</div>
+                  <div className="text-xs text-[#4B5862] mt-0.5">{item.sub}</div>
                 </button>
               );
             })}
@@ -182,7 +182,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               <Zap className="w-4 h-4 text-[#082A1C]" />
               <span>Project Complexity Tier</span>
             </h2>
-            <span className="text-xs text-[#64707A]">Architecture scale multiplier</span>
+            <span className="text-xs text-[#4B5862]">Architecture scale multiplier</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Complexity Level">
@@ -217,16 +217,16 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-xs text-[#082A1C]">{item.label}</span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+                    <span className="font-bold text-sm text-[#082A1C]">{item.label}</span>
+                    <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
                       {item.mult}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#64707A] leading-tight">{item.desc}</p>
+                  <p className="text-xs sm:text-sm text-[#4B5862] leading-snug">{item.desc}</p>
                 </button>
               );
             })}
@@ -259,14 +259,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-xs text-[#082A1C]">{tier.title}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-bold tabular-nums">{tier.overhead}</span>
+                    <span className="font-bold text-sm text-[#082A1C]">{tier.title}</span>
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-bold tabular-nums">{tier.overhead}</span>
                   </div>
-                  <p className="text-[11px] text-[#64707A] leading-tight">{tier.desc}</p>
+                  <p className="text-xs sm:text-sm text-[#4B5862] leading-snug">{tier.desc}</p>
                 </button>
               );
             })}
@@ -296,14 +296,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-bold text-xs text-[#082A1C]">{tier.title}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-bold tabular-nums">{tier.overhead}</span>
+                    <span className="font-bold text-sm text-[#082A1C]">{tier.title}</span>
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] font-bold tabular-nums">{tier.overhead}</span>
                   </div>
-                  <p className="text-[11px] text-[#64707A] leading-tight">{tier.desc}</p>
+                  <p className="text-xs sm:text-sm text-[#4B5862] leading-snug">{tier.desc}</p>
                 </button>
               );
             })}
@@ -319,19 +319,19 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               <Layers className="w-5 h-5 text-[#082A1C]" />
               <span>Project Feature Modules</span>
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-sm text-[#4B5862] mt-0.5 leading-relaxed">
               Select functional components to build your custom software estimate
             </p>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-[#64707A] absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#4B5862] absolute left-3 top-3 sm:top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search features..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F4F7F9] focus:bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] placeholder:text-[#64707A]/60 focus:outline-none focus:border-[#082A1C] transition-all duration-200"
+              className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-base sm:text-xs bg-[#F4F7F9] focus:bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] placeholder:text-[#5F6C76] focus:outline-none focus:border-[#082A1C] transition-all duration-200"
             />
           </div>
         </div>
@@ -344,7 +344,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
             className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
               activeCategoryFilter === 'all'
                 ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
             }`}
           >
             All Modules ({FEATURE_CATALOG.length})
@@ -360,7 +360,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                 className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
                   activeCategoryFilter === catKey
                     ? 'border-[#082A1C] text-[#082A1C]'
-                    : 'border-transparent text-[#64707A] hover:text-[#082A1C]'
+                    : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
                 }`}
               >
                 {CATEGORY_LABELS[catKey].label} ({count})
@@ -382,14 +382,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                 className={`p-4 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer flex flex-col justify-between ${
                   selected
                     ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                 }`}
               >
                 <div className="w-full">
                   <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <span className="font-bold text-xs text-[#082A1C] leading-snug">{f.name}</span>
+                    <span className="font-bold text-sm text-[#082A1C] leading-snug">{f.name}</span>
                     <div className="flex items-center space-x-1.5 flex-shrink-0">
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C] tabular-nums">
                         {f.baseHours} hrs
                       </span>
                       <div
@@ -403,12 +403,12 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#64707A] line-clamp-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4B5862] line-clamp-2 leading-relaxed">
                     {f.description}
                   </p>
                 </div>
 
-                <div className="w-full mt-2.5 pt-2 border-t border-[#DDE3E7] flex items-center justify-between text-[10px] text-[#64707A]">
+                <div className="w-full mt-2.5 pt-2 border-t border-[#DDE3E7] flex items-center justify-between text-xs text-[#4B5862]">
                   <span className="uppercase tracking-wider font-semibold">
                     {CATEGORY_LABELS[f.category]?.label || f.category}
                   </span>
@@ -431,16 +431,16 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
 
           <div className="space-y-2 mb-4">
             {state.customParams.length === 0 ? (
-              <p className="text-xs text-[#64707A] italic">No custom line items added yet.</p>
+              <p className="text-xs sm:text-sm text-[#4B5862] italic">No custom line items added yet.</p>
             ) : (
               state.customParams.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-[#F4F7F9] border border-[#DDE3E7] text-xs"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-[#F4F7F9] border border-[#DDE3E7] text-xs sm:text-sm"
                 >
                   <div>
                     <span className="font-semibold text-[#082A1C]">{p.name}</span>
-                    <span className="ml-2 text-[11px] font-mono font-bold text-[#144731] tabular-nums">
+                    <span className="ml-2 text-xs font-mono font-bold text-[#144731] tabular-nums">
                       ({p.type === 'fixed_cost' ? `${currencySymbol}${Math.round(p.value * exchangeRate).toLocaleString()}` : `${p.value} Custom Hrs`})
                     </span>
                   </div>
@@ -462,14 +462,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               value={newParamName}
               onChange={(e) => setNewParamName(e.target.value)}
               placeholder="Custom Line Item (e.g. Third-Party Hardware BLE Audit)"
-              className="w-full px-3 py-2 text-xs bg-white border border-[#DDE3E7] rounded-lg focus:outline-none focus:border-[#082A1C] text-[#082A1C] placeholder:text-[#64707A]/60 transition-all duration-200"
+              className="w-full px-3 py-2 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg focus:outline-none focus:border-[#082A1C] text-[#082A1C] placeholder:text-[#5F6C76] transition-all duration-200"
             />
             <div className="flex items-center space-x-2">
               <select
                 value={newParamType}
                 onChange={(e) => setNewParamType(e.target.value as 'fixed_cost' | 'hours')}
                 aria-label="Custom line item type"
-                className="px-2.5 py-2 text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] focus:outline-none focus:border-[#082A1C]"
+                className="px-2.5 py-2 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] focus:outline-none focus:border-[#082A1C]"
               >
                 <option value="fixed_cost">Fixed Cost ({currencySymbol})</option>
                 <option value="hours">Custom Hours (hrs)</option>
@@ -478,7 +478,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                 type="number"
                 value={newParamValue}
                 onChange={(e) => setNewParamValue(Number(e.target.value))}
-                className="w-24 px-2.5 py-2 text-xs bg-white border border-[#DDE3E7] rounded-lg focus:outline-none focus:border-[#082A1C] text-[#082A1C] font-mono tabular-nums"
+                className="w-24 px-2.5 py-2 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg focus:outline-none focus:border-[#082A1C] text-[#082A1C] font-mono tabular-nums"
               />
               <button
                 type="button"
@@ -511,7 +511,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   className={`w-full p-3 rounded-xl text-xs cursor-pointer transition-all duration-200 active:scale-[0.98] flex items-center justify-between text-left ${
                     active
                       ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                      : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                   }`}
                 >
                   <div className="flex items-center space-x-2.5">
@@ -525,8 +525,8 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                       {active && <Check className="w-3 h-3 stroke-[3]" />}
                     </div>
                     <div>
-                      <div className="font-semibold text-[#082A1C]">{saas.name}</div>
-                      <div className="text-[10px] text-[#64707A]">{saas.description}</div>
+                      <div className="font-semibold text-sm text-[#082A1C]">{saas.name}</div>
+                      <div className="text-xs text-[#4B5862] mt-0.5">{saas.description}</div>
                     </div>
                   </div>
                   <span className="font-mono font-bold text-[#082A1C] flex-shrink-0 pl-2 tabular-nums">
@@ -547,7 +547,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#082A1C]" />
               <span>Post-Launch Maintenance &amp; Support SLA</span>
             </h2>
-            <p className="text-xs text-[#64707A]">
+            <p className="text-sm text-[#4B5862] mt-0.5 leading-relaxed">
               Ongoing bug fixes, security updates, OS compatibility, and server monitoring
             </p>
           </div>
@@ -571,11 +571,11 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                 className={`p-3.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                   active
                     ? 'bg-white border-2 border-[#082A1C] shadow-md shadow-[#082A1C]/5'
-                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#64707A]/60'
+                    : 'bg-[#F4F7F9] border-2 border-[#DDE3E7] hover:border-[#4B5862]/60'
                 }`}
               >
-                <div className="font-bold text-xs text-[#082A1C] mb-1">{item.label}</div>
-                <div className="text-[11px] text-[#64707A]">{item.desc}</div>
+                <div className="font-bold text-sm text-[#082A1C] mb-1">{item.label}</div>
+                <div className="text-xs sm:text-sm text-[#4B5862]">{item.desc}</div>
               </button>
             );
           })}

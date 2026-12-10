@@ -119,7 +119,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
             <GitCompare className="w-5 h-5 text-[#082A1C]" />
             <span>Regional &amp; Scenario Comparison</span>
           </h2>
-          <p className="text-xs text-[#64707A] mt-0.5">
+          <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
             Compare USA/Canada onshore (100%), Middle East (50%), and ScopeCraft Dedicated Squad (25% Index — 75% cost savings) side-by-side.
           </p>
         </div>
@@ -142,7 +142,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
             onChange={(e) => setNewScenarioName(e.target.value)}
             placeholder="Name custom scenario..."
             aria-label="Name custom scenario"
-            className="px-3 py-2 text-xs bg-[#F4F7F9] focus:bg-white border border-[#DDE3E7] rounded-xl focus:outline-none focus:border-[#082A1C] text-[#082A1C] placeholder:text-[#64707A]/60 transition-all duration-200"
+            className="px-3 py-2 text-base sm:text-xs bg-[#F4F7F9] focus:bg-white border border-[#DDE3E7] rounded-xl focus:outline-none focus:border-[#082A1C] text-[#082A1C] placeholder:text-[#5F6C76] transition-all duration-200"
           />
           <button
             type="button"
@@ -158,10 +158,10 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
       {/* Comparison Grid */}
       {scenarios.length === 0 ? (
         <div className="text-center py-10 bg-white rounded-2xl border border-[#DDE3E7] shadow-sm space-y-3">
-          <GitCompare className="w-10 h-10 text-[#64707A] mx-auto" />
+          <GitCompare className="w-10 h-10 text-[#4B5862] mx-auto" />
           <div>
             <p className="text-sm font-semibold text-[#082A1C]">No scenarios currently displayed.</p>
-            <p className="text-xs text-[#64707A] mt-1">
+            <p className="text-sm text-[#4B5862] mt-1">
               Restore the USA, Middle East &amp; ScopeCraft default benchmarks or save your current setup.
             </p>
           </div>
@@ -213,20 +213,20 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 mb-1">
                         {isScopeCraft && (
-                          <span className="inline-flex items-center space-x-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
+                          <span className="inline-flex items-center space-x-1 text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#CDFF8C] text-[#082A1C]">
                             <TrendingDown className="w-3 h-3" />
                             <span>Best Value · Save {savingsPct || 75}%</span>
                           </span>
                         )}
                         {isActiveRegion && (
-                          <span className="inline-flex items-center space-x-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#082A1C] text-[#CDFF8C]">
+                          <span className="inline-flex items-center space-x-1 text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#082A1C] text-[#CDFF8C]">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Active</span>
                           </span>
                         )}
                       </div>
                       <h3 className="font-bold text-sm text-[#082A1C] truncate">{scen.name}</h3>
-                      <p className="text-[10px] text-[#64707A] mt-0.5">
+                      <p className="text-xs text-[#4B5862] mt-0.5">
                         {reg.flag} {reg.name} • {scen.state.complexity.toUpperCase()} Tier
                       </p>
                     </div>
@@ -234,7 +234,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveScenario(scen.id)}
-                      className="p-1 text-[#64707A] hover:text-red-600 transition-all duration-200 active:scale-[0.98] flex-shrink-0"
+                      className="p-1 text-[#4B5862] hover:text-red-600 transition-all duration-200 active:scale-[0.98] flex-shrink-0"
                       title="Remove Scenario"
                       aria-label={`Remove ${scen.name}`}
                     >
@@ -245,22 +245,22 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                   {/* Pricing Badge */}
                   <div className="p-5 bg-[#082A1C] text-white space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#CBD5E1]">
                         Estimated Total Cost
                       </span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#0F3827] border border-[#1E4F3A] text-[#CDFF8C] tabular-nums">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#0F3827] border border-[#1E4F3A] text-[#CDFF8C] tabular-nums">
                         {Math.round(reg.rateMultiplier * 100)}% Index
                       </span>
                     </div>
                     <div className="text-3xl font-black text-[#CDFF8C] tracking-tight tabular-nums">
                       {currencySymbol}{convertedGrandTotal.toLocaleString()}
                     </div>
-                    <div className="text-[11px] font-mono text-[#94A3B8] tabular-nums">
+                    <div className="text-xs font-mono text-[#CBD5E1] tabular-nums">
                       ~{currencySymbol}{Math.round(res.effectiveHourlyRate * exchangeRate)}/hr average labor rate
                     </div>
                     {savingsAmount > 0 ? (
                       <div className="pt-1.5">
-                        <span className="inline-flex items-center space-x-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+                        <span className="inline-flex items-center space-x-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] tabular-nums">
                           <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>
                             Save {currencySymbol}{savingsAmount.toLocaleString()} ({savingsPct}%) vs USA
@@ -269,7 +269,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                       </div>
                     ) : (
                       <div className="pt-1.5">
-                        <span className="inline-flex items-center text-[11px] font-mono text-[#94A3B8]">
+                        <span className="inline-flex items-center text-xs font-mono text-[#CBD5E1]">
                           Onshore 100% Benchmark Baseline
                         </span>
                       </div>
@@ -279,7 +279,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                   {/* Specs Matrix */}
                   <div className="p-5 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#64707A] flex items-center space-x-1.5">
+                      <span className="text-[#4B5862] flex items-center space-x-1.5">
                         <Clock className="w-3.5 h-3.5 text-[#082A1C]" />
                         <span>Timeline Schedule</span>
                       </span>
@@ -289,7 +289,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#64707A] flex items-center space-x-1.5">
+                      <span className="text-[#4B5862] flex items-center space-x-1.5">
                         <DollarSign className="w-3.5 h-3.5 text-[#082A1C]" />
                         <span>Monthly Team Burn</span>
                       </span>
@@ -299,7 +299,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#64707A] flex items-center space-x-1.5">
+                      <span className="text-[#4B5862] flex items-center space-x-1.5">
                         <Users className="w-3.5 h-3.5 text-[#082A1C]" />
                         <span>Squad Headcount</span>
                       </span>
@@ -309,7 +309,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#64707A] flex items-center space-x-1.5">
+                      <span className="text-[#4B5862] flex items-center space-x-1.5">
                         <Layers className="w-3.5 h-3.5 text-[#082A1C]" />
                         <span>Features Included</span>
                       </span>
@@ -319,7 +319,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#64707A] flex items-center space-x-1.5">
+                      <span className="text-[#4B5862] flex items-center space-x-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#082A1C]" />
                         <span>Risk Buffer</span>
                       </span>
