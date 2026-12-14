@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ProjectState,
@@ -665,6 +666,75 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 Walk through four quick configuration steps to benchmark effort hours, align your ideal team structure,
                 compare global rate options, and unlock a complete Statement of Work (SOW)—100% complimentary.
               </p>
+            </div>
+
+            {/* Visual Estimation Process Walkthrough (First Page Only) */}
+            <div>
+              <div className="mb-4">
+                <h2 className="text-base sm:text-lg font-bold text-[#082A1C] lb-heading">
+                  How ScopeCraft Estimates Your Project
+                </h2>
+                <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
+                  See the four-stage scoping workflow in action—from selecting platforms and modules to regional rate benchmarking and SOW export.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {[
+                  {
+                    step: '01',
+                    title: '01. Platforms & Architecture Scale',
+                    caption:
+                      'Choose deployment targets (Web, iOS, Android, Desktop) and apply MVP, Standard, or Enterprise complexity multipliers.',
+                    gif: '/images/process/step1-platforms-complexity.gif',
+                    alt: 'Animated preview of selecting deployment platforms and architecture complexity multipliers in ScopeCraft'
+                  },
+                  {
+                    step: '02',
+                    title: '02. Feature Modules & Cloud Stack',
+                    caption:
+                      'Select pre-benchmarked modules like SSO, billing, and AI workflows alongside recurring cloud infrastructure.',
+                    gif: '/images/process/step2-modules-cloud.gif',
+                    alt: 'Animated preview of selecting feature modules and cloud SaaS add-ons with live effort hour totals in ScopeCraft'
+                  },
+                  {
+                    step: '03',
+                    title: '03. Squad Velocity & 25% Index',
+                    caption:
+                      'Right-size engineering roles to your target launch window and compare USA, Middle East, and ScopeCraft Squad (75% savings) rates.',
+                    gif: '/images/process/step3-squad-benchmarks.gif',
+                    alt: 'Animated preview of squad configuration and side-by-side regional cost benchmarking with ScopeCraft 25% Index savings'
+                  },
+                  {
+                    step: '04',
+                    title: '04. Gantt Roadmap & SOW Export',
+                    caption:
+                      'Inspect your five-phase delivery timeline, milestone payment schedule, and export a client-ready PDF or HTML Statement of Work.',
+                    gif: '/images/process/step4-gantt-sow.gif',
+                    alt: 'Animated preview of the 5-phase Gantt delivery roadmap and PDF Statement of Work export in ScopeCraft'
+                  }
+                ].map((stage) => (
+                  <div
+                    key={stage.step}
+                    className="rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] overflow-hidden flex flex-col"
+                  >
+                    <div className="border-b border-[#DDE3E7] bg-[#F4F7F9]">
+                      <Image
+                        src={stage.gif}
+                        alt={stage.alt}
+                        width={640}
+                        height={400}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-auto block"
+                      />
+                    </div>
+                    <div className="p-4 bg-white flex-1">
+                      <h3 className="text-sm font-bold text-[#082A1C]">{stage.title}</h3>
+                      <p className="text-sm text-[#4B5862] leading-relaxed mt-1">{stage.caption}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Customer Pain Points Resolved */}
