@@ -5,12 +5,15 @@ import { ProjectState, EstimateResult, LeadProfile } from '@/types/estimator';
 import { FEATURE_CATALOG, TEAM_ROLES, REGIONS } from '@/lib/estimator-data';
 import { sendLeadToGHL } from '@/lib/ghl-sync';
 import {
+  ESTIMATE_DISCLAIMER_TITLE,
+  ESTIMATE_DISCLAIMER_TEXT,
   downloadFile,
   exportToPdf,
   printHtmlReport,
   generateCsvContent,
   generateMarkdownContent,
-  generateHtmlReport
+  generateHtmlReport,
+  generateJsonContent
 } from '@/lib/export-helpers';
 import {
   X,
@@ -121,19 +124,13 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
   };
 
   const handleDownloadJson = () => {
-    const backupData = {
-      version: '1.0',
-      exportedAt: new Date().toISOString(),
-      projectState: state,
-      estimateResult: estimate
-    };
-    const jsonStr = JSON.stringify(backupData, null, 2);
+    const jsonStr = generateJsonContent(state, estimate);
     downloadFile(`${sanitizeFilename(state.projectName)}_State.json`, jsonStr, 'application/json');
   };
 
   const csvContent = generateCsvContent(state, estimate, currencySymbol, exchangeRate);
   const markdownContent = generateMarkdownContent(state, estimate, currencySymbol, exchangeRate);
-  const jsonContent = JSON.stringify({ version: '1.0', exportedAt: new Date().toISOString(), projectState: state }, null, 2);
+  const jsonContent = generateJsonContent(state, estimate);
 
   return (
     <div className="fixed inset-0 z-50 bg-[#082A1C]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -309,7 +306,7 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-xs uppercase font-bold text-[#4B5862] block">Total Investment Quote</span>
+                    <span className="text-xs uppercase font-bold text-[#4B5862] block">Total Estimated Investment</span>
                     <span className="text-3xl font-black text-[#082A1C] tabular-nums">
                       {currencySymbol}{convertedGrandTotal.toLocaleString()}
                     </span>
@@ -443,14 +440,20 @@ export const ProposalExportModal: React.FC<ProposalExportModalProps> = ({
                   </div>
                 </div>
 
-                {/* Terms & Signoff Footer */}
-                <div className="pt-6 border-t border-[#DDE3E7] text-xs sm:text-sm text-[#4B5862] space-y-2 leading-relaxed">
-                  <p className="font-semibold text-[#082A1C]">
-                    Terms & Acceptance Conditions:
-                  </p>
-                  <p>
-                    This estimate is valid for 30 days. Final contract statement of work will include detailed sprint deliverables, code repository transfer rights, and SLA bug-fix commitments.
-                  </p>
+                {/* Estimate Disclaimer & Signoff Footer */}
+                <div className="pt-6 border-t border-[#DDE3E7] text-xs sm:text-sm text-[#4B5862] space-y-3 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#F4F7F9] border border-[#DDE3E7] text-xs text-[#4B5862] leading-relaxed">
+                    <strong className="font-semibold text-[#082A1C]">{ESTIMATE_DISCLAIMER_TITLE}:</strong>{' '}
+                    {ESTIMATE_DISCLAIMER_TEXT}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[#082A1C] text-xs">
+                      Planning &amp; Scope Notes:
+                    </p>
+                    <p className="text-xs mt-1">
+                      Final contract statements of work with confirmed pricing, detailed sprint deliverables, code repository transfer rights, and SLA bug-fix commitments will be issued upon detailed requirements review.
+                    </p>
+                  </div>
                   <p className="text-xs text-[#4B5862] pt-1 text-center">
                     &copy; {new Date().getFullYear()} Phaedra Solutions. All rights reserved. Generated with ScopeCraft.
                   </p>
