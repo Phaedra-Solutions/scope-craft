@@ -54,7 +54,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
               1. Information We Collect
             </h3>
             <p>
-              When you use ScopeCraft, we collect information submitted voluntarily through our lead capture and scoping forms:
+              When you use ScopeCraft, we collect information submitted voluntarily through our project scoping and estimate request forms:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-sm text-[#4B5862] leading-relaxed">
               <li><strong className="text-[#082A1C]">Contact Information:</strong> Full name, corporate email address, and phone number.</li>
@@ -91,7 +91,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
               4. Contact & Opt-Out
             </h3>
             <p className="text-[#4B5862]">
-              You may request deletion or modification of your lead records, or unsubscribe from consultative communications at any time by contacting us:
+              You may request deletion or modification of your contact and project records, or unsubscribe from consultative communications at any time by contacting us:
             </p>
             <div className="flex items-center space-x-2 text-xs text-[#082A1C] font-bold pt-1">
               <Mail className="w-4 h-4" />

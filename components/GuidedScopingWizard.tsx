@@ -1529,7 +1529,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                 <span>ScopeCraft Consultative Transparency:</span>
               </div>
               <p className="text-[#CBD5E1] leading-relaxed">
-                We capture your business details to save your scoping records and connect you with our solutions engineering team. If you would like your technical specifications formally vetted by a Principal Solutions Architect with a comprehensive delivery roadmap, that paid advisory service is available—completely optional.
+                Your contact details save your customized scoping report and connect you with our solutions engineering team if you request follow-up. If you would like your technical specifications formally vetted by a Principal Solutions Architect with a comprehensive delivery roadmap, that paid advisory service is available—completely optional.
               </p>
             </div>
           </div>
@@ -1627,11 +1627,11 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
 
               {/* Phone */}
               <div>
-                <label htmlFor="wizard-lead-phone" className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
+                <label htmlFor="wizard-contact-phone" className="block text-xs sm:text-sm font-bold text-[#082A1C] mb-1.5">
                   Phone Number (International E.164) *
                 </label>
                 <PhoneInputField
-                  id="wizard-lead-phone"
+                  id="wizard-contact-phone"
                   required
                   country={leadForm.phoneCountry}
                   onCountryChange={(nextCountry) => {

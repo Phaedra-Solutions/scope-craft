@@ -124,7 +124,7 @@ export const LiveEstimateSidebar: React.FC<LiveEstimateSidebarProps> = ({
                   <span>{currencySymbol} ••,•••</span>
                 </div>
                 <div className="text-xs text-[#CBD5E1]">
-                  Submit Step 5 lead form to unlock exact cost &amp; SOW
+                  Complete Step 5 details to unlock exact cost &amp; SOW
                 </div>
                 <div className="pt-1 flex items-center space-x-1.5 text-xs font-semibold text-[#CDFF8C]">
                   <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />

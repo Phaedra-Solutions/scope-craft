@@ -260,7 +260,7 @@ export async function POST(req: NextRequest) {
 
     if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
-        { error: 'Invalid lead profile. Valid full name and email are required.' },
+        { error: 'Invalid contact details. Valid full name and email are required.' },
         { status: 400 }
       );
     }
@@ -402,12 +402,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       forwardedToGHL,
-      message: 'Lead and project scope captured successfully.'
+      message: 'Project estimate and details saved successfully.'
     });
   } catch (error) {
-    console.error('[GHL Sync] Internal server error processing lead:', error);
+    console.error('[GHL Sync] Internal server error processing submission:', error);
     return NextResponse.json(
-      { error: 'Failed to process lead capture data.' },
+      { error: 'Failed to process your project estimate submission.' },
       { status: 500 }
     );
   }
