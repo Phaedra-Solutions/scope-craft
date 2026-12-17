@@ -11,7 +11,7 @@ import { calculateEstimate, generateRecommendedTeam } from '@/lib/estimator-engi
 import {
   DollarSign,
   Clock,
-  Zap,
+  TrendingUp,
   Users,
   CheckCircle2,
   AlertTriangle,
@@ -91,7 +91,8 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
       state.designLevel,
       {
         targetTimelineWeeks: state.targetTimelineWeeks,
-        totalHours: estimate.totalHours
+        totalHours: estimate.totalHours,
+        contingencyBufferPercent: state.contingencyBufferPercent
       }
     );
     const nextEstimate = calculateEstimate({ ...state, team: recommended });
@@ -118,108 +119,124 @@ export const CombinedStudio: React.FC<CombinedStudioProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. Executive Investment Summary Card (LegacyBridge Deep Forest Anchor) */}
-      <div className="bg-[#082A1C] text-white border border-[#16422F] rounded-2xl p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#CDFF8C] mb-2.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#CDFF8C]" />
+      <div className="bg-[#082A1C] text-white border border-[#16422F] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-6">
+          <div className="space-y-3 min-w-0">
+            <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#CDFF8C]">
+              <Sparkles className="w-3.5 h-3.5 text-[#CDFF8C] flex-shrink-0" />
               <span>ScopeCraft Executive Scope Breakdown</span>
             </div>
 
-            <div className="flex flex-wrap items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-4xl sm:text-5xl font-semibold text-[#CDFF8C] tracking-tight tabular-nums lb-heading">
                 {currencySymbol}{convertedGrandTotal.toLocaleString()}
               </span>
               <span className="text-xs sm:text-sm font-medium text-[#CBD5E1] tabular-nums">
-                (Est. Range: {currencySymbol}{Math.round(convertedGrandTotal * 0.92).toLocaleString()} – {currencySymbol}{Math.round(convertedGrandTotal * 1.12).toLocaleString()})
+                Est. Range: {currencySymbol}{Math.round(convertedGrandTotal * 0.92).toLocaleString()} – {currencySymbol}{Math.round(convertedGrandTotal * 1.12).toLocaleString()}
               </span>
             </div>
 
-            <p className="text-sm text-[#CBD5E1] mt-2.5 max-w-xl leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] max-w-2xl leading-relaxed">
               Calculated for <strong className="text-white">{state.selectedFeatureIds.length} technical modules</strong> on{' '}
               <strong className="text-white">{state.platforms.length > 0 ? state.platforms.join(', ').toUpperCase() : 'CUSTOM ARCHITECTURE'}</strong> with a{' '}
               <strong className="text-white">{state.contingencyBufferPercent}% risk buffer</strong>,{' '}
               <strong className="text-white">{state.profitMarginPercent}% agency margin</strong>, and{' '}
               <strong className="text-white">{state.maintenancePeriod.replace('_', ' ')}</strong> post-launch SLA.
             </p>
+          </div>
 
-            {/* ScopeCraft Squad Cost-Savings Highlight */}
+          {/* ScopeCraft Squad Cost-Savings Highlight */}
+          <div className="xl:max-w-xs w-full xl:w-auto shrink-0">
             {state.regionId === 'phaedra' ? (
-              <div className="mt-4 inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0F3827] border border-[#CDFF8C]/35 text-xs">
-                <TrendingDown className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
-                <span className="font-semibold text-white">
-                  ScopeCraft Squad (25% Index):{' '}
-                  <strong className="text-[#CDFF8C] tabular-nums">
-                    Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%)
-                  </strong>{' '}
-                  <span className="text-[#CBD5E1]">
-                    vs. {currencySymbol}{convertedUsTotal.toLocaleString()} US/Canada onshore
-                  </span>
-                </span>
+              <div className="p-4 rounded-xl bg-[#0F3827] border border-[#CDFF8C]/35 space-y-1.5">
+                <div className="flex items-center space-x-2 text-xs font-semibold text-[#CDFF8C]">
+                  <TrendingDown className="w-4 h-4 flex-shrink-0" />
+                  <span>ScopeCraft Squad (25% Index)</span>
+                </div>
+                <div className="text-sm font-bold text-white tabular-nums">
+                  Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%)
+                </div>
+                <div className="text-xs text-[#CBD5E1] tabular-nums">
+                  vs. {currencySymbol}{convertedUsTotal.toLocaleString()} US/Canada onshore
+                </div>
               </div>
             ) : (
-              <div className="mt-4 inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0F3827] border border-[#1E4F3A] text-xs">
-                <TrendingDown className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
-                <span className="text-[#E2E8F0]">
-                  ScopeCraft Squad (25% Index):{' '}
-                  <strong className="text-[#CDFF8C] tabular-nums">
+              <div className="p-4 rounded-xl bg-[#0F3827] border border-[#1E4F3A] space-y-2.5">
+                <div className="space-y-1">
+                  <div className="flex items-center space-x-2 text-xs font-semibold text-[#CBD5E1]">
+                    <TrendingDown className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+                    <span>ScopeCraft Squad (25% Index)</span>
+                  </div>
+                  <div className="text-sm font-bold text-[#CDFF8C] tabular-nums">
                     {currencySymbol}{convertedScopeCraftTotal.toLocaleString()}
-                  </strong>{' '}
-                  <span className="text-[#CBD5E1]">
-                    (Save {currencySymbol}{savingsVsUs.toLocaleString()} / {savingsPctVsUs}% vs USA)
-                  </span>
-                </span>
+                  </div>
+                  <div className="text-xs text-[#CBD5E1] tabular-nums">
+                    Save {currencySymbol}{savingsVsUs.toLocaleString()} ({savingsPctVsUs}%) vs USA
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => onChange({ regionId: 'phaedra' })}
-                  className="px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] font-bold text-xs hover:bg-[#bfff6e] transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full px-3 py-2 rounded-lg bg-[#CDFF8C] text-[#082A1C] font-bold text-xs hover:bg-[#bfff6e] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Switch to ScopeCraft (25%)
                 </button>
               </div>
             )}
           </div>
+        </div>
 
-          {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t lg:border-t-0 lg:border-l border-[#1A4733] pt-4 lg:pt-0 lg:pl-6">
-            <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-xs font-medium text-[#CBD5E1]">Timeline</div>
-              <div className="text-base font-semibold text-white flex items-center space-x-1 mt-0.5 tabular-nums">
-                <Clock className="w-4 h-4 text-[#CDFF8C]" />
-                <span>{estimate.estimatedTimelineWeeks} Weeks</span>
-              </div>
-              <div className="text-xs text-[#CBD5E1] tabular-nums">~{estimate.estimatedTimelineMonths} Months</div>
+        {/* Full-Width 4-Tile KPI Metrics Strip (matches Live Telemetry order) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 pt-6 border-t border-[#1A4733]">
+          <div className="bg-[#0F3827] p-4 rounded-xl border border-[#1E4F3A] flex flex-col gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#CBD5E1]">Total Effort</span>
+              <TrendingUp className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
             </div>
-
-            <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-xs font-medium text-[#CBD5E1]">Dev Effort</div>
-              <div className="text-base font-semibold text-[#CDFF8C] flex items-center space-x-1 mt-0.5 tabular-nums">
-                <Zap className="w-4 h-4 text-[#CDFF8C]" />
-                <span>{estimate.totalHours} hrs</span>
-              </div>
-              <div className="text-xs text-[#CBD5E1] tabular-nums">{state.selectedFeatureIds.length} Modules</div>
+            <div className="text-xl font-bold text-[#CDFF8C] tracking-tight tabular-nums whitespace-nowrap mt-0.5">
+              {estimate.totalHours.toLocaleString()} hrs
             </div>
-
-            <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-xs font-medium text-[#CBD5E1]">Monthly Burn</div>
-              <div className="text-base font-semibold text-[#CDFF8C] flex items-center space-x-1 mt-0.5 tabular-nums">
-                <DollarSign className="w-4 h-4 text-[#CDFF8C]" />
-                <span>{currencySymbol}{convertedMonthlyBurn.toLocaleString()}</span>
-              </div>
-              <div className="text-xs text-[#CBD5E1] font-medium truncate">
-                {region.flag} {region.name}
-              </div>
+            <div className="text-xs text-[#CBD5E1] tabular-nums leading-snug">
+              {state.selectedFeatureIds.length} active modules
             </div>
+          </div>
 
-            <div className="bg-[#0F3827] p-3.5 rounded-xl border border-[#1E4F3A]">
-              <div className="text-xs font-medium text-[#CBD5E1]">Engineering Squad</div>
-              <div className="text-base font-semibold text-white flex items-center space-x-1 mt-0.5 tabular-nums">
-                <Users className="w-4 h-4 text-[#CDFF8C]" />
-                <span>{estimate.recommendedTeam.reduce((acc, m) => acc + m.count, 0)} Roles</span>
-              </div>
-              <div className="text-xs text-[#CDFF8C] font-semibold tabular-nums">
-                @{currencySymbol}{Math.round(estimate.effectiveHourlyRate * exchangeRate)}/hr avg
-              </div>
+          <div className="bg-[#0F3827] p-4 rounded-xl border border-[#1E4F3A] flex flex-col gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#CBD5E1]">Timeline</span>
+              <Clock className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+            </div>
+            <div className="text-xl font-bold text-white tracking-tight tabular-nums whitespace-nowrap mt-0.5">
+              {estimate.estimatedTimelineWeeks} Weeks
+            </div>
+            <div className="text-xs text-[#CBD5E1] tabular-nums leading-snug">
+              ~{estimate.estimatedTimelineMonths} calendar mos
+            </div>
+          </div>
+
+          <div className="bg-[#0F3827] p-4 rounded-xl border border-[#1E4F3A] flex flex-col gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#CBD5E1]">Monthly Burn</span>
+              <DollarSign className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+            </div>
+            <div className="text-xl font-bold text-[#CDFF8C] tracking-tight tabular-nums whitespace-nowrap mt-0.5">
+              {currencySymbol}{convertedMonthlyBurn.toLocaleString()}/mo
+            </div>
+            <div className="text-xs text-[#CBD5E1] font-medium leading-snug">
+              {region.flag} {region.name}
+            </div>
+          </div>
+
+          <div className="bg-[#0F3827] p-4 rounded-xl border border-[#1E4F3A] flex flex-col gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#CBD5E1]">Engineering Squad</span>
+              <Users className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+            </div>
+            <div className="text-xl font-bold text-white tracking-tight tabular-nums whitespace-nowrap mt-0.5">
+              {state.team.reduce((acc, m) => acc + m.count, 0)} Roles
+            </div>
+            <div className="text-xs text-[#CDFF8C] font-semibold tabular-nums leading-snug">
+              @{currencySymbol}{Math.round(estimate.effectiveHourlyRate * exchangeRate)}/hr avg
             </div>
           </div>
         </div>

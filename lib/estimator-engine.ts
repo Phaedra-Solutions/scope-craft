@@ -53,6 +53,29 @@ function getTeamMonthlyVelocityCapacity(team: TeamMemberConfig[]): number {
   }, 0);
 }
 
+function computeScheduleWeeks(
+  totalHours: number,
+  rawMonthlyCapacity: number,
+  contingencyBufferPercent: number,
+  designLevel: ProjectState['designLevel'] = 'standard_ui'
+): number {
+  if (totalHours <= 0) return 0;
+  const baselineMonthlyCapacity = rawMonthlyCapacity > 0 ? rawMonthlyCapacity : 220;
+  const effectiveParallelMonthlyCapacity =
+    baselineMonthlyCapacity <= 320
+      ? baselineMonthlyCapacity
+      : 320 + (baselineMonthlyCapacity - 320) * 0.45;
+  const workWeeks = (totalHours / effectiveParallelMonthlyCapacity) * 4.33;
+  const sequentialCadenceWeeks = Math.min(4.5, Math.sqrt(totalHours) * 0.14);
+  const designLeadWeeks =
+    designLevel === 'custom_bespoke' ? 2 : designLevel === 'standard_ui' ? 1 : 0;
+  const riskScheduleMultiplier = 1 + Math.max(0, contingencyBufferPercent) / 100;
+  return Math.max(
+    2,
+    Math.round((workWeeks + sequentialCadenceWeeks + designLeadWeeks) * riskScheduleMultiplier)
+  );
+}
+
 export function generateRecommendedTeam(
   selectedFeatureIds: string[],
   platforms: ProjectState['platforms'],
@@ -61,12 +84,62 @@ export function generateRecommendedTeam(
   options?: {
     targetTimelineWeeks?: number;
     totalHours?: number;
+    contingencyBufferPercent?: number;
   }
 ): TeamMemberConfig[] {
   const hasMobile = platforms.includes('ios') || platforms.includes('android') || platforms.includes('cross_platform');
   const hasWeb = platforms.includes('web') || platforms.includes('desktop');
+  const selectedFeatureHours = FEATURE_CATALOG.filter((f) => selectedFeatureIds.includes(f.id)).reduce(
+    (sum, f) => sum + f.baseHours,
+    0
+  );
+  const isCompactScope = !options?.targetTimelineWeeks && selectedFeatureHours <= 120 && complexity !== 'enterprise';
 
   const team: TeamMemberConfig[] = [];
+
+  if (isCompactScope) {
+    // Lean agile pod for small 1-2 module scopes so timeline scales naturally as modules are added
+    team.push({
+      id: 'rec_tech_lead',
+      roleId: 'tech_lead',
+      count: 1,
+      experienceLevel: 'lead',
+      engagement: 'parttime_25'
+    });
+    team.push({
+      id: 'rec_designer',
+      roleId: 'ui_ux_designer',
+      count: 1,
+      experienceLevel: 'senior',
+      engagement: designLevel === 'custom_bespoke' ? 'fulltime' : 'parttime_50'
+    });
+    if (hasMobile) {
+      team.push({
+        id: 'rec_mobile',
+        roleId: 'mobile_dev',
+        count: 1,
+        experienceLevel: 'senior',
+        engagement: 'fulltime'
+      });
+    }
+    if (hasWeb || !hasMobile) {
+      team.push({
+        id: 'rec_fullstack',
+        roleId: 'fullstack_dev',
+        count: 1,
+        experienceLevel: 'senior',
+        engagement: 'fulltime'
+      });
+    }
+    team.push({
+      id: 'rec_qa',
+      roleId: 'qa_engineer',
+      count: 1,
+      experienceLevel: 'mid',
+      engagement: 'parttime_50'
+    });
+    return team;
+  }
 
   // Tech Lead / Solution Architect
   team.push({
@@ -163,21 +236,18 @@ export function generateRecommendedTeam(
 
   // Dynamically synchronize squad headcount & engagement to target delivery timeline when provided
   if (options?.targetTimelineWeeks && options?.totalHours && options.totalHours > 0) {
-    const targetMonths = Math.max(0.75, options.targetTimelineWeeks / 4.33);
-    const requiredMonthlyCapacity = options.totalHours / targetMonths;
+    const targetWeeks = options.targetTimelineWeeks;
+    const riskPercent = options.contingencyBufferPercent ?? 15;
     let currentCapacity = getTeamMonthlyVelocityCapacity(team);
 
-    const calcWeeks = (cap: number) => {
-      if (cap <= 0) return Infinity;
-      const months = Math.max(0.75, Math.round((options.totalHours! / cap) * 10) / 10);
-      return Math.round(months * 4.33);
-    };
+    const calcWeeks = (cap: number) =>
+      computeScheduleWeeks(options.totalHours!, cap, riskPercent, designLevel);
 
     // Scale UP if current baseline squad delivers slower than target timeline
-    if (calcWeeks(currentCapacity) > options.targetTimelineWeeks * 1.15) {
+    if (calcWeeks(currentCapacity) > targetWeeks * 1.1) {
       const upgradeOrder = ['tech_lead', 'devops_cloud', 'product_manager'];
       for (const roleId of upgradeOrder) {
-        if (currentCapacity >= requiredMonthlyCapacity * 0.95) break;
+        if (calcWeeks(currentCapacity) <= targetWeeks) break;
         const member = team.find((m) => m.roleId === roleId);
         if (member && member.engagement !== 'fulltime') {
           member.engagement = 'fulltime';
@@ -187,7 +257,7 @@ export function generateRecommendedTeam(
 
       const scaleRoles = ['backend_dev', 'frontend_dev', 'mobile_dev', 'qa_engineer', 'ui_ux_designer'];
       let guard = 0;
-      while (currentCapacity < requiredMonthlyCapacity * 0.95 && guard < 40) {
+      while (calcWeeks(currentCapacity) > targetWeeks && guard < 40) {
         const roleId = scaleRoles[guard % scaleRoles.length];
         const member = team.find((m) => m.roleId === roleId);
         if (member && member.count < 8) {
@@ -196,11 +266,11 @@ export function generateRecommendedTeam(
         }
         guard++;
       }
-    } else if (calcWeeks(currentCapacity) < options.targetTimelineWeeks * 0.78) {
+    } else if (calcWeeks(currentCapacity) < targetWeeks * 0.85) {
       // Scale DOWN excess capacity/burn for longer target timelines
       const reduceCountRoles = ['backend_dev', 'frontend_dev', 'mobile_dev', 'ui_ux_designer', 'qa_engineer'];
       for (const roleId of reduceCountRoles) {
-        if (calcWeeks(currentCapacity) >= options.targetTimelineWeeks * 0.78) break;
+        if (calcWeeks(currentCapacity) >= targetWeeks * 0.85) break;
         const member = team.find((m) => m.roleId === roleId);
         if (member && member.count > 1) {
           member.count = 1;
@@ -219,13 +289,13 @@ export function generateRecommendedTeam(
       ];
 
       for (const step of reduceEngagementRoles) {
-        if (calcWeeks(currentCapacity) >= options.targetTimelineWeeks * 0.78) break;
+        if (calcWeeks(currentCapacity) >= targetWeeks * 0.85) break;
         const member = team.find((m) => m.roleId === step.roleId);
         if (member) {
           const prevEngagement = member.engagement;
           member.engagement = step.target;
           const nextCapacity = getTeamMonthlyVelocityCapacity(team);
-          if (calcWeeks(nextCapacity) <= options.targetTimelineWeeks * 1.2) {
+          if (calcWeeks(nextCapacity) <= targetWeeks * 1.15) {
             currentCapacity = nextCapacity;
           } else {
             member.engagement = prevEngagement;
@@ -236,12 +306,12 @@ export function generateRecommendedTeam(
       // If still delivering much faster than a relaxed target timeline, consolidate into a lean squad
       const trimOptionalRoles = ['product_manager', 'devops_cloud', 'qa_engineer', 'ui_ux_designer', 'tech_lead'];
       for (const roleId of trimOptionalRoles) {
-        if (calcWeeks(currentCapacity) >= options.targetTimelineWeeks * 0.78) break;
+        if (calcWeeks(currentCapacity) >= targetWeeks * 0.85) break;
         const idx = team.findIndex((m) => m.roleId === roleId);
         if (idx > -1 && team.length > 1) {
           const [removed] = team.splice(idx, 1);
           const nextCapacity = getTeamMonthlyVelocityCapacity(team);
-          if (nextCapacity > 0 && calcWeeks(nextCapacity) <= options.targetTimelineWeeks * 1.25) {
+          if (nextCapacity > 0 && calcWeeks(nextCapacity) <= targetWeeks * 1.2) {
             currentCapacity = nextCapacity;
           } else {
             team.splice(idx, 0, removed);
@@ -250,7 +320,7 @@ export function generateRecommendedTeam(
       }
 
       // Consolidate separate frontend + backend into a single full-stack engineer if still faster than target
-      if (calcWeeks(currentCapacity) < options.targetTimelineWeeks * 0.78) {
+      if (calcWeeks(currentCapacity) < targetWeeks * 0.85) {
         const feIdx = team.findIndex((m) => m.roleId === 'frontend_dev');
         const beIdx = team.findIndex((m) => m.roleId === 'backend_dev');
         if (feIdx > -1 && beIdx > -1) {
@@ -264,7 +334,7 @@ export function generateRecommendedTeam(
             engagement: 'fulltime'
           });
           const nextCapacity = getTeamMonthlyVelocityCapacity(withoutFeBe);
-          if (calcWeeks(nextCapacity) <= options.targetTimelineWeeks * 1.25) {
+          if (calcWeeks(nextCapacity) <= targetWeeks * 1.2) {
             team.splice(0, team.length, ...withoutFeBe);
             currentCapacity = nextCapacity;
           } else {
@@ -282,13 +352,13 @@ export function generateRecommendedTeam(
         { roleId: 'fullstack_dev', target: 'parttime_25' }
       ];
       for (const step of leanCoreOrder) {
-        if (calcWeeks(currentCapacity) >= options.targetTimelineWeeks * 0.78) break;
+        if (calcWeeks(currentCapacity) >= targetWeeks * 0.85) break;
         const member = team.find((m) => m.roleId === step.roleId);
         if (member && member.engagement !== step.target) {
           const prevEngagement = member.engagement;
           member.engagement = step.target;
           const nextCapacity = getTeamMonthlyVelocityCapacity(team);
-          if (nextCapacity > 0 && calcWeeks(nextCapacity) <= options.targetTimelineWeeks * 1.25) {
+          if (nextCapacity > 0 && calcWeeks(nextCapacity) <= targetWeeks * 1.2) {
             currentCapacity = nextCapacity;
           } else {
             member.engagement = prevEngagement;
@@ -302,9 +372,17 @@ export function generateRecommendedTeam(
 }
 
 export function calculateEstimate(state: ProjectState): EstimateResult {
-  // 1. Calculate Base Feature Hours
+  // 1. Calculate Base Feature, Platform Foundation & Cloud Infra Setup Hours
   const selectedFeatures = FEATURE_CATALOG.filter((f) => state.selectedFeatureIds.includes(f.id));
-  const baseFeatureHours = selectedFeatures.reduce((sum, f) => sum + f.baseHours, 0);
+  const featureHours = selectedFeatures.reduce((sum, f) => sum + f.baseHours, 0);
+  const platformFoundationHours = state.platforms.includes('cross_platform')
+    ? 60
+    : state.platforms.length * 40;
+  const saasInfraSetupHours = state.selectedSaaSAddons.length * 14;
+  const customHours = state.customParams
+    .filter((p) => p.type === 'hours')
+    .reduce((sum, p) => sum + Math.max(0, p.value), 0);
+  const baseScopeHours = featureHours + platformFoundationHours + saasInfraSetupHours;
 
   // 2. Platform Multipliers
   let platformMult = 1.0;
@@ -339,7 +417,7 @@ export function calculateEstimate(state: ProjectState): EstimateResult {
   const discoveryOverheadPercent = 0.12;
 
   const totalMultiplier = platformMult * complexityMult * (1 + designAddPercent + qaAddPercent + discoveryOverheadPercent);
-  const totalHours = Math.round(baseFeatureHours * totalMultiplier);
+  const totalHours = Math.round(baseScopeHours * totalMultiplier) + Math.round(customHours);
 
   // 6. Calculate Team Capacity & Monthly Burn
   let teamTotalMonthlyCapacityHours = 0;
@@ -395,25 +473,34 @@ export function calculateEstimate(state: ProjectState): EstimateResult {
 
   const effectiveHourlyRate = totalActiveHeadcount > 0 ? Math.round(totalWeightedRateSum / totalActiveHeadcount) : 0;
 
-  // 7. Timeline Calculations
-  const calculatedTimelineMonths =
-    totalHours > 0 && teamTotalMonthlyCapacityHours > 0
-      ? Math.max(0.75, Math.round((totalHours / teamTotalMonthlyCapacityHours) * 10) / 10)
+  // 7. Timeline Calculations (responsive across platforms, complexity, fidelity, modules, infra, risk buffer & team capacity)
+  const estimatedTimelineWeeks = computeScheduleWeeks(
+    totalHours,
+    teamTotalMonthlyCapacityHours,
+    state.contingencyBufferPercent,
+    state.designLevel
+  );
+  const estimatedTimelineMonths =
+    estimatedTimelineWeeks > 0
+      ? Math.round((estimatedTimelineWeeks / 4.33) * 10) / 10
       : 0;
-  const estimatedTimelineWeeks =
-    calculatedTimelineMonths > 0 ? Math.round(calculatedTimelineMonths * 4.33) : 0;
 
   let velocityStatus: EstimateResult['velocityStatus'] = 'balanced';
   if (totalHours > 0 && estimatedTimelineWeeks > 0 && state.targetTimelineWeeks) {
-    if (estimatedTimelineWeeks > state.targetTimelineWeeks * 1.3) {
+    if (estimatedTimelineWeeks > state.targetTimelineWeeks * 1.25) {
       velocityStatus = 'understaffed';
-    } else if (estimatedTimelineWeeks < state.targetTimelineWeeks * 0.7) {
+    } else if (estimatedTimelineWeeks < state.targetTimelineWeeks * 0.75) {
       velocityStatus = 'accelerated';
     }
   }
 
-  // 8. Base Labor Cost
-  const baseLaborCost = Math.round(teamMonthlyBurnRate * calculatedTimelineMonths);
+  // 8. Base Labor Cost (proportional to unpadded scope hours / active squad velocity)
+  const billableScopeHours = Math.round(baseScopeHours * totalMultiplier);
+  const rawLaborMonths =
+    billableScopeHours > 0 && teamTotalMonthlyCapacityHours > 0
+      ? billableScopeHours / teamTotalMonthlyCapacityHours
+      : 0;
+  const baseLaborCost = Math.round(teamMonthlyBurnRate * rawLaborMonths);
 
   // 9. Buffer, Margin & Extras
   const contingencyAmount = Math.round(baseLaborCost * (state.contingencyBufferPercent / 100));
@@ -443,7 +530,13 @@ export function calculateEstimate(state: ProjectState): EstimateResult {
   const monthlyMaintenanceRetainer = Math.round(teamMonthlyBurnRate * 0.15);
   const maintenanceCost = monthlyMaintenanceRetainer * maintenanceMonths;
 
-  const grandTotalCost = baseLaborCost + contingencyAmount + profitMarginAmount + customParamsCost + maintenanceCost + Math.round(monthlySaaSCost * calculatedTimelineMonths);
+  const grandTotalCost =
+    baseLaborCost +
+    contingencyAmount +
+    profitMarginAmount +
+    customParamsCost +
+    maintenanceCost +
+    Math.round(monthlySaaSCost * estimatedTimelineMonths);
 
   // 10. Phase Milestone Breakdown
   const hasScopeHours = totalHours > 0;
@@ -497,7 +590,7 @@ export function calculateEstimate(state: ProjectState): EstimateResult {
     effectiveHourlyRate,
     teamMonthlyBurnRate,
     teamTotalMonthlyCapacityHours,
-    estimatedTimelineMonths: calculatedTimelineMonths,
+    estimatedTimelineMonths,
     estimatedTimelineWeeks,
     velocityStatus,
     costByRoleCategory,

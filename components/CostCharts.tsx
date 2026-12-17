@@ -57,11 +57,22 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
     })
     .filter((item) => item.value > 0);
 
-  const barData = estimate.phaseBreakdown.map((phase) => ({
-    name: phase.phase.replace(/^\d+\.\s*/, ''),
-    cost: Math.round(phase.cost * exchangeRate),
-    hours: phase.hours
-  }));
+  const barData = estimate.phaseBreakdown.map((phase) => {
+    const fullName = phase.phase.replace(/^\d+\.\s*/, '');
+    const shortLabels: Record<string, string> = {
+      'Discovery & Architecture': 'Discovery',
+      'UI/UX High-Fidelity Design': 'UI/UX Design',
+      'Core Sprint Development': 'Core Sprints',
+      'QA Testing & Security Audit': 'QA & Security',
+      'DevOps, Cloud Launch & Handoff': 'DevOps & Launch'
+    };
+    return {
+      name: fullName,
+      shortName: shortLabels[fullName] || fullName,
+      cost: Math.round(phase.cost * exchangeRate),
+      hours: phase.hours
+    };
+  });
 
   const formatMoney = (val: number) => `${currencySymbol}${val.toLocaleString()}`;
 
@@ -78,7 +89,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Role Breakdown Pie Chart */}
       <div className="bg-white rounded-2xl p-6 border border-[#DDE3E7]">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Cost Allocation by Discipline
@@ -87,7 +98,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
               Distribution across development team specializations
             </p>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] tabular-nums">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#CDFF8C] text-[#082A1C] tabular-nums whitespace-nowrap">
             {formatMoney(Math.round(estimate.baseLaborCost * exchangeRate))} Base Labor
           </span>
         </div>
@@ -150,7 +161,7 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
 
       {/* Phase Milestone Bar Chart */}
       <div className="bg-white rounded-2xl p-6 border border-[#DDE3E7]">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="font-semibold text-[#082A1C] text-sm lb-heading">
               Milestone Payment Schedule
@@ -159,20 +170,20 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
               Project delivery phases and billing milestones
             </p>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F4F7F9] text-[#082A1C] border border-[#DDE3E7] tabular-nums">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F4F7F9] text-[#082A1C] border border-[#DDE3E7] tabular-nums whitespace-nowrap">
             {estimate.totalHours} Dev Hours
           </span>
         </div>
 
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
+            <BarChart data={barData} margin={{ top: 10, right: 10, left: -12, bottom: 22 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DDE3E7" />
               <XAxis
-                dataKey="name"
-                tick={{ fontSize: 12, fill: '#4B5862' }}
+                dataKey="shortName"
+                tick={{ fontSize: 11, fill: '#4B5862' }}
                 interval={0}
-                angle={-15}
+                angle={-12}
                 textAnchor="end"
                 stroke="#DDE3E7"
               />
@@ -182,6 +193,9 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
                 stroke="#DDE3E7"
               />
               <Tooltip
+                labelFormatter={(label, payload) =>
+                  (payload?.[0]?.payload as { name?: string } | undefined)?.name || String(label)
+                }
                 formatter={(value: unknown) => [formatMoney(Number(value)), 'Phase Allocation']}
                 contentStyle={{
                   backgroundColor: '#082A1C',
@@ -200,11 +214,20 @@ export const CostCharts: React.FC<CostChartsProps> = ({ estimate, currencySymbol
         </div>
 
         {/* Phase Summary Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-3 border-t border-[#DDE3E7] text-xs text-center">
-          {barData.map((phase) => (
-            <div key={phase.name} className="p-2 rounded-lg bg-[#F4F7F9] border border-[#DDE3E7]">
-              <span className="text-[#4B5862] block truncate">{phase.name}</span>
-              <span className="font-semibold text-[#082A1C] tabular-nums">{formatMoney(phase.cost)}</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-[#DDE3E7] text-xs">
+          {barData.map((phase, idx) => (
+            <div
+              key={phase.name}
+              className={`p-2.5 rounded-lg bg-[#F4F7F9] border border-[#DDE3E7] flex items-center justify-between gap-3 text-left ${
+                idx === barData.length - 1 ? 'sm:col-span-2' : ''
+              }`}
+            >
+              <span className="text-[#4B5862] font-medium leading-snug">
+                {idx + 1}. {phase.name}
+              </span>
+              <span className="font-semibold text-[#082A1C] tabular-nums whitespace-nowrap flex-shrink-0">
+                {formatMoney(phase.cost)}
+              </span>
             </div>
           ))}
         </div>

@@ -28,9 +28,9 @@ interface ScenarioComparisonProps {
 
 const DEFAULT_BENCHMARK_CONFIGS = [
   {
-    id: 'default_usa',
-    regionId: 'us_canada',
-    name: 'USA / Canada Onshore (100%)'
+    id: 'default_scopecraft',
+    regionId: 'phaedra',
+    name: 'ScopeCraft Dedicated Squad (25%)'
   },
   {
     id: 'default_me',
@@ -38,9 +38,9 @@ const DEFAULT_BENCHMARK_CONFIGS = [
     name: 'Middle East Hub (50%)'
   },
   {
-    id: 'default_scopecraft',
-    regionId: 'phaedra',
-    name: 'ScopeCraft Dedicated Squad (25%)'
+    id: 'default_usa',
+    regionId: 'us_canada',
+    name: 'USA / Canada Onshore (100%)'
   }
 ] as const;
 
@@ -121,7 +121,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
               <span>Regional &amp; Scenario Comparison</span>
             </h2>
             <p className="text-sm text-[#4B5862] mt-1 leading-relaxed">
-              Compare USA/Canada onshore (100%), Middle East (50%), and ScopeCraft Dedicated Squad (25% Index — 75% cost savings) side-by-side.
+              Compare ScopeCraft Dedicated Squad (25% Index — 75% cost savings), Middle East (50%), and USA/Canada onshore (100%) side-by-side.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export const ScenarioComparison: React.FC<ScenarioComparisonProps> = ({
           <div>
             <p className="text-sm font-semibold text-[#082A1C]">No scenarios currently displayed.</p>
             <p className="text-sm text-[#4B5862] mt-1">
-              Restore the USA, Middle East &amp; ScopeCraft default benchmarks or save your current setup.
+              Restore the ScopeCraft, Middle East &amp; USA default benchmarks or save your current setup.
             </p>
           </div>
           <button

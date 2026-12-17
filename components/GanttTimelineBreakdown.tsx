@@ -93,7 +93,12 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
   const [expandedPhaseIds, setExpandedPhaseIds] = useState<number[]>([1, 2, 3, 4, 5]);
 
-  const totalWeeks = Math.max(4, estimate.estimatedTimelineWeeks || state.targetTimelineWeeks || 12);
+  const rawTimelineWeeks = estimate.estimatedTimelineWeeks;
+  const totalWeeks = Math.max(
+    2,
+    rawTimelineWeeks > 0 ? rawTimelineWeeks : state.targetTimelineWeeks || 12
+  );
+  const displayTimelineWeeks = rawTimelineWeeks;
 
   const scheduledModules: ScheduledModule[] = useMemo(() => {
     const selectedFeatures = FEATURE_CATALOG.filter((f) =>
@@ -110,7 +115,14 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
     if (state.complexity === 'enterprise') complexityMultiplier = 1.55;
 
     const pCount = state.platforms.length;
-    const platformMultiplier = pCount >= 3 ? 1.8 : pCount === 2 ? 1.45 : 1.0;
+    let platformMultiplier = 1.0;
+    if (state.platforms.includes('cross_platform')) {
+      platformMultiplier = 1.35;
+    } else if (pCount === 2) {
+      platformMultiplier = 1.45;
+    } else if (pCount >= 3) {
+      platformMultiplier = 1.8;
+    }
 
     return selectedFeatures.map((feat, index) => {
       let phaseId = 3;
@@ -223,6 +235,22 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
     exchangeRate
   ]);
 
+  const sortedModules = useMemo(
+    () => [...scheduledModules].sort((a, b) => a.startWeek - b.startWeek || b.adjustedHours - a.adjustedHours),
+    [scheduledModules]
+  );
+
+  const criticalPathModules = useMemo(() => {
+    if (sortedModules.length === 0) return [];
+    const flagged = sortedModules.filter((m) => m.isCriticalPath);
+    if (flagged.length > 0) return flagged;
+    // Fallback when user selects non-auth/monetization modules: treat longest-effort sequential drivers as critical path
+    return [...sortedModules]
+      .sort((a, b) => b.adjustedHours - a.adjustedHours)
+      .slice(0, Math.min(3, sortedModules.length))
+      .sort((a, b) => a.startWeek - b.startWeek);
+  }, [sortedModules]);
+
   const highLevelPhases = useMemo(() => {
     return [
       {
@@ -314,59 +342,20 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
 
   return (
     <div className="bg-white border border-[#DDE3E7] rounded-2xl p-6 sm:p-8 space-y-6">
-      {/* 1. Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#DDE3E7]">
-        <div>
-          <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#4B5862] mb-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#082A1C]" />
-            <span>Interactive Delivery Schedule & Phase GANTT</span>
-          </div>
-          <h2 className="text-lg font-semibold text-[#082A1C] lb-heading">
-            Engineering Timeline &amp; Module Phase Breakdown
-          </h2>
-          <p className="text-sm text-[#4B5862] max-w-2xl mt-1 leading-relaxed">
-            Dynamic Gantt chart modeling parallel sprint velocities, dependencies, and delivery windows for all{' '}
-            <strong className="text-[#082A1C] font-semibold">{state.selectedFeatureIds.length} scoped modules</strong> across{' '}
-            <strong className="text-[#082A1C] font-semibold tabular-nums">{totalWeeks} weeks</strong>.
-          </p>
+      {/* 1. Header */}
+      <div className="pb-5 border-b border-[#DDE3E7]">
+        <div className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#4B5862] mb-1.5">
+          <Calendar className="w-3.5 h-3.5 text-[#082A1C]" />
+          <span>Interactive Delivery Schedule & Phase GANTT</span>
         </div>
-
-        {/* View Mode Switcher (Flat Minimalism) */}
-        <div className="flex items-center gap-4 border-b border-[#DDE3E7]">
-          <button
-            type="button"
-            onClick={() => setViewMode('phases')}
-            className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
-              viewMode === 'phases'
-                ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
-            }`}
-          >
-            Phased Timeline
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('modules')}
-            className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
-              viewMode === 'modules'
-                ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
-            }`}
-          >
-            Module Sprints ({scheduledModules.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('critical_path')}
-            className={`pb-2.5 text-xs font-semibold border-b-2 transition-all duration-200 active:scale-[0.98] whitespace-nowrap ${
-              viewMode === 'critical_path'
-                ? 'border-[#082A1C] text-[#082A1C]'
-                : 'border-transparent text-[#4B5862] hover:text-[#082A1C]'
-            }`}
-          >
-            Critical Path
-          </button>
-        </div>
+        <h2 className="text-lg font-semibold text-[#082A1C] lb-heading">
+          Engineering Timeline &amp; Module Phase Breakdown
+        </h2>
+        <p className="text-sm text-[#4B5862] max-w-2xl mt-1 leading-relaxed">
+          Dynamic Gantt chart modeling parallel sprint velocities, dependencies, and delivery windows for all{' '}
+          <strong className="text-[#082A1C] font-semibold">{state.selectedFeatureIds.length} scoped modules</strong> across{' '}
+          <strong className="text-[#082A1C] font-semibold tabular-nums">{totalWeeks} weeks</strong>.
+        </p>
       </div>
 
       {/* 2. Timeline Summary Metrics Bar */}
@@ -375,10 +364,10 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
           <div className="text-xs font-medium text-[#4B5862]">Total Delivery Span</div>
           <div className="text-sm font-semibold text-[#082A1C] flex items-center space-x-1.5 mt-0.5 tabular-nums">
             <Clock className="w-4 h-4 text-[#082A1C]" />
-            <span>{totalWeeks} Calendar Weeks</span>
+            <span>{displayTimelineWeeks} Calendar Weeks</span>
           </div>
           <div className="text-xs text-[#4B5862] mt-0.5 tabular-nums">
-            ~{estimate.estimatedTimelineMonths} Months ({Math.ceil(totalWeeks / 2)} Sprints)
+            ~{estimate.estimatedTimelineMonths} Months ({Math.max(1, Math.ceil(displayTimelineWeeks / 2))} Sprints)
           </div>
         </div>
 
@@ -449,9 +438,65 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
           </div>
         </div>
 
+        {/* Gantt Chart View Controls directly above the Chart */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div className="text-xs text-[#4B5862]">
+            <span className="font-semibold text-[#082A1C]">Schedule View:</span>{' '}
+            {viewMode === 'phases' && '5 delivery phases with expandable module tracks'}
+            {viewMode === 'modules' && `Chronological sprint sequence across ${sortedModules.length} modules`}
+            {viewMode === 'critical_path' && `Zero-slack chain of ${criticalPathModules.length} critical drivers`}
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Gantt view modes"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F4F7F9] border border-[#DDE3E7] rounded-xl self-start sm:self-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'phases'}
+              onClick={() => setViewMode('phases')}
+              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+                viewMode === 'phases'
+                  ? 'bg-[#082A1C] text-[#CDFF8C] shadow-sm'
+                  : 'text-[#4B5862] hover:text-[#082A1C] hover:bg-white/70'
+              }`}
+            >
+              Phased Timeline
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'modules'}
+              onClick={() => setViewMode('modules')}
+              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+                viewMode === 'modules'
+                  ? 'bg-[#082A1C] text-[#CDFF8C] shadow-sm'
+                  : 'text-[#4B5862] hover:text-[#082A1C] hover:bg-white/70'
+              }`}
+            >
+              Module Sprints ({scheduledModules.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'critical_path'}
+              onClick={() => setViewMode('critical_path')}
+              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+                viewMode === 'critical_path'
+                  ? 'bg-[#082A1C] text-[#CDFF8C] shadow-sm'
+                  : 'text-[#4B5862] hover:text-[#082A1C] hover:bg-white/70'
+              }`}
+            >
+              Critical Path ({criticalPathModules.length})
+            </button>
+          </div>
+        </div>
+
         {/* Scrollable Gantt Timeline Table */}
         <div className="overflow-x-auto border border-[#DDE3E7] rounded-xl bg-white">
-          <div className="min-w-[760px]">
+          <div style={{ minWidth: `${Math.max(760, totalWeeks * 38)}px` }}>
             {/* Timeline Header Ruler */}
             <div className="grid grid-cols-12 bg-[#F4F7F9] border-b border-[#DDE3E7] text-[#082A1C] text-xs font-semibold divide-x divide-[#DDE3E7]">
               <div className="col-span-4 p-3 flex items-center justify-between">
@@ -490,11 +535,13 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                 {highLevelPhases.map((phase) => {
                   const phaseModules = scheduledModules.filter((m) => m.phaseId === phase.id);
                   const isExpanded = expandedPhaseIds.includes(phase.id);
-                  const phaseStartPct = ((phase.startWeek - 1) / totalWeeks) * 100;
-                  const phaseWidthPct = Math.max(
-                    8,
-                    ((phase.endWeek - phase.startWeek + 0.8) / totalWeeks) * 100
+                  const phaseStartPct = Math.max(0, Math.min(92, ((phase.startWeek - 1) / totalWeeks) * 100));
+                  const phaseWidthPct = Math.min(
+                    100 - phaseStartPct,
+                    Math.max(8, ((phase.endWeek - phase.startWeek + 0.8) / totalWeeks) * 100)
                   );
+                  const phaseFitsInside = phaseWidthPct >= 32;
+                  const phasePlaceRight = 100 - (phaseStartPct + phaseWidthPct) >= phaseStartPct;
 
                   return (
                     <div key={phase.id} className="hover:bg-[#F4F7F9]/60 transition-all duration-200">
@@ -504,7 +551,7 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                           <button
                             type="button"
                             onClick={() => togglePhaseExpand(phase.id)}
-                            className="flex items-center space-x-2 text-left w-full group transition-all duration-200 active:scale-[0.98]"
+                            className="flex items-center space-x-2 text-left w-full group transition-all duration-200 active:scale-[0.98] cursor-pointer"
                           >
                             <span className="p-0.5 rounded text-[#4B5862] group-hover:text-[#082A1C] transition-all duration-200">
                               {isExpanded ? (
@@ -513,34 +560,52 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                                 <ChevronRight className="w-3.5 h-3.5" />
                               )}
                             </span>
-                            <div>
+                            <div className="min-w-0">
                               <div className="font-semibold text-xs text-[#082A1C] transition-all duration-200 flex items-center space-x-1.5">
-                                <span>{phase.name}</span>
+                                <span className="truncate">{phase.name}</span>
                               </div>
                               <div className="text-xs text-[#4B5862] line-clamp-1">
-                                {phase.description}
+                                {phaseModules.length} {phaseModules.length === 1 ? 'module' : 'modules'} · {phase.description}
                               </div>
                             </div>
                           </button>
                         </div>
 
                         {/* Phase Bar Track */}
-                        <div className="col-span-8 pl-3 pr-2 py-1 relative h-9 flex items-center">
+                        <div className="col-span-8 px-2 py-1 relative h-9 flex items-center">
                           <div className="absolute inset-0 flex divide-x divide-[#DDE3E7]/70 pointer-events-none">
                             {weekNumbers.map((w) => (
                               <div key={w} className="flex-1 h-full"></div>
                             ))}
                           </div>
 
-                          <div
-                            style={{
-                              left: `${phaseStartPct}%`,
-                              width: `${phaseWidthPct}%`
-                            }}
-                            className={`relative h-6 rounded-lg ${phase.color.bar} text-white shadow-sm flex items-center justify-between px-2.5 text-xs font-semibold z-10 transition-all duration-200 hover:brightness-110 tabular-nums`}
-                          >
-                            <span className="truncate">W{phase.startWeek} – W{phase.endWeek}</span>
-                            <span className="text-[#CDFF8C] ml-1">{phase.percentage}%</span>
+                          <div className="relative w-full h-6">
+                            <div
+                              style={{
+                                left: `${phaseStartPct}%`,
+                                width: `${phaseWidthPct}%`
+                              }}
+                              className={`absolute top-0 h-6 rounded-lg ${phase.color.bar} text-white shadow-sm flex items-center justify-between px-2.5 text-xs font-semibold z-10 transition-all duration-200 hover:brightness-110 tabular-nums whitespace-nowrap`}
+                            >
+                              {phaseFitsInside && (
+                                <>
+                                  <span>W{phase.startWeek} – W{phase.endWeek}</span>
+                                  <span className="text-[#CDFF8C] ml-1.5">{phase.percentage}%</span>
+                                </>
+                              )}
+                            </div>
+                            {!phaseFitsInside && (
+                              <span
+                                style={
+                                  phasePlaceRight
+                                    ? { left: `calc(${phaseStartPct + phaseWidthPct}% + 8px)` }
+                                    : { right: `calc(${100 - phaseStartPct}% + 8px)` }
+                                }
+                                className="absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-[#082A1C] whitespace-nowrap tabular-nums z-10 pointer-events-none"
+                              >
+                                W{phase.startWeek} – W{phase.endWeek} · {phase.percentage}%
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -549,8 +614,13 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                       {isExpanded && phaseModules.length > 0 && (
                         <div className="bg-[#F4F7F9]/50 divide-y divide-[#DDE3E7]/80">
                           {phaseModules.map((item) => {
-                            const modStartPct = ((item.startWeek - 1) / totalWeeks) * 100;
-                            const modWidthPct = Math.max(5, (item.durationWeeks / totalWeeks) * 100);
+                            const modStartPct = Math.max(0, Math.min(94, ((item.startWeek - 1) / totalWeeks) * 100));
+                            const modWidthPct = Math.min(
+                              100 - modStartPct,
+                              Math.max(5, (item.durationWeeks / totalWeeks) * 100)
+                            );
+                            const fitsInside = modWidthPct >= 36;
+                            const placeRight = 100 - (modStartPct + modWidthPct) >= modStartPct;
                             const isHovered = hoveredModuleId === item.feature.id;
                             const isSelected = selectedModuleId === item.feature.id;
 
@@ -571,11 +641,11 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                                 }`}
                               >
                                 <div className="col-span-4 pl-6 pr-3 flex items-center justify-between">
-                                  <div className="truncate">
+                                  <div className="min-w-0">
                                     <div className="font-semibold text-xs text-[#082A1C] truncate">
                                       {item.feature.name}
                                     </div>
-                                    <div className="text-xs text-[#4B5862] capitalize">
+                                    <div className="text-xs text-[#4B5862] capitalize truncate">
                                       {item.feature.category.replace('_', ' ')} · {item.roles[0]}
                                     </div>
                                   </div>
@@ -584,28 +654,42 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                                   </span>
                                 </div>
 
-                                <div className="col-span-8 pl-3 pr-2 py-0.5 relative h-7 flex items-center">
+                                <div className="col-span-8 px-2 py-0.5 relative h-8 flex items-center">
                                   <div className="absolute inset-0 flex divide-x divide-[#DDE3E7]/60 pointer-events-none">
                                     {weekNumbers.map((w) => (
                                       <div key={w} className="flex-1 h-full"></div>
                                     ))}
                                   </div>
 
-                                  <div
-                                    style={{
-                                      left: `${modStartPct}%`,
-                                      width: `${modWidthPct}%`
-                                    }}
-                                    className={`relative h-5 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 transition-all duration-200 tabular-nums ${
-                                      isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
-                                    }`}
-                                  >
-                                    <span className="truncate text-xs">
-                                      W{item.startWeek}–W{item.endWeek}
-                                    </span>
-                                    <span className="text-xs text-[#CDFF8C] hidden sm:inline">
-                                      {item.durationWeeks}w
-                                    </span>
+                                  <div className="relative w-full h-5">
+                                    <div
+                                      style={{
+                                        left: `${modStartPct}%`,
+                                        width: `${modWidthPct}%`
+                                      }}
+                                      className={`absolute top-0 h-5 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 transition-all duration-200 tabular-nums whitespace-nowrap ${
+                                        isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
+                                      }`}
+                                    >
+                                      {fitsInside && (
+                                        <>
+                                          <span>W{item.startWeek} – W{item.endWeek}</span>
+                                          <span className="text-[#CDFF8C] ml-1.5">{item.durationWeeks}w</span>
+                                        </>
+                                      )}
+                                    </div>
+                                    {!fitsInside && (
+                                      <span
+                                        style={
+                                          placeRight
+                                            ? { left: `calc(${modStartPct + modWidthPct}% + 8px)` }
+                                            : { right: `calc(${100 - modStartPct}% + 8px)` }
+                                        }
+                                        className="absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-[#082A1C] whitespace-nowrap tabular-nums z-10 pointer-events-none"
+                                      >
+                                        W{item.startWeek} – W{item.endWeek} · {item.durationWeeks}w
+                                      </span>
+                                    )}
                                   </div>
                                 </div>
                               </div>
@@ -622,82 +706,129 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
             {/* GANTT VIEW 2: MODULE SPRINTS LIST */}
             {viewMode === 'modules' && (
               <div className="divide-y divide-[#DDE3E7]">
-                {scheduledModules.map((item) => {
-                  const modStartPct = ((item.startWeek - 1) / totalWeeks) * 100;
-                  const modWidthPct = Math.max(5, (item.durationWeeks / totalWeeks) * 100);
-                  const isHovered = hoveredModuleId === item.feature.id;
-                  const isSelected = selectedModuleId === item.feature.id;
+                <div className="p-3 bg-[#F4F7F9] border-b border-[#DDE3E7] flex items-center justify-between text-xs text-[#082A1C]">
+                  <span>
+                    <strong className="font-semibold">Chronological Sprint Backlog:</strong> Ordered by sprint start week across all {sortedModules.length} scoped modules. Click any row for role &amp; deliverable details.
+                  </span>
+                </div>
 
-                  return (
-                    <div
-                      key={item.feature.id}
-                      onMouseEnter={() => setHoveredModuleId(item.feature.id)}
-                      onMouseLeave={() => setHoveredModuleId(null)}
-                      onClick={() =>
-                        setSelectedModuleId(isSelected ? null : item.feature.id)
-                      }
-                      className={`grid grid-cols-12 items-center p-2.5 text-xs transition-all duration-200 active:scale-[0.99] cursor-pointer divide-x divide-[#DDE3E7] ${
-                        isSelected
-                          ? 'bg-[#CDFF8C]/35'
-                          : isHovered
-                          ? 'bg-[#F4F7F9]'
-                          : 'hover:bg-[#F4F7F9]'
-                      }`}
-                    >
-                      <div className="col-span-4 pr-3 flex items-center justify-between">
-                        <div className="truncate">
-                          <div className="font-semibold text-xs text-[#082A1C] truncate">
-                            {item.feature.name}
+                {sortedModules.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-[#4B5862]">
+                    No feature modules are currently selected. Add modules in the Project Scope tab to populate module sprint schedules.
+                  </div>
+                ) : (
+                  sortedModules.map((item) => {
+                    const modStartPct = Math.max(0, Math.min(94, ((item.startWeek - 1) / totalWeeks) * 100));
+                    const modWidthPct = Math.min(
+                      100 - modStartPct,
+                      Math.max(5, (item.durationWeeks / totalWeeks) * 100)
+                    );
+                    const fitsInside = modWidthPct >= 36;
+                    const placeRight = 100 - (modStartPct + modWidthPct) >= modStartPct;
+                    const sprintNum = Math.max(1, Math.ceil(item.startWeek / 2));
+                    const isHovered = hoveredModuleId === item.feature.id;
+                    const isSelected = selectedModuleId === item.feature.id;
+
+                    return (
+                      <div
+                        key={item.feature.id}
+                        onMouseEnter={() => setHoveredModuleId(item.feature.id)}
+                        onMouseLeave={() => setHoveredModuleId(null)}
+                        onClick={() =>
+                          setSelectedModuleId(isSelected ? null : item.feature.id)
+                        }
+                        className={`grid grid-cols-12 items-center p-2.5 text-xs transition-all duration-200 active:scale-[0.99] cursor-pointer divide-x divide-[#DDE3E7] ${
+                          isSelected
+                            ? 'bg-[#CDFF8C]/35'
+                            : isHovered
+                            ? 'bg-[#F4F7F9]'
+                            : 'hover:bg-[#F4F7F9]'
+                        }`}
+                      >
+                        <div className="col-span-4 pr-3 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-semibold text-xs text-[#082A1C] truncate">
+                              Sprint {sprintNum}: {item.feature.name}
+                            </div>
+                            <div className="text-xs text-[#4B5862] truncate">
+                              {item.roles[0]} · {currencySymbol}{item.estimatedCost.toLocaleString()}
+                            </div>
                           </div>
-                          <div className="text-xs text-[#4B5862] capitalize">
-                            {item.phaseName} · {item.roles[0]}
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold text-[#082A1C] bg-[#F4F7F9] px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 ml-2 tabular-nums">
-                          {item.adjustedHours}h
-                        </span>
-                      </div>
-
-                      <div className="col-span-8 pl-3 pr-2 py-0.5 relative h-8 flex items-center">
-                        <div className="absolute inset-0 flex divide-x divide-[#DDE3E7]/60 pointer-events-none">
-                          {weekNumbers.map((w) => (
-                            <div key={w} className="flex-1 h-full"></div>
-                          ))}
-                        </div>
-
-                        <div
-                          style={{
-                            left: `${modStartPct}%`,
-                            width: `${modWidthPct}%`
-                          }}
-                          className={`relative h-6 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 transition-all duration-200 tabular-nums ${
-                            isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
-                          }`}
-                        >
-                          <span className="truncate">W{item.startWeek} – W{item.endWeek}</span>
-                          <span className="text-xs text-[#CDFF8C] hidden sm:inline">
-                            {item.durationWeeks} Weeks
+                          <span className="text-xs font-semibold text-[#082A1C] bg-[#F4F7F9] px-1.5 py-0.5 rounded border border-[#DDE3E7] flex-shrink-0 tabular-nums">
+                            {item.adjustedHours}h
                           </span>
                         </div>
+
+                        <div className="col-span-8 px-2 py-0.5 relative h-8 flex items-center">
+                          <div className="absolute inset-0 flex divide-x divide-[#DDE3E7]/60 pointer-events-none">
+                            {weekNumbers.map((w) => (
+                              <div key={w} className="flex-1 h-full"></div>
+                            ))}
+                          </div>
+
+                          <div className="relative w-full h-6">
+                            <div
+                              style={{
+                                left: `${modStartPct}%`,
+                                width: `${modWidthPct}%`
+                              }}
+                              className={`absolute top-0 h-6 rounded-md ${item.phaseColor.bar} text-white shadow-sm flex items-center justify-between px-2.5 text-xs font-semibold z-10 transition-all duration-200 tabular-nums whitespace-nowrap ${
+                                isHovered || isSelected ? 'ring-2 ring-[#CDFF8C]' : ''
+                              }`}
+                            >
+                              {fitsInside && (
+                                <>
+                                  <span>W{item.startWeek} – W{item.endWeek}</span>
+                                  <span className="text-[#CDFF8C] ml-1.5">{item.durationWeeks}w</span>
+                                </>
+                              )}
+                            </div>
+                            {!fitsInside && (
+                              <span
+                                style={
+                                  placeRight
+                                    ? { left: `calc(${modStartPct + modWidthPct}% + 8px)` }
+                                    : { right: `calc(${100 - modStartPct}% + 8px)` }
+                                }
+                                className="absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-[#082A1C] whitespace-nowrap tabular-nums z-10 pointer-events-none"
+                              >
+                                W{item.startWeek} – W{item.endWeek} · {item.durationWeeks}w
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })
+                )}
               </div>
             )}
 
             {/* GANTT VIEW 3: CRITICAL PATH VIEW */}
             {viewMode === 'critical_path' && (
               <div className="divide-y divide-[#DDE3E7]">
-                <div className="p-3 bg-[#CDFF8C]/30 border-b border-[#DDE3E7] text-xs text-[#082A1C]">
-                  <span className="font-semibold">Critical Path Sequence:</span> Showing workstreams with zero slack that dictate the overall {totalWeeks}-week release commitment. Delays in these modules directly shift final deployment.
+                <div className="p-3 bg-[#CDFF8C]/30 border-b border-[#DDE3E7] text-xs text-[#082A1C] flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <span className="font-semibold">Critical Path Sequence:</span> Showing {criticalPathModules.length} zero-slack dependency workstreams dictating the {displayTimelineWeeks}-week launch commitment.
+                  </span>
+                  <span className="font-mono font-semibold text-[#082A1C] tabular-nums">
+                    {criticalPathModules.reduce((sum, m) => sum + m.adjustedHours, 0)} hrs critical effort
+                  </span>
                 </div>
 
-                {scheduledModules
-                  .filter((m) => m.isCriticalPath)
-                  .map((item) => {
-                    const modStartPct = ((item.startWeek - 1) / totalWeeks) * 100;
-                    const modWidthPct = Math.max(5, (item.durationWeeks / totalWeeks) * 100);
+                {criticalPathModules.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-[#4B5862]">
+                    No feature modules are currently selected. Select technical modules in Project Scope to calculate the critical path chain.
+                  </div>
+                ) : (
+                  criticalPathModules.map((item, idx) => {
+                    const modStartPct = Math.max(0, Math.min(94, ((item.startWeek - 1) / totalWeeks) * 100));
+                    const modWidthPct = Math.min(
+                      100 - modStartPct,
+                      Math.max(5, (item.durationWeeks / totalWeeks) * 100)
+                    );
+                    const fitsInside = modWidthPct >= 36;
+                    const placeRight = 100 - (modStartPct + modWidthPct) >= modStartPct;
                     const isHovered = hoveredModuleId === item.feature.id;
                     const isSelected = selectedModuleId === item.feature.id;
 
@@ -713,41 +844,60 @@ export const GanttTimelineBreakdown: React.FC<GanttTimelineBreakdownProps> = ({
                           isSelected || isHovered ? 'bg-[#CDFF8C]/30' : 'hover:bg-[#F4F7F9]'
                         }`}
                       >
-                        <div className="col-span-4 pr-3 flex items-center justify-between">
-                          <div className="truncate">
+                        <div className="col-span-4 pr-3 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
                             <div className="font-semibold text-xs text-[#082A1C] truncate">
-                              {item.feature.name}
+                              #{idx + 1} · {item.feature.name}
                             </div>
-                            <div className="text-xs text-[#4B5862]">
-                              {item.phaseName}
+                            <div className="text-xs text-[#4B5862] truncate">
+                              {item.phaseName} · 0d slack
                             </div>
                           </div>
-                          <span className="text-xs font-semibold text-[#082A1C] bg-[#CDFF8C] px-2 py-0.5 rounded">
+                          <span className="text-xs font-semibold text-[#082A1C] bg-[#CDFF8C] px-2 py-0.5 rounded flex-shrink-0">
                             Critical
                           </span>
                         </div>
 
-                        <div className="col-span-8 pl-3 pr-2 py-0.5 relative h-8 flex items-center">
+                        <div className="col-span-8 px-2 py-0.5 relative h-8 flex items-center">
                           <div className="absolute inset-0 flex divide-x divide-[#DDE3E7]/60 pointer-events-none">
                             {weekNumbers.map((w) => (
                               <div key={w} className="flex-1 h-full"></div>
                             ))}
                           </div>
 
-                          <div
-                            style={{
-                              left: `${modStartPct}%`,
-                              width: `${modWidthPct}%`
-                            }}
-                            className="relative h-6 rounded-md bg-[#082A1C] text-white shadow-sm flex items-center justify-between px-2 text-xs font-semibold z-10 tabular-nums"
-                          >
-                            <span className="truncate">W{item.startWeek} – W{item.endWeek}</span>
-                            <span className="text-[#CDFF8C]">{item.durationWeeks}w</span>
+                          <div className="relative w-full h-6">
+                            <div
+                              style={{
+                                left: `${modStartPct}%`,
+                                width: `${modWidthPct}%`
+                              }}
+                              className="absolute top-0 h-6 rounded-md bg-[#082A1C] text-white shadow-sm flex items-center justify-between px-2.5 text-xs font-semibold z-10 tabular-nums whitespace-nowrap"
+                            >
+                              {fitsInside && (
+                                <>
+                                  <span>W{item.startWeek} – W{item.endWeek}</span>
+                                  <span className="text-[#CDFF8C] ml-1.5">{item.durationWeeks}w</span>
+                                </>
+                              )}
+                            </div>
+                            {!fitsInside && (
+                              <span
+                                style={
+                                  placeRight
+                                    ? { left: `calc(${modStartPct + modWidthPct}% + 8px)` }
+                                    : { right: `calc(${100 - modStartPct}% + 8px)` }
+                                }
+                                className="absolute top-1/2 -translate-y-1/2 text-xs font-semibold text-[#082A1C] whitespace-nowrap tabular-nums z-10 pointer-events-none"
+                              >
+                                W{item.startWeek} – W{item.endWeek} · {item.durationWeeks}w
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
                     );
-                  })}
+                  })
+                )}
               </div>
             )}
           </div>

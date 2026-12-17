@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   ProjectState,
   TeamMemberConfig,
@@ -27,7 +27,9 @@ import {
   Cloud,
   Kanban,
   Percent,
-  TrendingDown
+  TrendingDown,
+  Plus,
+  ChevronDown
 } from 'lucide-react';
 
 interface TeamCostCalculatorProps {
@@ -57,6 +59,28 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
   exchangeRate
 }) => {
   const currentRegion = REGIONS.find((r) => r.id === state.regionId) || REGIONS[0];
+  const [isAddRoleOpen, setIsAddRoleOpen] = useState(false);
+  const addRoleMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isAddRoleOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (addRoleMenuRef.current && !addRoleMenuRef.current.contains(event.target as Node)) {
+        setIsAddRoleOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsAddRoleOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isAddRoleOpen]);
 
   const handleAddRole = (roleId: string) => {
     const existing = state.team.find((m) => m.roleId === roleId);
@@ -67,7 +91,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
       onChange({ team: updated });
     } else {
       const newMember: TeamMemberConfig = {
-        id: `team_${roleId}_${Date.now()}`,
+        id: `team_${roleId}`,
         roleId,
         count: 1,
         experienceLevel: 'senior',
@@ -157,11 +181,11 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
       </div>
 
       {/* 2. Team Roster Management */}
-      <div className="bg-white p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
+      <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDE3E7] shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div className="min-w-0">
             <h2 className="font-bold text-[#082A1C] text-base lb-heading flex items-center space-x-2">
-              <Users className="w-5 h-5 text-[#082A1C]" />
+              <Users className="w-5 h-5 text-[#082A1C] flex-shrink-0" />
               <span>Dedicated Development Team Composition</span>
             </h2>
             <p className="text-sm text-[#4B5862] mt-0.5 leading-relaxed">
@@ -169,27 +193,66 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <select
-              aria-label="Add team role"
-              onChange={(e) => {
-                if (e.target.value) {
-                  handleAddRole(e.target.value);
-                  e.target.value = '';
-                }
-              }}
-              defaultValue=""
-              className="px-3.5 py-2 text-base sm:text-xs bg-[#082A1C] hover:bg-[#144731] text-white rounded-xl font-bold cursor-pointer focus:outline-none shadow-sm transition-all duration-200 active:scale-[0.98]"
+          <div ref={addRoleMenuRef} className="relative self-start sm:self-auto w-full sm:w-auto flex-shrink-0">
+            <button
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={isAddRoleOpen}
+              onClick={() => setIsAddRoleOpen((prev) => !prev)}
+              className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 text-sm sm:text-xs bg-[#082A1C] hover:bg-[#144731] text-white rounded-xl font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#082A1C]/40 shadow-sm transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
             >
-              <option value="" disabled className="bg-white text-[#4B5862]">
-                + Add Team Role...
-              </option>
-              {TEAM_ROLES.map((r) => (
-                <option key={r.id} value={r.id} className="bg-white text-[#082A1C]">
-                  {r.title} ({currencySymbol}{Math.round(r.defaultHourlyRate * exchangeRate).toLocaleString()}/hr baseline)
-                </option>
-              ))}
-            </select>
+              <span className="inline-flex items-center gap-2">
+                <Plus className="w-4 h-4 text-[#CDFF8C] flex-shrink-0" />
+                <span>Add Team Role</span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#CDFF8C] flex-shrink-0 transition-transform duration-200 ${
+                  isAddRoleOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {isAddRoleOpen && (
+              <div
+                role="listbox"
+                aria-label="Available engineering roles"
+                className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-80 max-h-80 overflow-y-auto rounded-xl bg-white border border-[#DDE3E7] shadow-xl z-30 p-1.5 space-y-1"
+              >
+                {TEAM_ROLES.map((r) => {
+                  const IconComp = ROLE_ICONS[r.iconName || 'Code2'] || Code2;
+                  const existingCount = state.team.find((m) => m.roleId === r.id)?.count || 0;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      role="option"
+                      aria-selected={existingCount > 0}
+                      onClick={() => {
+                        handleAddRole(r.id);
+                        setIsAddRoleOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F4F7F9] transition-colors flex items-center justify-between gap-2.5 cursor-pointer group"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-1.5 rounded-md bg-[#082A1C] text-[#CDFF8C] flex-shrink-0">
+                          <IconComp className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#082A1C] truncate group-hover:text-[#082A1C]">
+                            {r.title}
+                          </div>
+                          <div className="text-xs text-[#4B5862] tabular-nums">
+                            {currencySymbol}{Math.round(r.defaultHourlyRate * exchangeRate).toLocaleString()}/hr baseline
+                            {existingCount > 0 ? ` · ${existingCount} active` : ''}
+                          </div>
+                        </div>
+                      </div>
+                      <Plus className="w-3.5 h-3.5 text-[#082A1C] flex-shrink-0 opacity-70 group-hover:opacity-100" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
@@ -202,7 +265,7 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
                 No roles currently assigned.
               </p>
               <p className="text-xs sm:text-sm text-[#4B5862] mt-0.5">
-                Click &quot;+ Add Team Role&quot; or switch to Project Scope to generate an optimized squad.
+                Click &quot;Add Team Role&quot; or switch to Project Scope to generate an optimized squad.
               </p>
             </div>
           ) : (
@@ -232,96 +295,121 @@ export const TeamCostCalculator: React.FC<TeamCostCalculatorProps> = ({
               return (
                 <div
                   key={m.id}
-                  className="p-4 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200 hover:border-[#082A1C]/40 hover:bg-white"
+                  className="p-4 rounded-xl border border-[#DDE3E7] bg-[#F4F7F9] space-y-3.5 transition-all duration-200 hover:border-[#082A1C]/40 hover:bg-white"
                 >
-                  {/* Role Title & Icon */}
-                  <div className="flex items-center space-x-3 md:w-1/4">
-                    <div className="p-2.5 rounded-lg bg-[#082A1C] text-[#CDFF8C] flex-shrink-0">
-                      <IconComp className="w-5 h-5" />
+                  {/* Top Row: Role Info & Cost Readout */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="p-2.5 rounded-lg bg-[#082A1C] text-[#CDFF8C] flex-shrink-0 mt-0.5">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-sm text-[#082A1C] leading-snug">
+                          {roleTitle}
+                        </div>
+                        <div className="text-xs text-[#4B5862] mt-0.5 leading-relaxed">
+                          {role?.description}
+                        </div>
+                      </div>
                     </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#DDE3E7]/70 flex-shrink-0">
+                      <div className="sm:text-right">
+                        <div className="text-sm font-mono font-bold text-[#082A1C] tabular-nums whitespace-nowrap">
+                          {currencySymbol}{memberMonthlyTotal.toLocaleString()}/mo
+                        </div>
+                        <div className="text-xs font-mono text-[#4B5862] tabular-nums whitespace-nowrap">
+                          ~{currencySymbol}{Math.round(effectiveRate * exchangeRate)}/hr
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveMember(m.id)}
+                        className="p-2 rounded-lg text-[#4B5862] hover:text-red-600 hover:bg-red-50 transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                        title="Remove role"
+                        aria-label={`Remove ${roleTitle}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Bottom Row: Responsive 3-Column Role Controls */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#DDE3E7]/80">
+                    {/* Headcount */}
                     <div>
-                      <div className="font-bold text-sm text-[#082A1C]">{roleTitle}</div>
-                      <div className="text-xs text-[#4B5862] truncate max-w-[180px]">
-                        {role?.description}
+                      <label className="block text-xs font-semibold text-[#4B5862] mb-1">
+                        Headcount
+                      </label>
+                      <div className="flex items-center justify-between border border-[#DDE3E7] rounded-lg bg-white h-9 px-1">
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateMember(m.id, { count: Math.max(1, m.count - 1) })}
+                          className="w-8 h-7 rounded flex items-center justify-center text-sm font-bold text-[#4B5862] hover:text-[#082A1C] hover:bg-[#F4F7F9] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                          title="Decrease headcount"
+                          aria-label={`Decrease ${roleTitle} headcount`}
+                        >
+                          -
+                        </button>
+                        <span className="font-mono font-bold text-xs text-[#082A1C] tabular-nums">
+                          {m.count}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateMember(m.id, { count: m.count + 1 })}
+                          className="w-8 h-7 rounded flex items-center justify-center text-sm font-bold text-[#4B5862] hover:text-[#082A1C] hover:bg-[#F4F7F9] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                          title="Increase headcount"
+                          aria-label={`Increase ${roleTitle} headcount`}
+                        >
+                          +
+                        </button>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Headcount */}
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Headcount:</span>
-                    <div className="flex items-center border border-[#DDE3E7] rounded-lg bg-white">
-                      <button
-                        type="button"
-                        onClick={() => handleUpdateMember(m.id, { count: Math.max(1, m.count - 1) })}
-                        className="px-2.5 py-1 text-xs font-bold text-[#4B5862] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
-                        title="Decrease"
-                      >
-                        -
-                      </button>
-                      <span className="w-7 text-center font-mono font-bold text-xs text-[#082A1C] tabular-nums">{m.count}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleUpdateMember(m.id, { count: m.count + 1 })}
-                        className="px-2.5 py-1 text-xs font-bold text-[#4B5862] hover:text-[#082A1C] transition-all duration-200 active:scale-[0.98]"
-                        title="Increase"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Seniority Tier */}
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Tier:</span>
-                    <select
-                      value={m.experienceLevel}
-                      onChange={(e) =>
-                        handleUpdateMember(m.id, { experienceLevel: e.target.value as ExperienceLevel })
-                      }
-                      className="px-2.5 py-1.5 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
-                    >
-                      <option value="junior">Junior (0.75x)</option>
-                      <option value="mid">Mid-Level (1.0x)</option>
-                      <option value="senior">Senior (1.28x)</option>
-                      <option value="lead">Principal / Lead (1.55x)</option>
-                    </select>
-                  </div>
-
-                  {/* Engagement */}
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs text-[#4B5862] font-semibold uppercase">Allocation:</span>
-                    <select
-                      value={m.engagement}
-                      onChange={(e) =>
-                        handleUpdateMember(m.id, { engagement: e.target.value as EngagementType })
-                      }
-                      className="px-2.5 py-1.5 text-base sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C]"
-                    >
-                      <option value="fulltime">Full-Time (160h/mo)</option>
-                      <option value="parttime_50">Part-Time (80h/mo)</option>
-                      <option value="parttime_25">Advisory (40h/mo)</option>
-                    </select>
-                  </div>
-
-                  {/* Rate & Total */}
-                  <div className="flex items-center space-x-4">
-                    <div className="text-right">
-                      <div className="text-xs font-mono font-bold text-[#082A1C] tabular-nums">
-                        {currencySymbol}{memberMonthlyTotal.toLocaleString()}/mo
-                      </div>
-                      <div className="text-xs font-mono text-[#4B5862] tabular-nums">
-                        ~{currencySymbol}{Math.round(effectiveRate * exchangeRate)}/hr
+                    {/* Seniority Tier */}
+                    <div>
+                      <label className="block text-xs font-semibold text-[#4B5862] mb-1">
+                        Seniority Tier
+                      </label>
+                      <div className="relative">
+                        <select
+                          aria-label={`${roleTitle} seniority tier`}
+                          value={m.experienceLevel}
+                          onChange={(e) =>
+                            handleUpdateMember(m.id, { experienceLevel: e.target.value as ExperienceLevel })
+                          }
+                          className="w-full h-9 appearance-none pl-3 pr-8 text-sm sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C] cursor-pointer"
+                        >
+                          <option value="junior">Junior (0.75x)</option>
+                          <option value="mid">Mid-Level (1.0x)</option>
+                          <option value="senior">Senior (1.28x)</option>
+                          <option value="lead">Principal / Lead (1.55x)</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#4B5862] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveMember(m.id)}
-                      className="p-1.5 text-[#4B5862] hover:text-red-600 transition-all duration-200 active:scale-[0.98]"
-                      title="Remove role"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+
+                    {/* Allocation */}
+                    <div>
+                      <label className="block text-xs font-semibold text-[#4B5862] mb-1">
+                        Allocation
+                      </label>
+                      <div className="relative">
+                        <select
+                          aria-label={`${roleTitle} allocation`}
+                          value={m.engagement}
+                          onChange={(e) =>
+                            handleUpdateMember(m.id, { engagement: e.target.value as EngagementType })
+                          }
+                          className="w-full h-9 appearance-none pl-3 pr-8 text-sm sm:text-xs bg-white border border-[#DDE3E7] rounded-lg text-[#082A1C] font-medium focus:outline-none focus:border-[#082A1C] cursor-pointer"
+                        >
+                          <option value="fulltime">Full-Time (160h/mo)</option>
+                          <option value="parttime_50">Part-Time (80h/mo)</option>
+                          <option value="parttime_25">Advisory (40h/mo)</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#4B5862] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               );

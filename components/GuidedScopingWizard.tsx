@@ -54,7 +54,8 @@ import {
   Zap,
   TrendingDown,
   AlertTriangle,
-  CalendarCheck
+  CalendarCheck,
+  ChevronDown
 } from 'lucide-react';
 
 interface GuidedScopingWizardProps {
@@ -1705,7 +1706,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   Your Primary Role *
                 </label>
                 <div className="relative">
-                  <Briefcase className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
+                  <Briefcase className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <select
                     required
                     value={leadForm.role}
@@ -1716,7 +1717,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         setFormErrors((errs) => ({ ...errs, role: val ? '' : 'Please select your primary role' }));
                       }
                     }}
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                    className={`w-full appearance-none pl-10 pr-10 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 cursor-pointer ${
                       leadForm.role === '' ? 'text-[#5F6C76]' : 'text-[#082A1C]'
                     } ${formErrors.role ? 'border-red-600' : 'border-[#DDE3E7]'}`}
                   >
@@ -1730,6 +1731,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                     <option value="Operations / Enterprise Procurement">Operations / Enterprise Procurement</option>
                     <option value="Other Stakeholder">Other Stakeholder</option>
                   </select>
+                  <ChevronDown className="w-4 h-4 text-[#4B5862] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
                 {formErrors.role && <p className="text-xs text-red-600 mt-1">{formErrors.role}</p>}
               </div>
@@ -1740,7 +1742,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                   Planned Budget Range *
                 </label>
                 <div className="relative">
-                  <DollarSign className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-3.5 sm:top-3" />
+                  <DollarSign className="w-4 h-4 text-[#4B5862] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <select
                     required
                     value={leadForm.budgetRange}
@@ -1751,7 +1753,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                         setFormErrors((errs) => ({ ...errs, budgetRange: val ? '' : 'Please select your planned budget range' }));
                       }
                     }}
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 ${
+                    className={`w-full appearance-none pl-10 pr-10 py-2.5 rounded-xl border text-base sm:text-sm bg-[#F4F7F9] focus:bg-white focus:outline-none focus:border-[#082A1C] transition-all duration-200 cursor-pointer ${
                       leadForm.budgetRange === '' ? 'text-[#5F6C76]' : 'text-[#082A1C]'
                     } ${formErrors.budgetRange ? 'border-red-600' : 'border-[#DDE3E7]'}`}
                   >
@@ -1774,6 +1776,7 @@ export const GuidedScopingWizard: React.FC<GuidedScopingWizardProps> = ({
                       {currencySymbol}{Math.round(250000 * exchangeRate).toLocaleString()}+
                     </option>
                   </select>
+                  <ChevronDown className="w-4 h-4 text-[#4B5862] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
                 {formErrors.budgetRange && <p className="text-xs text-red-600 mt-1">{formErrors.budgetRange}</p>}
               </div>
